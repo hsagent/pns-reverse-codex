@@ -78,13 +78,13 @@
   "files": [
     {
       "path": ".gitattributes",
-      "size": 141,
-      "sha256": "96b76f746828950a4ddecef971e5e1db0ade58d542f657efc568fe9af81fdeca"
+      "size": 135,
+      "sha256": "d14bada79ca286bee4d701f94f09956cf19b2722e2793787133d2f50baca1d91"
     },
     {
       "path": ".gitignore",
-      "size": 402,
-      "sha256": "6974e8fd5308453dc545373511b4c2798eb95074a53cf8e6814332eb0b7173c9"
+      "size": 373,
+      "sha256": "b7eb2f1ea18f8afe08ee1d6e4ba05b329be60d9c41f292d9b1477b0b35afe610"
     },
     {
       "path": "AGENTS.md",
@@ -288,8 +288,8 @@
     },
     {
       "path": "pns/.gitignore",
-      "size": 204,
-      "sha256": "2b003c4e16f2d084355eafdc023e5e946728744a60ffdb2fe05f7916ffec6c6d"
+      "size": 193,
+      "sha256": "a2cc2d0968a034e43d3b98a9518beb92d9a9384eaef9596ce4c7eb0ce4d6f936"
     },
     {
       "path": "pns/2026-11-07_reverse-PNS-MiniGamer-report.md",
@@ -988,8 +988,8 @@
     },
     {
       "path": "pns/scripts/export-project.py",
-      "size": 12472,
-      "sha256": "284b996e397d043118dcd959c6da68cff8acbdad137298088dfc6dd14797a33a"
+      "size": 12680,
+      "sha256": "b8faf8f2cc0ba8448c179e00eb3ddf273c0811cb1bb963e01c590044419c1567"
     },
     {
       "path": "pns/scripts/setup-portable.ps1",
@@ -1013,8 +1013,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/__init__.pyc.1shot.seq",
-      "size": 2725,
-      "sha256": "42d6548507d0e787b0dde19c9a13aae4f5c691291f3b798a01fc9890be112583"
+      "size": 2724,
+      "sha256": "0453f9b8ec2cce9b282c9c2cc0cc109b04193a820496e7c68ecede7e765ff33c"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/card_master_merge_logic.pyc.1shot.cdc.py",
@@ -1028,8 +1028,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/card_master_merge_logic.pyc.1shot.seq",
-      "size": 22560,
-      "sha256": "dd4fee74119123246f1cc1ad8cbdecf35836c10ea6d862fb4ea70bd75845d62b"
+      "size": 22559,
+      "sha256": "b48efe4d8ae0f70e61c1c6b8b223f70c824c98eb40b3ab3061477482c22aed02"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/card_master_score.pyc.1shot.cdc.py",
@@ -1043,8 +1043,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/card_master_score.pyc.1shot.seq",
-      "size": 11484,
-      "sha256": "41fdbbbb7b4ba4184eacf10583ede768b7095de925a65458ef64701651b1a87e"
+      "size": 11483,
+      "sha256": "8a384e169070ce19df3985ff7b1966dbcd42d5813faee9a47d3c54a46419aa46"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_deep_solver.pyc.1shot.cdc.py",
@@ -1058,8 +1058,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_deep_solver.pyc.1shot.seq",
-      "size": 100994,
-      "sha256": "d330867ccb0490008570cfa4ff08a2ed8345f6107ec0596d3fc506c34123da2a"
+      "size": 100993,
+      "sha256": "09da7a287d1f5ff2b92cbbb718feb3e4e465b40928f8e80a7c907e21b14a7c95"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_game.pyc.1shot.cdc.py",
@@ -1073,8 +1073,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_game.pyc.1shot.seq",
-      "size": 421436,
-      "sha256": "13d46a9f53bd80d005ba301b39667487603b97a323dc996a38270c07c0dda5b0"
+      "size": 421435,
+      "sha256": "41a44501bd86a1438972d08ffc15c092cd022653dfada8de4eac39118b869c63"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_game_sniffer_ui.pyc.1shot.cdc.py",
@@ -1088,8 +1088,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_game_sniffer_ui.pyc.1shot.seq",
-      "size": 10767,
-      "sha256": "9fa9cceb13f7a12b09df82e97c48813d29f4fab6cc972a6ff2fb8a715d127ef6"
+      "size": 10766,
+      "sha256": "f2a6ec367a8766ace6ea0d99a936122d0ff7e0d83d56d3c79b92cfa4edd16e2c"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_numba_core.pyc.1shot.cdc.py",
@@ -1103,8 +1103,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_numba_core.pyc.1shot.seq",
-      "size": 32654,
-      "sha256": "d3d95735bfae6292581f0a2d0580b50f330fb41c77aac23f33a406add8796fe2"
+      "size": 32653,
+      "sha256": "264c8f89673b6e3477a9668923e2db39a5fe5a76adaed8db2b8130571bd4a472"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_solver.pyc.1shot.cdc.py",
@@ -1118,8 +1118,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_solver.pyc.1shot.seq",
-      "size": 86931,
-      "sha256": "c2cc54e6953d6211024c6e917d17f7e1965805c598b0f7cba0a1f7d98c748a70"
+      "size": 86930,
+      "sha256": "e3585e9cf1a3512513521c3c72aca5e5425ddefe943ba5b0007bbca83a35a576"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_sort_viewer.pyc.1shot.cdc.py",
@@ -1133,8 +1133,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/hexa_sort_viewer.pyc.1shot.seq",
-      "size": 28771,
-      "sha256": "5366fa201a0ff1366c13bd39147d1591d9d06a4059e29d13bf6daa10c0248553"
+      "size": 28770,
+      "sha256": "5050a5fd5c1c15ef7079468dbd39ccc972d348421ef19044ff3d87a5348c02e4"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/scapy_hexa_sort.pyc.1shot.cdc.py",
@@ -1148,8 +1148,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/scapy_hexa_sort.pyc.1shot.seq",
-      "size": 11782,
-      "sha256": "0c15bed29b26004e47d26759b41bb3b7e2e8368cece188c471b137337d2e3e2c"
+      "size": 11781,
+      "sha256": "abc6b802242aa5730d4990c18e57748c68b01fdd9d33dfbfc84de85a08eb62f6"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/evidence/E-001.md",
@@ -3393,8 +3393,8 @@
     },
     {
       "path": "README.md",
-      "size": 3423,
-      "sha256": "4ce2371d735c73fe3549c4cafe92392e29921959cea7f90f7a083dd9cb1d5eed"
+      "size": 3377,
+      "sha256": "a8df163180be2f719dfca68730f82522b7bf3c5cb7e2fe6766ed5e8b0ae74db6"
     },
     {
       "path": "README_AI.md",

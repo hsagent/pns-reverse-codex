@@ -204,6 +204,9 @@ cd reconstructed
 незавершённая часть окружения, не ошибка тестов приложения.
 ''', encoding='utf-8')
     copied = sorted(p for p in destination.rglob('*') if p.is_file())
+    for path in copied:
+        if path.suffix.lower() in TEXT_EXTENSIONS or path.name in {'.gitignore', '.gitattributes', 'LICENSE'}:
+            path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
     findings = scan(copied, destination)
     if findings:
         print(json.dumps({'status': 'blocked_before_publication', 'findings': findings}, indent=2))
@@ -224,7 +227,7 @@ cd reconstructed
         'files': [{'path': p.relative_to(destination).as_posix(), 'size': p.stat().st_size,
                    'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in copied],
     }
-    (destination / 'EXPORT_MANIFEST.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (destination / 'EXPORT_MANIFEST.json').write_bytes((json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     if args.archive:
         args.archive.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(args.archive, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
