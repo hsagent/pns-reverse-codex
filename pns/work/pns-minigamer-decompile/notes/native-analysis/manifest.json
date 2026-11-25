@@ -1,0 +1,370 @@
+[
+  {
+    "module": "card_master_score",
+    "sha256": "3e7e9edd87209209c387104f377a3d237d9ed39ba0edbb44d831090b8afd3a30",
+    "payload_unchanged": true,
+    "static_only": true,
+    "address_to_source_offset": "address - 0x180001000",
+    "registered_methods": [
+      {
+        "method": "CardMasterScoreConfig.from_content",
+        "bcc_id": "__pyarmor_bcc_35391__",
+        "native_label": "bcc_28",
+        "address": "0x180001180",
+        "source_file_offset": 384
+      },
+      {
+        "method": "CardMasterScoreConfig.max_combo_times",
+        "bcc_id": "__pyarmor_bcc_35392__",
+        "native_label": "bcc_41",
+        "address": "0x180001c30",
+        "source_file_offset": 3120
+      },
+      {
+        "method": "CardMasterScoreState.reset",
+        "bcc_id": "__pyarmor_bcc_35393__",
+        "native_label": "bcc_59",
+        "address": "0x180001e30",
+        "source_file_offset": 3632
+      },
+      {
+        "method": "CardMasterScoreCalculator.__init__",
+        "bcc_id": "__pyarmor_bcc_35394__",
+        "native_label": "bcc_79",
+        "address": "0x180002080",
+        "source_file_offset": 4224
+      },
+      {
+        "method": "CardMasterScoreCalculator.calculate_burn_batch",
+        "bcc_id": "__pyarmor_bcc_35395__",
+        "native_label": "bcc_82",
+        "address": "0x1800022f0",
+        "source_file_offset": 4848
+      },
+      {
+        "method": "_read_int",
+        "bcc_id": "__pyarmor_bcc_35396__",
+        "native_label": "bcc_119",
+        "address": "0x180003910",
+        "source_file_offset": 10512
+      },
+      {
+        "method": "_parse_combo_scores",
+        "bcc_id": "__pyarmor_bcc_35397__",
+        "native_label": "bcc_128",
+        "address": "0x180003f90",
+        "source_file_offset": 12176
+      }
+    ],
+    "functions": [
+      {
+        "address": "0x180001180",
+        "name": "CardMasterScoreConfig_from_content",
+        "source_file_offset": 384
+      },
+      {
+        "address": "0x180001c30",
+        "name": "CardMasterScoreConfig_max_combo_times",
+        "source_file_offset": 3120
+      },
+      {
+        "address": "0x180001e30",
+        "name": "CardMasterScoreState_reset",
+        "source_file_offset": 3632
+      },
+      {
+        "address": "0x180002080",
+        "name": "CardMasterScoreCalculator___init__",
+        "source_file_offset": 4224
+      },
+      {
+        "address": "0x1800022f0",
+        "name": "CardMasterScoreCalculator_calculate_burn_batch",
+        "source_file_offset": 4848
+      },
+      {
+        "address": "0x180003910",
+        "name": "_read_int",
+        "source_file_offset": 10512
+      },
+      {
+        "address": "0x180003f90",
+        "name": "_parse_combo_scores",
+        "source_file_offset": 12176
+      },
+      {
+        "address": "0x180005080",
+        "name": "nullsub_1",
+        "source_file_offset": 16512
+      },
+      {
+        "address": "0x1800050a0",
+        "name": "nullsub_2",
+        "source_file_offset": 16544
+      }
+    ]
+  },
+  {
+    "module": "card_master_merge_logic",
+    "sha256": "ddda3eba27e34ee65b4d497cd69b3d5c23986935ea5c324436006effc4376995",
+    "payload_unchanged": true,
+    "static_only": true,
+    "address_to_source_offset": "address - 0x180001000",
+    "registered_methods": [
+      {
+        "method": "CardMasterMergeLogic.get_card_place_steps",
+        "bcc_id": "__pyarmor_bcc_35349__",
+        "native_label": "bcc_41",
+        "address": "0x180001180",
+        "source_file_offset": 384
+      },
+      {
+        "method": "CardMasterMergeLogic.build_cell_datas",
+        "bcc_id": "__pyarmor_bcc_35350__",
+        "native_label": "bcc_59",
+        "address": "0x180001940",
+        "source_file_offset": 2368
+      },
+      {
+        "method": "CardMasterMergeLogic.apply_burn_step",
+        "bcc_id": "__pyarmor_bcc_35351__",
+        "native_label": "bcc_111",
+        "address": "0x180003220",
+        "source_file_offset": 8736
+      },
+      {
+        "method": "CardMasterMergeLogic.get_adjacent_cell_ids",
+        "bcc_id": "__pyarmor_bcc_35352__",
+        "native_label": "bcc_124",
+        "address": "0x180003ff0",
+        "source_file_offset": 12272
+      },
+      {
+        "method": "CardMasterMergeLogic._pick_perfect_cell",
+        "bcc_id": "__pyarmor_bcc_35353__",
+        "native_label": "bcc_143",
+        "address": "0x180004ba0",
+        "source_file_offset": 15264
+      },
+      {
+        "method": "CardMasterMergeLogic._next_burn_group_id",
+        "bcc_id": "__pyarmor_bcc_35354__",
+        "native_label": "bcc_218",
+        "address": "0x180008480",
+        "source_file_offset": 29824
+      },
+      {
+        "method": "CardMasterMergeLogic._select_merge_cells",
+        "bcc_id": "__pyarmor_bcc_35355__",
+        "native_label": "bcc_227",
+        "address": "0x180008a90",
+        "source_file_offset": 31376
+      },
+      {
+        "method": "CardMasterMergeLogic._select_for_many_neighbors",
+        "bcc_id": "__pyarmor_bcc_35356__",
+        "native_label": "bcc_276",
+        "address": "0x180009130",
+        "source_file_offset": 33072
+      },
+      {
+        "method": "CardMasterMergeLogic.get_can_eliminate_cells",
+        "bcc_id": "__pyarmor_bcc_35357__",
+        "native_label": "bcc_322",
+        "address": "0x18000a9a0",
+        "source_file_offset": 39328
+      },
+      {
+        "method": "CardMasterMergeLogic.is_cell_can_eliminate",
+        "bcc_id": "__pyarmor_bcc_35358__",
+        "native_label": "bcc_330",
+        "address": "0x18000aeb0",
+        "source_file_offset": 40624
+      },
+      {
+        "method": "CardMasterMergeLogic.update_temp_cell_cards",
+        "bcc_id": "__pyarmor_bcc_35359__",
+        "native_label": "bcc_337",
+        "address": "0x18000b4a0",
+        "source_file_offset": 42144
+      },
+      {
+        "method": "CardMasterMergeLogic.eliminate_temp_cell_cards",
+        "bcc_id": "__pyarmor_bcc_35360__",
+        "native_label": "bcc_354",
+        "address": "0x18000c6c0",
+        "source_file_offset": 46784
+      },
+      {
+        "method": "CardMasterMergeLogic.get_adjacent_cell_datas",
+        "bcc_id": "__pyarmor_bcc_35361__",
+        "native_label": "bcc_362",
+        "address": "0x18000cef0",
+        "source_file_offset": 48880
+      },
+      {
+        "method": "CardMasterMergeLogic.get_cell_card_top_color",
+        "bcc_id": "__pyarmor_bcc_35362__",
+        "native_label": "bcc_387",
+        "address": "0x18000df00",
+        "source_file_offset": 52992
+      },
+      {
+        "method": "CardMasterMergeLogic.get_cell_card_top_next_color",
+        "bcc_id": "__pyarmor_bcc_35363__",
+        "native_label": "bcc_393",
+        "address": "0x18000e470",
+        "source_file_offset": 54384
+      },
+      {
+        "method": "CardMasterMergeLogic.get_cell_card_top_next_num",
+        "bcc_id": "__pyarmor_bcc_35364__",
+        "native_label": "bcc_399",
+        "address": "0x18000ea40",
+        "source_file_offset": 55872
+      },
+      {
+        "method": "CardMasterMergeLogic.is_cell_card_pure_color",
+        "bcc_id": "__pyarmor_bcc_35365__",
+        "native_label": "bcc_406",
+        "address": "0x18000efb0",
+        "source_file_offset": 57264
+      },
+      {
+        "method": "CardMasterMergeLogic._can_cell_participate",
+        "bcc_id": "__pyarmor_bcc_35366__",
+        "native_label": "bcc_419",
+        "address": "0x18000f7c0",
+        "source_file_offset": 59328
+      },
+      {
+        "method": "CardMasterMergeLogic._refresh_cell_card",
+        "bcc_id": "__pyarmor_bcc_35367__",
+        "native_label": "bcc_430",
+        "address": "0x180010260",
+        "source_file_offset": 62048
+      },
+      {
+        "method": "CardMasterMergeLogic._build_cell_card",
+        "bcc_id": "__pyarmor_bcc_35368__",
+        "native_label": "bcc_436",
+        "address": "0x1800107c0",
+        "source_file_offset": 63424
+      },
+      {
+        "method": "CardMasterMergeLogic._as_score_map",
+        "bcc_id": "__pyarmor_bcc_35369__",
+        "native_label": "bcc_445",
+        "address": "0x1800110e0",
+        "source_file_offset": 65760
+      }
+    ],
+    "functions": [
+      {
+        "address": "0x180001180",
+        "name": "CardMasterMergeLogic_get_card_place_steps",
+        "source_file_offset": 384
+      },
+      {
+        "address": "0x180001940",
+        "name": "CardMasterMergeLogic_build_cell_datas",
+        "source_file_offset": 2368
+      },
+      {
+        "address": "0x180003220",
+        "name": "CardMasterMergeLogic_apply_burn_step",
+        "source_file_offset": 8736
+      },
+      {
+        "address": "0x180003ff0",
+        "name": "CardMasterMergeLogic_get_adjacent_cell_ids",
+        "source_file_offset": 12272
+      },
+      {
+        "address": "0x180004ba0",
+        "name": "CardMasterMergeLogic__pick_perfect_cell",
+        "source_file_offset": 15264
+      },
+      {
+        "address": "0x180008480",
+        "name": "CardMasterMergeLogic__next_burn_group_id",
+        "source_file_offset": 29824
+      },
+      {
+        "address": "0x180008a90",
+        "name": "CardMasterMergeLogic__select_merge_cells",
+        "source_file_offset": 31376
+      },
+      {
+        "address": "0x180009130",
+        "name": "CardMasterMergeLogic__select_for_many_neighbors",
+        "source_file_offset": 33072
+      },
+      {
+        "address": "0x18000a9a0",
+        "name": "CardMasterMergeLogic_get_can_eliminate_cells",
+        "source_file_offset": 39328
+      },
+      {
+        "address": "0x18000aeb0",
+        "name": "CardMasterMergeLogic_is_cell_can_eliminate",
+        "source_file_offset": 40624
+      },
+      {
+        "address": "0x18000b4a0",
+        "name": "CardMasterMergeLogic_update_temp_cell_cards",
+        "source_file_offset": 42144
+      },
+      {
+        "address": "0x18000c6c0",
+        "name": "CardMasterMergeLogic_eliminate_temp_cell_cards",
+        "source_file_offset": 46784
+      },
+      {
+        "address": "0x18000cef0",
+        "name": "CardMasterMergeLogic_get_adjacent_cell_datas",
+        "source_file_offset": 48880
+      },
+      {
+        "address": "0x18000df00",
+        "name": "CardMasterMergeLogic_get_cell_card_top_color",
+        "source_file_offset": 52992
+      },
+      {
+        "address": "0x18000e470",
+        "name": "CardMasterMergeLogic_get_cell_card_top_next_color",
+        "source_file_offset": 54384
+      },
+      {
+        "address": "0x18000ea40",
+        "name": "CardMasterMergeLogic_get_cell_card_top_next_num",
+        "source_file_offset": 55872
+      },
+      {
+        "address": "0x18000efb0",
+        "name": "CardMasterMergeLogic_is_cell_card_pure_color",
+        "source_file_offset": 57264
+      },
+      {
+        "address": "0x18000f7c0",
+        "name": "CardMasterMergeLogic__can_cell_participate",
+        "source_file_offset": 59328
+      },
+      {
+        "address": "0x180010260",
+        "name": "CardMasterMergeLogic__refresh_cell_card",
+        "source_file_offset": 62048
+      },
+      {
+        "address": "0x1800107c0",
+        "name": "CardMasterMergeLogic__build_cell_card",
+        "source_file_offset": 63424
+      },
+      {
+        "address": "0x1800110e0",
+        "name": "CardMasterMergeLogic__as_score_map",
+        "source_file_offset": 65760
+      }
+    ]
+  }
+]

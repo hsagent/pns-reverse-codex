@@ -1,0 +1,71 @@
+{
+  "milestone": "block_stacker_layer_order_and_initial_snapshot_design",
+  "operator_screenshot_at": "2026-11-20T20:26:23Z",
+  "latest_snapshot": {
+    "last_write_time_utc": "2026-11-20T20:25:45.9117343Z",
+    "sha256": "d0a06febb679696b662ae1bc2e09a3647ab961c3ca7a12f265382b64d5ff273e",
+    "content_changed_since_e052": false,
+    "still_contains_wait_ids": [7, 8],
+    "first_refresh_group_ids": [9, 10, 11]
+  },
+  "screenshot_observation": {
+    "bottom_visible_stacks": ["cyan", "yellow", "red_over_orange"],
+    "correlated_refresh_group": [
+      {"id": 9, "layers": [{"colour": 5, "count": 6}], "visible_top": "cyan"},
+      {"id": 10, "layers": [{"colour": 3, "count": 3}], "visible_top": "yellow"},
+      {
+        "id": 11,
+        "layers": [
+          {"colour": 2, "count": 3},
+          {"colour": 1, "count": 3}
+        ],
+        "visible_top": "red",
+        "visible_lower_layer": "orange"
+      }
+    ],
+    "screenshot_retained": false
+  },
+  "static_recovered_corroboration": {
+    "top_layer_expression": "layers[-1]['colour']",
+    "top_layer_references": [
+      "hexa_solver.pyc.1shot.das:6795-6798",
+      "hexa_solver.pyc.1shot.cdc.py:222-224",
+      "hexa_deep_solver.pyc.1shot.cdc.py:243-245"
+    ],
+    "eliminate_num": 10,
+    "eliminate_num_reference": "card_master_merge_logic.pyc.1shot.das:343-351,2527-2529",
+    "initial_capture_filter": "tcp src port 8013",
+    "capture_reference": "scapy_hexa_sort.pyc.1shot.das:1075-1105",
+    "local_progression_references": [
+      "hexa_solver.pyc.1shot.das:6252-6628",
+      "hexa_solver.pyc.1shot.das:7859-8134"
+    ]
+  },
+  "validated": [
+    "layers_are_ordered_bottom_to_top",
+    "layers_last_entry_is_the_visible_and_mergeable_top",
+    "colour5_is_cyan",
+    "full_server_snapshot_can_repeat_unchanged_after_local_game_progress",
+    "recovered_original_design_captures_initial_server_state_then_simulates_each_move_locally",
+    "outbound_capture_is_not_required_for_a_precomputed_assistant_plan"
+  ],
+  "correction": {
+    "evidence": "E-051",
+    "still_valid": "observed before/after aggregate state and colour-4 count conservation",
+    "withdrawn_interpretation": "the transition represented exactly one placement or one placement consumed two waits",
+    "reason": "full server DTO can lag or batch local moves; recovered simulate_move removes exactly one selected wait card"
+  },
+  "not_validated": [
+    "live_burn_at_ten",
+    "live_cascade_tie_breaks",
+    "score_and_combo_defaults_for_this_level",
+    "complete_solver_plan"
+  ],
+  "implementation_decision": {
+    "snapshot_layer_order": "bottom_to_top",
+    "solver_ready": false,
+    "capture_direction": "keep_server_to_client_initial_state_only",
+    "state_progression": "use_recovered_local_simulator_after_validation"
+  },
+  "agent_side_effects": "read_sanitized_snapshot_and_static_recovered_files_only"
+}

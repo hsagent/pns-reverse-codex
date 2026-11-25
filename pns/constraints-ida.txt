@@ -1,0 +1,4 @@
+ida-pro-mcp==2.0.0
+idapro==0.0.9
+tomli-w==1.2.0
+setuptools==84.2.1

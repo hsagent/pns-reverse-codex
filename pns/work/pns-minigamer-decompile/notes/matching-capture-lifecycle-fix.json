@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-11-17T15:50:00+03:00",
+  "component": "Matching Master capture controller",
+  "root_cause": "controller used a removed hardcoded Npcap GUID and launched TShark directly",
+  "fixes": [
+    "dynamic Win32 adapter enumeration and exact local-IP matching",
+    "explicit Auto/PC/LDPlayer source selection",
+    "exact server-to-client TCP tuple rather than broad source-port filter",
+    "Job-owned Python capture host with 15-second duration",
+    "visible startup, active, exit-code and no-snapshot statuses",
+    "owned process-tree shutdown on Stop/window close",
+    "latest cards snapshot emitted only after a successful capture window"
+  ],
+  "tests": {
+    "full_suite_total": 218,
+    "full_suite_passed": 218,
+    "controller_lifecycle_tests": 4
+  },
+  "live_check": {
+    "capture_window_seconds": 15,
+    "process_started": true,
+    "process_exited_normally": true,
+    "packets": 0,
+    "cards_snapshot_received": false,
+    "result": "no_cards_due_to_no_traffic_in_window"
+  },
+  "matching_solver_modified": false,
+  "tetromino_modified_by_this_fix": false,
+  "raw_pcap_or_payload_retained": false
+}

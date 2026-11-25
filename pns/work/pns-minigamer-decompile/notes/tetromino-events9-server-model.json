@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-11-17T21:18:00+03:00",
+  "build": "events-9",
+  "problem": "after placing all three Tetromino pieces, fragmented new figures were not shown and local field could lag",
+  "event_model": {
+    "piece_fragments_grouped_by": "controller piece_batch_id",
+    "batch_window_seconds": 0.75,
+    "same_score_required": true,
+    "disjoint_slots_required": true,
+    "events_render_immediately": true,
+    "manual_step_button_present": false,
+    "late_solver_results_rejected": true
+  },
+  "field_model": {
+    "authoritative_blockMap_has_priority": true,
+    "recommendation_model_optional": true,
+    "recommendation_model_default_enabled_in_gui": true,
+    "prediction_is_labelled_not_server_confirmed": true,
+    "direct_three_to_three_refill_applies_old_plan_once": true,
+    "unknown_or_mismatched_generation_does_not_invent_placements": true
+  },
+  "safety": {
+    "generic_battle_row_col_does_not_mutate_tetromino": true,
+    "reconnect_clears_runtime_state_and_cache": true,
+    "piece_map_error_clears_batch": true,
+    "empty_map_clears_pieces": true
+  },
+  "tests": {
+    "total": 230,
+    "passed": 230,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 9.945
+  },
+  "live_refill_after_fix_verified": false,
+  "matching_master_modified": false,
+  "raw_payload_or_pcap_retained": false,
+  "game_control_or_packet_transmission": false
+}

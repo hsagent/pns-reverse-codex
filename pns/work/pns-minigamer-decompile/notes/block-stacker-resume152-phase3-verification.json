@@ -1,0 +1,32 @@
+{
+  "status": "full_server_endpoint_matches",
+  "observed_at": "2026-11-25",
+  "source_sha256": "4d815e70ce694011e845749235af56abd136756989fb9bcb9f5e7dfb5a4eee16",
+  "expected_plan_move_index": 2,
+  "performed_action": [
+    59,
+    16
+  ],
+  "comparison": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "waits",
+      "cells"
+    ],
+    "new_preview_groups": 5
+  },
+  "score": 163,
+  "board_cards": 16,
+  "screenshot": {
+    "source": "Russian Underground  VR Screenshot 2026.11.25 - 19.00.41.22.png",
+    "sha256": "1d52f8bd94d458ba2a21d94893b5814fd568aefbac0eb0429f55d6269bbdd427",
+    "observed": "score163;green burn complete;red stackat16;empty15and10;red and cyan remaining in queue",
+    "privacy": "External screenshot not copied;includes unrelated desktop UI"
+  },
+  "scope": "Full endpoint verified;animation order not established by screenshot",
+  "next_action_pending": [
+    58,
+    10
+  ]
+}

@@ -1,0 +1,45 @@
+[OK] routing.json routes=44
+[OK] routing.json: all routes have label/skill/keywords
+[FAIL] routing.json missing skill files: R1,R2,R3,R4,R6,R7,R8,R9,R11,R13,R14,R16,R17,R21,R23,R24,R27,R44,R28,R29,R31,R32,R33,R34,R37,R38,R41,R0
+fatal: not a git repository (or any of the parent directories): .git
+[OK] routing.json priority covers all routes (1:1)
+[OK] MASTER-ROUTING.md priority table matches routing.json
+[OK] benchmark cases=178
+[OK] benchmark expect ids well-formed
+[OK] benchmark expects all exist in routing.json
+[OK] benchmark covers every routing.json route
+[OK] INDEX.md present (generated)
+[OK] master-route.ps1 has no hardcoded routing table
+[OK] artifact ops/IDENTITY.md
+[OK] artifact ops/scope-contract.md
+[OK] artifact ops/evidence-finding-path.md
+[OK] artifact ops/role-map.md
+[OK] artifact ops/timeline-workitem.md
+[OK] artifact ops/sandbox-profile.md
+[OK] artifact ops/skill-supply-chain.md
+[OK] artifact ops/README.md
+[OK] artifact references/community-security-skills.md
+[OK] artifact references/domain-coverage-map.md
+[OK] artifact attack-chain/references/lifecycle-checklist.md
+[OK] artifact reverse-engineering/references/re-agent-workflow.md
+[OK] artifact pentest-tools/references/recon-pipeline.md
+[OK] artifact MASTER-ROUTING.md
+[OK] artifact scripts/master-route.ps1
+[OK] artifact scripts/case-init.ps1
+[OK] artifact scripts/lib/WorkRoot.ps1
+[OK] artifact scripts/lib/RouteScope.ps1
+[OK] artifact case-review/SKILL.md
+[OK] artifact case-review/scripts/review_case.py
+[OK] artifact docs-generator/references\security-report-templates.md
+[OK] artifact docs-generator/references\vendor-report-rules.md
+[OK] artifact field-journal/_template.md
+[OK] hub link scope in MASTER-ROUTING.md
+[OK] hub identity MASTER-ROUTING.md
+Get-Content : Cannot find path 'I:\reverse-skill-main\skills\SKILL.md' because it does not exist.
+At I:\reverse-skill-main\skills\scripts\verify-routing-coherence.ps1:139 char:10
++     $t = Get-Content (Join-Path $skillsRoot $hub) -Raw -Encoding UTF8
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (I:\reverse-skill-main\skills\SKILL.md:String) [Get-Content], ItemNotFou 
+   ndException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 

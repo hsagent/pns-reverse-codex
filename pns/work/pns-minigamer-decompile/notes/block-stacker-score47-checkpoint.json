@@ -1,0 +1,61 @@
+{
+  "milestone": "block_stacker_score47_live_checkpoint",
+  "operator_screenshot_at": "2026-11-20T20:53:43Z",
+  "snapshot_observed_at": "2026-11-20T20:52:41.8348471Z",
+  "snapshot_sha256": "bb1f032b65f256f67a825eba652e05c12e6a97cb09965820cc09fc41876b71c8",
+  "snapshot_length": 4855,
+  "snapshot_summary": {
+    "score": 47,
+    "active_cells": 22,
+    "board_cards": 11,
+    "candidate_free_positions": 11,
+    "wait_ids": [25, 26, 24],
+    "wait_layers_bottom_to_top": [
+      [{"colour": 1, "count": 2}, {"colour": 8, "count": 2}],
+      [{"colour": 7, "count": 3}],
+      [{"colour": 5, "count": 4}]
+    ],
+    "remaining_refresh_groups": 3,
+    "lockScoreCells": {},
+    "lockScoreCards": {"1": 300, "2": 450},
+    "maximum_unlocked_top_count": 9,
+    "all_unlocked_top_counts_below_10": true
+  },
+  "capture_diagnostics_from_screenshot": {
+    "packets": 17,
+    "json_frames": 7,
+    "stacker_snapshots": 1,
+    "rejected_snapshots": 1,
+    "waiting_gap": 0,
+    "waiting_prefix": 0,
+    "blocked_flows": 0,
+    "resync_events": 1,
+    "resync_discarded_bytes": 1320
+  },
+  "visual_correlation": {
+    "wait25": "magenta top over red lower layer",
+    "wait26": "purple count3",
+    "wait24": "cyan count4",
+    "board20_cell30": "far-right purple count7",
+    "screenshot_retained": false
+  },
+  "validated": [
+    "full_server_dto_eventually_updates_after_multiple_local_moves",
+    "score_and_queue_match_the_user_screenshot",
+    "bottom_to_top_order_is_visible_again_on_wait25",
+    "all_current_unlocked_top_counts_are_below_the_static_burn_threshold"
+  ],
+  "not_validated": [
+    "exact_score_delta_per_burn",
+    "combo_score_state",
+    "which_intermediate_moves_produced_score47",
+    "complete_solver_plan"
+  ],
+  "next_controlled_probe": {
+    "starting_score": 47,
+    "action": "place the current purple count3 waiting stack on the free grey cell directly below the far-right purple count7 board stack",
+    "expected_static_result": "single-neighbour purple 3+7 reaches 10 and burns",
+    "required_observation": "take a screenshot immediately after this one move before placing another stack"
+  },
+  "agent_side_effects": "read_and_hash_sanitized_snapshot_and_analyze_user_supplied_screenshot_only"
+}

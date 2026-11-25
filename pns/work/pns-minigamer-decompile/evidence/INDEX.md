@@ -1,0 +1,105 @@
+# Evidence index
+
+| id | severity | status | title | file |
+|----|----------|--------|-------|------|
+- E-001 | n/a_re | validated | Verified PNS MiniGamer sample identity | E-001.md
+- E-002 | n/a_re | validated | PyInstaller CPython 3.11 packaging and PE imports | E-002.md
+- E-003 | n/a_re | validated | Statically extracted PyArmor 015570 runtime | E-003.md
+- E-004 | n/a_re | validated | Recovered main launcher disassembly | E-004.md
+- E-005 | n/a_re | validated | Recovered Python-like Match3Solver representation | E-005.md
+- E-006 | n/a_re | validated | Validated owner offline source milestone | E-006.md
+- E-007 | n/a_re | validated | Validated owner offline source milestone M2 | E-007.md
+- E-008 | n/a_re | validated | Validated Matching Master passive Npcap capture | E-008.md
+- E-009 | n/a_re | validated | Validated Matching Master assistant-only progress planner | E-009.md
+- E-010 | n/a_re | validated | Validated terminal Matching Master assistant search | E-010.md
+- E-012 | n/a_re | validated | Validated readable Matching Master board and passive GUI rescan | E-012.md
+- E-013 | n/a_re | validated | Validated Matching Master no-solution and unknown-bypass outcomes | E-013.md
+- E-014 | n/a_re | validated | Validated Matching Master bitmask and Numba JIT search | E-014.md
+- E-015 | n/a_re | validated | Validated Matching Master transposition JIT search | E-015.md
+- E-016 | n/a_re | validated | Validated Matching Master screenshot tile crop editor | E-016.md
+- E-017 | n/a_re | validated | Validated transparent current-step tile outline | E-017.md
+- E-018 | n/a_re | validated | Validated Укладчик блоков assistant M1 | E-018.md
+- E-019 | n/a_re | validated | Validated Tetromino Master continuous PC and LDPlayer listener | E-019.md
+- E-020 | n/a_re | validated | Validated Tetromino LDPlayer listener diagnostic fix | E-020.md
+- E-022 | n/a_re | validated | Validated Tetromino no-redraw diagnosis | E-022.md
+- E-023 | n/a_re | validated | Validated Tetromino local field tracking | E-023.md
+- E-024 | n/a_re | validated | Validated Tetromino outbound placement tracking | E-024.md
+- E-025 | n/a_re | validated | Validated Tetromino confirmed board persistence | E-025.md
+- E-026 | n/a_re | validated | Validated Tetromino pieces-only board preservation | E-026.md
+- E-027 | n/a_re | validated | Validated Tetromino fragmented piece refill aggregation | E-027.md
+- E-028 | n/a_re | validated | Validated immediate Tetromino event updates without manual step | E-028.md
+- E-029 | n/a_re | validated | Validated Tetromino adapter recovery reset and uninterrupted solver | E-029.md
+- E-030 | n/a_re | validated | Validated observed Tetromino block DTO wire format correction | E-030.md
+- E-031 | n/a_re | validated | Validated Tetromino events-7 runtime pipeline correction | E-031.md
+- E-032 | n/a_re | validated | Validated Tetromino events-7 live board and pieces state | E-032.md
+- E-033 | n/a_re | validated | Validated Matching Master capture lifecycle fix | E-033.md
+- E-034 | n/a_re | validated | Accepted Matching Master runtime capture | E-034.md
+- E-035 | n/a_re | validated | Validated Tetromino events-8 fragmented refill correction | E-035.md
+- E-036 | n/a_re | validated | Validated Tetromino events-8 batch boundary hardening | E-036.md
+- E-037 | n/a_re | validated | Validated Tetromino events-9 refill state model | E-037.md
+- E-038 | n/a_re | validated | Validated Tetromino events-9 immediate event state | E-038.md
+- E-039 | n/a_re | validated | Validated Tetromino events-10 fail-safe field | E-039.md
+- E-040 | n/a_re | validated | Validated Tetromino events-10 fail-safe field | E-040.md
+- E-041 | n/a_re | validated | Validated Tetromino events-11 live snapshot semantics | E-041.md
+- E-042 | n/a_re | validated | Validated Tetromino events-12 passive screen synchronization | E-042.md
+- E-043 | n/a_re | validated | Validated Tetromino events-12 passive screen synchronization | E-043.md
+- E-044 | n/a_re | validated | Validated Tetromino events-13 traffic-only mode | E-044.md
+- E-045 | n/a_re | validated | Validated final Tetromino events-13 traffic-only source | E-045.md
+- E-046 | n/a_re | validated | Validated Tetromino events-15 actual placement tracking | E-046.md
+- E-047 | n/a_re | validated | Accepted Tetromino events-15 runtime checkpoint | E-047.md
+- E-048 | n/a_re | validated | Block Stacker stage-1 diagnostic monitor source/offscreen validation | E-048.md
+- E-049 | n/a_re | validated | Operator-confirmed Block Stacker stage-1 application launch | E-049.md
+- E-050 | n/a_re | validated | First live sanitized Block Stacker DTO captured by stage-1 monitor | E-050.md
+- E-051 | n/a_re | validated | First controlled Block Stacker move preserves same-colour count during aggregation | E-051.md
+- E-052 | n/a_re | validated | User screenshot maps Block Stacker internal cells and confirms lockScoreCards thresholds | E-052.md
+- E-053 | n/a_re | validated | Block Stacker layers are bottom-to-top and local progression follows the initial DTO | E-053.md
+- E-054 | n/a_re | validated | Block Stacker score-47 live checkpoint after several local moves | E-054.md
+- E-055 | n/a_re | validated | Block Stacker supported-subset placement simulator passes reviewed offline validation | E-055.md
+- E-056 | n/a_re | validated | Single orange 3+8 burn removes eleven; observed score67 to78; 336 offline tests pass | E-056.md
+- E-057 | n/a_re | validated_static_and_offline_only | Windows ABI native BCC recovery and isolated explicit-config score reference; 342 tests | E-057.md
+- E-058 | n/a_re | validated_static_and_offline_only | Multi-neighbour BCC selector ported; 347 tests; donor-recheck probe prepared | E-058.md
+- E-059 | n/a_re | in_progress_operator_validation | Prep1 red5 at cell9 visually matches score78; full DTO remains stale | E-059.md
+- E-060 | n/a_re | validated_single_live_sequence_and_offline_tests | Operator video and DTO confirm red12 burn, pink remainder, score90; 352 tests | E-060.md
+- E-061 | n/a_re | in_progress_operator_validation | Orange aggregation at18 visually matches score90; green15 probe preparation | E-061.md
+- E-062 | n/a_re | validated_single_operator_video_and_offline_test | Actual yellow placement at8 reproduces two transfers, score90; green15 probe pending | E-062.md
+- E-063 | n/a_re | validated_single_live_sequence_and_offline_test | Green15 burn,score105 and complete refreshed DTO match prediction | E-063.md
+- E-064 | n/a_re | validated_offline_only | Bounded source-subset planner,explicit config and failure reporting;360 tests | E-064.md
+- E-065 | n/a_re | in_progress_operator_validation | Recorded orange18->12,score105; active-donor probe prep1 matches | E-065.md
+- E-066 | n/a_re | validated_operator_screenshot_and_model_reconstruction | Actual green33 at9; old occupied-cell probe cancelled; continuation and visual target2 | E-066.md
+- E-067 | n/a_re | validated_operator_video_and_offline_test | Yellow12 burn and blue remainder at2; score117 | E-067.md
+- E-068 | n/a_re | validated_operator_screenshot_and_offline_test | Cyan6 at16 and empty15; score117 | E-068.md
+- E-069 | n/a_re | in_progress_operator_validation | Purple-over-orange at18 confirmed; mixed-donor test pending;362 tests | E-069.md
+- E-070 | n/a_re | validated_operator_video_and_offline_test | Purple5 then exposed orange8 sequence recorded;363 tests | E-070.md
+- E-071 | n/a_re | pending_server_coordinate_confirmation | Red placement appears beside450,not requested below;refresh requested before next probe | E-071.md
+- E-072 | n/a_re | validated_server_snapshot_and_offline_replay | Refreshed117 confirms cyan39at1/red41at30; red25 plan cancelled | E-072.md
+- E-073 | n/a_re | validated_static_and_offline_only | Focus/FIFO and burn-wave scheduler recovered with cascade/invariant tests | E-073.md
+- E-074 | n/a_re | validated_static_and_offline_only | Isolated inclusive unlock transition;375 app tests pass; UI solver disabled | E-074.md
+- E-075 | n/a_re | validated_static_only | UI sequence starter replaces pending steps; unlock caller order recovered,full interleaving unported | E-075.md
+- E-076 | n/a_re | in_progress_operator_validation | Revised red30 reactive-donor path replayed; first three marked preparations requested | E-076.md
+- E-077 | n/a_re | validated_operator_video_and_offline_test | Three marked preparations match;orange11 reaches128; next three preparations requested | E-077.md
+- E-078 | n/a_re | validated_operator_video_and_offline_test | Second three preparations match at128;blue6/cyan7/green5/pink2 | E-078.md
+- E-079 | n/a_re | validated_server_snapshot_and_offline_replay | Actual wrong-card green50->31 confirmed128;red probe not performed;5 new groups | E-079.md
+- E-080 | n/a_re | superseded_by_E-081 | Historical pink12 probe plan;recorded final ordering now inE-081 | E-080.md
+- E-081 | n/a_re | validated_operator_video_and_offline_test | Blue recheck before pink12 burn;140 video endpoint,full140 DTO unavailable | E-081.md
+- E-082 | n/a_re | validated_structural_diagnostic_and_offline_tests | Impossible JSON array start in binary header;bounded Block Stacker scanner fix | E-082.md
+- E-083 | n/a_re | validated_server_snapshot_and_operator_confirmation | Traffic-4 works;new-round24/5cards independently captured and preserved | E-083.md
+- E-084 | n/a_re | validated_server_snapshot_and_offline_replay | New red14->19 burns11;independent35/4cards and five newly exposed preview groups | E-084.md
+- E-085 | n/a_re | in_progress_operator_validation | Offline two-burn plan from35;first3 marked preparations requested;combo not yet observed | E-085.md
+- E-086 | n/a_re | validated_server_snapshot_and_offline_replay | First3 double-burn preparations match35/7cards;remaining16/17,6future groups | E-086.md
+- E-087 | n/a_re | validated_server_snapshot_and_offline_replay | Second3 preparations match35/9cards andpink7;remaining19/20 | E-087.md
+- E-088 | n/a_re | validated_server_snapshot_and_operator_sequence | Controlled live double burn confirms combo bonus six | E-088.md
+- E-089 | n/a_re | validated_runtime_liveness_and_offline_tests | Block Stacker heartbeat distinguishes idle active capture from stopped host | E-089.md
+- E-090 | n/a_re | validated_archived_server_snapshots_and_offline_replay | Last Kilo cyan/purple152 transition fully matches;oldpurple5 claim corrected | E-090.md
+- E-091 | n/a_re | validated_offline_only_operator_first_move_pending | Semantic checkpoint comparison;399 app tests;candidate152->208 replayed,first54->8 requested | E-091.md
+- E-092 | n/a_re | first_preparation_server_confirmed_second_pending_server | Resumed54->8 full DTO matches;56->15 screenshot matches,full refresh requested before burn | E-092.md
+- E-093 | n/a_re | validated_server_snapshot_and_offline_replay | Both resumed preparations match full152/17cards DTO;remaining suffix replayed from observed state;only59->16 requested | E-093.md
+- E-094 | n/a_re | validated_server_snapshot_and_offline_regression | Green11 burn confirmed163/full DTO;five new preview groups;400 app tests pass | E-094.md
+- E-095 | n/a_re | validated_server_snapshot_and_offline_replay | Red11 burn confirmed174/full DTO;pink1 remainder;no animation video | E-095.md
+- E-096 | n/a_re | validated_server_snapshot_and_offline_replay | Cyan10 burn confirmed184/full DTO;blue2 exposed;new trio and remaining horizon match | E-096.md
+- E-097 | n/a_re | validated_operator_video_and_full_server_endpoint | Purple2 transfer then yellow2 recheck then purple11 burn;full195/14cards DTO matches;only62->26 requested | E-097.md
+- E-098 | n/a_re | validated_operator_video_and_full_server_endpoint | Blue8 thenblue2 transfer beforeblue13burn;full208/12cards DTO matches;seven-move continuation complete | E-098.md
+- E-099 | n/a_re | validated_adb_input_and_full_server_endpoint | First60->26 through user-authorized LDPlayer ADB;full208/waits63-65 endpoint matches | E-099.md
+- E-100 | n/a_re | validated_adb_sequence_with_independent_full_endpoints | All11 ADB moves208->243 match independent full DTOs;402 tests;queue recenter and Continue refresh handled | E-100.md
+- E-101 | n/a_re | validated_adb_sequence_with_independent_full_endpoints | All12 additional ADB moves243->299 match full DTOs;real299 regression | E-101.md
+- E-102 | n/a_re | validated_narrow_inert_unlock_only | Three moves299->310;terminal blue11 burn removes card1 lock300 with no new chain;415tests | E-102.md
+- E-103 | n/a_re | validated_case_capture_fix | Restarted LDPlayer ADB works;capture follows one adapter owning the selected socket;289 full state unchanged | E-103.md

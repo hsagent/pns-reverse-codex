@@ -1,0 +1,1126 @@
+[
+  {
+    "module": "hexa_game",
+    "sha256": "91fae6b6f25d97cadab724dfc97823cf6f1735c43b3db7e37fa8bf6e9ea31a82",
+    "payload_unchanged": true,
+    "static_only": true,
+    "address_to_source_offset": "address - 0x180001000",
+    "registered_methods": [
+      {
+        "method": "tr",
+        "bcc_id": "__pyarmor_bcc_35518__",
+        "native_label": "bcc_22",
+        "address": "0x180001180",
+        "source_file_offset": 384
+      },
+      {
+        "method": "hex_to_pixel",
+        "bcc_id": "__pyarmor_bcc_35519__",
+        "native_label": "bcc_71",
+        "address": "0x1800012f0",
+        "source_file_offset": 752
+      },
+      {
+        "method": "create_hexagon_points",
+        "bcc_id": "__pyarmor_bcc_35520__",
+        "native_label": "bcc_77",
+        "address": "0x180001720",
+        "source_file_offset": 1824
+      },
+      {
+        "method": "draw_hexagon",
+        "bcc_id": "__pyarmor_bcc_35521__",
+        "native_label": "bcc_89",
+        "address": "0x180002160",
+        "source_file_offset": 4448
+      },
+      {
+        "method": "draw_transparent_hexagon",
+        "bcc_id": "__pyarmor_bcc_35522__",
+        "native_label": "bcc_95",
+        "address": "0x180002750",
+        "source_file_offset": 5968
+      },
+      {
+        "method": "draw_text",
+        "bcc_id": "__pyarmor_bcc_35523__",
+        "native_label": "bcc_108",
+        "address": "0x1800039c0",
+        "source_file_offset": 10688
+      },
+      {
+        "method": "_restore_window_position",
+        "bcc_id": "__pyarmor_bcc_35524__",
+        "native_label": "bcc_144",
+        "address": "0x180003f50",
+        "source_file_offset": 12112
+      },
+      {
+        "method": "set_display_mode_preserving_position",
+        "bcc_id": "__pyarmor_bcc_35525__",
+        "native_label": "bcc_171",
+        "address": "0x180004ef0",
+        "source_file_offset": 16112
+      },
+      {
+        "method": "hex_contains_point",
+        "bcc_id": "__pyarmor_bcc_35526__",
+        "native_label": "bcc_179",
+        "address": "0x180005350",
+        "source_file_offset": 17232
+      },
+      {
+        "method": "calculate_dynamic_window_size",
+        "bcc_id": "__pyarmor_bcc_35527__",
+        "native_label": "bcc_192",
+        "address": "0x180006430",
+        "source_file_offset": 21552
+      },
+      {
+        "method": "get_unicode_font",
+        "bcc_id": "__pyarmor_bcc_35528__",
+        "native_label": "bcc_263",
+        "address": "0x1800084b0",
+        "source_file_offset": 29872
+      },
+      {
+        "method": "MergingLogic.__init__",
+        "bcc_id": "__pyarmor_bcc_35529__",
+        "native_label": "bcc_311",
+        "address": "0x1800096d0",
+        "source_file_offset": 34512
+      },
+      {
+        "method": "MergingLogic.reset_cascade_focus",
+        "bcc_id": "__pyarmor_bcc_35530__",
+        "native_label": "bcc_320",
+        "address": "0x180009ca0",
+        "source_file_offset": 36000
+      },
+      {
+        "method": "MergingLogic._set_cascade_focus_if_revealed",
+        "bcc_id": "__pyarmor_bcc_35531__",
+        "native_label": "bcc_324",
+        "address": "0x180009e30",
+        "source_file_offset": 36400
+      },
+      {
+        "method": "MergingLogic.get_adjacent_cells",
+        "bcc_id": "__pyarmor_bcc_35532__",
+        "native_label": "bcc_353",
+        "address": "0x18000a7b0",
+        "source_file_offset": 38832
+      },
+      {
+        "method": "MergingLogic.find_connected_cells_by_color",
+        "bcc_id": "__pyarmor_bcc_35533__",
+        "native_label": "bcc_393",
+        "address": "0x18000bea0",
+        "source_file_offset": 44704
+      },
+      {
+        "method": "MergingLogic._predict_future_connections",
+        "bcc_id": "__pyarmor_bcc_35534__",
+        "native_label": "bcc_486",
+        "address": "0x18000f520",
+        "source_file_offset": 58656
+      },
+      {
+        "method": "MergingLogic.get_priority_score",
+        "bcc_id": "__pyarmor_bcc_35535__",
+        "native_label": "bcc_522",
+        "address": "0x180010bf0",
+        "source_file_offset": 64496
+      },
+      {
+        "method": "MergingLogic.calculate_merge_weight",
+        "bcc_id": "__pyarmor_bcc_35536__",
+        "native_label": "bcc_544",
+        "address": "0x180011410",
+        "source_file_offset": 66576
+      },
+      {
+        "method": "MergingLogic._calculate_cascade_bonus",
+        "bcc_id": "__pyarmor_bcc_35537__",
+        "native_label": "bcc_638",
+        "address": "0x180011a10",
+        "source_file_offset": 68112
+      },
+      {
+        "method": "MergingLogic.determine_target_cell_with_weight",
+        "bcc_id": "__pyarmor_bcc_35538__",
+        "native_label": "bcc_690",
+        "address": "0x180013710",
+        "source_file_offset": 75536
+      },
+      {
+        "method": "MergingLogic.process_merging",
+        "bcc_id": "__pyarmor_bcc_35539__",
+        "native_label": "bcc_769",
+        "address": "0x180017160",
+        "source_file_offset": 90464
+      },
+      {
+        "method": "MergingLogic._start_card_master_step_sequence",
+        "bcc_id": "__pyarmor_bcc_35540__",
+        "native_label": "bcc_812",
+        "address": "0x180018f30",
+        "source_file_offset": 98096
+      },
+      {
+        "method": "MergingLogic._queue_next_card_master_step",
+        "bcc_id": "__pyarmor_bcc_35541__",
+        "native_label": "bcc_818",
+        "address": "0x1800193f0",
+        "source_file_offset": 99312
+      },
+      {
+        "method": "MergingLogic._queue_card_master_burn",
+        "bcc_id": "__pyarmor_bcc_35542__",
+        "native_label": "bcc_845",
+        "address": "0x18001a520",
+        "source_file_offset": 103712
+      },
+      {
+        "method": "MergingLogic._queue_card_master_merge",
+        "bcc_id": "__pyarmor_bcc_35543__",
+        "native_label": "bcc_861",
+        "address": "0x18001b1c0",
+        "source_file_offset": 106944
+      },
+      {
+        "method": "MergingLogic._apply_card_master_merge_immediately",
+        "bcc_id": "__pyarmor_bcc_35544__",
+        "native_label": "bcc_901",
+        "address": "0x18001dc50",
+        "source_file_offset": 117840
+      },
+      {
+        "method": "MergingLogic._apply_card_master_burn_immediately",
+        "bcc_id": "__pyarmor_bcc_35545__",
+        "native_label": "bcc_914",
+        "address": "0x18001ed20",
+        "source_file_offset": 122144
+      },
+      {
+        "method": "MergingLogic._check_path_without_locked_cells",
+        "bcc_id": "__pyarmor_bcc_35546__",
+        "native_label": "bcc_1156",
+        "address": "0x18001f5e0",
+        "source_file_offset": 124384
+      },
+      {
+        "method": "EnhancedMoveCalculator.__init__",
+        "bcc_id": "__pyarmor_bcc_35547__",
+        "native_label": "bcc_1445",
+        "address": "0x180020870",
+        "source_file_offset": 129136
+      },
+      {
+        "method": "EnhancedMoveCalculator._capture_game_state",
+        "bcc_id": "__pyarmor_bcc_35548__",
+        "native_label": "bcc_1484",
+        "address": "0x180020fa0",
+        "source_file_offset": 130976
+      },
+      {
+        "method": "EnhancedMoveCalculator._analyze_field_colors",
+        "bcc_id": "__pyarmor_bcc_35549__",
+        "native_label": "bcc_1494",
+        "address": "0x180021da0",
+        "source_file_offset": 134560
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_arrival_probability",
+        "bcc_id": "__pyarmor_bcc_35550__",
+        "native_label": "bcc_1566",
+        "address": "0x1800227c0",
+        "source_file_offset": 137152
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_field_synergy",
+        "bcc_id": "__pyarmor_bcc_35551__",
+        "native_label": "bcc_1598",
+        "address": "0x180022c20",
+        "source_file_offset": 138272
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_combo_potential",
+        "bcc_id": "__pyarmor_bcc_35552__",
+        "native_label": "bcc_1611",
+        "address": "0x1800232d0",
+        "source_file_offset": 139984
+      },
+      {
+        "method": "EnhancedMoveCalculator._find_merge_opportunities_for_color",
+        "bcc_id": "__pyarmor_bcc_35553__",
+        "native_label": "bcc_1624",
+        "address": "0x1800239c0",
+        "source_file_offset": 141760
+      },
+      {
+        "method": "EnhancedMoveCalculator._analyze_layer_opportunities",
+        "bcc_id": "__pyarmor_bcc_35554__",
+        "native_label": "bcc_1669",
+        "address": "0x180025040",
+        "source_file_offset": 147520
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_accessibility_moves",
+        "bcc_id": "__pyarmor_bcc_35555__",
+        "native_label": "bcc_1694",
+        "address": "0x180025cd0",
+        "source_file_offset": 150736
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_multi_move_potential",
+        "bcc_id": "__pyarmor_bcc_35556__",
+        "native_label": "bcc_1720",
+        "address": "0x180026990",
+        "source_file_offset": 154000
+      },
+      {
+        "method": "EnhancedMoveCalculator._estimate_total_chips_in_group",
+        "bcc_id": "__pyarmor_bcc_35557__",
+        "native_label": "bcc_1738",
+        "address": "0x180026fb0",
+        "source_file_offset": 155568
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_synergy_potential",
+        "bcc_id": "__pyarmor_bcc_35558__",
+        "native_label": "bcc_1751",
+        "address": "0x1800278c0",
+        "source_file_offset": 157888
+      },
+      {
+        "method": "EnhancedMoveCalculator._find_strategic_opportunities",
+        "bcc_id": "__pyarmor_bcc_35559__",
+        "native_label": "bcc_1771",
+        "address": "0x1800280f0",
+        "source_file_offset": 159984
+      },
+      {
+        "method": "EnhancedMoveCalculator._estimate_cascade_potential",
+        "bcc_id": "__pyarmor_bcc_35560__",
+        "native_label": "bcc_1805",
+        "address": "0x180029150",
+        "source_file_offset": 164176
+      },
+      {
+        "method": "EnhancedMoveCalculator._build_strategic_plan",
+        "bcc_id": "__pyarmor_bcc_35561__",
+        "native_label": "bcc_1813",
+        "address": "0x1800295f0",
+        "source_file_offset": 165360
+      },
+      {
+        "method": "EnhancedMoveCalculator.verify_refreshs_analysis",
+        "bcc_id": "__pyarmor_bcc_35562__",
+        "native_label": "bcc_1906",
+        "address": "0x18002ac40",
+        "source_file_offset": 171072
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_future_aware_value",
+        "bcc_id": "__pyarmor_bcc_35563__",
+        "native_label": "bcc_2075",
+        "address": "0x18002dca0",
+        "source_file_offset": 183456
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_geometric_position_value",
+        "bcc_id": "__pyarmor_bcc_35564__",
+        "native_label": "bcc_2162",
+        "address": "0x18002e4d0",
+        "source_file_offset": 185552
+      },
+      {
+        "method": "EnhancedMoveCalculator._simulate_placement_cascade",
+        "bcc_id": "__pyarmor_bcc_35565__",
+        "native_label": "bcc_2203",
+        "address": "0x18002f330",
+        "source_file_offset": 189232
+      },
+      {
+        "method": "EnhancedMoveCalculator._find_empty_cells",
+        "bcc_id": "__pyarmor_bcc_35566__",
+        "native_label": "bcc_2230",
+        "address": "0x18002fe00",
+        "source_file_offset": 192000
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_strategic_priority",
+        "bcc_id": "__pyarmor_bcc_35567__",
+        "native_label": "bcc_2241",
+        "address": "0x180030570",
+        "source_file_offset": 193904
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_field_synergy_for_color",
+        "bcc_id": "__pyarmor_bcc_35568__",
+        "native_label": "bcc_2266",
+        "address": "0x180031220",
+        "source_file_offset": 197152
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_burn_potential_for_color",
+        "bcc_id": "__pyarmor_bcc_35569__",
+        "native_label": "bcc_2274",
+        "address": "0x1800315b0",
+        "source_file_offset": 198064
+      },
+      {
+        "method": "EnhancedMoveCalculator._analyze_multi_move_burn_scenarios",
+        "bcc_id": "__pyarmor_bcc_35570__",
+        "native_label": "bcc_2306",
+        "address": "0x180032040",
+        "source_file_offset": 200768
+      },
+      {
+        "method": "EnhancedMoveCalculator._estimate_future_chips_of_color",
+        "bcc_id": "__pyarmor_bcc_35571__",
+        "native_label": "bcc_2353",
+        "address": "0x1800333d0",
+        "source_file_offset": 205776
+      },
+      {
+        "method": "EnhancedMoveCalculator._analyze_hidden_chips_of_color",
+        "bcc_id": "__pyarmor_bcc_35572__",
+        "native_label": "bcc_2370",
+        "address": "0x180033e80",
+        "source_file_offset": 208512
+      },
+      {
+        "method": "EnhancedMoveCalculator._calculate_scenario_probability",
+        "bcc_id": "__pyarmor_bcc_35573__",
+        "native_label": "bcc_2420",
+        "address": "0x180034a10",
+        "source_file_offset": 211472
+      },
+      {
+        "method": "EnhancedMoveCalculator._evaluate_burn_scenario",
+        "bcc_id": "__pyarmor_bcc_35574__",
+        "native_label": "bcc_2449",
+        "address": "0x180034d90",
+        "source_file_offset": 212368
+      },
+      {
+        "method": "EnhancedMoveCalculator._identify_focus_colors",
+        "bcc_id": "__pyarmor_bcc_35575__",
+        "native_label": "bcc_2541",
+        "address": "0x180035480",
+        "source_file_offset": 214144
+      },
+      {
+        "method": "MoveCalculator.__init__",
+        "bcc_id": "__pyarmor_bcc_35576__",
+        "native_label": "bcc_2567",
+        "address": "0x180035f00",
+        "source_file_offset": 216832
+      },
+      {
+        "method": "MoveCalculator.calculate_best_moves",
+        "bcc_id": "__pyarmor_bcc_35577__",
+        "native_label": "bcc_2590",
+        "address": "0x1800364f0",
+        "source_file_offset": 218352
+      },
+      {
+        "method": "MoveCalculator._find_optimal_sequence_iterative",
+        "bcc_id": "__pyarmor_bcc_35578__",
+        "native_label": "bcc_2626",
+        "address": "0x1800372c0",
+        "source_file_offset": 221888
+      },
+      {
+        "method": "MoveCalculator._find_best_contextual_move",
+        "bcc_id": "__pyarmor_bcc_35579__",
+        "native_label": "bcc_2679",
+        "address": "0x180038a20",
+        "source_file_offset": 227872
+      },
+      {
+        "method": "MoveCalculator._calculate_future_move_potential",
+        "bcc_id": "__pyarmor_bcc_35580__",
+        "native_label": "bcc_2738",
+        "address": "0x180039fb0",
+        "source_file_offset": 233392
+      },
+      {
+        "method": "MoveCalculator._apply_move_to_simulation",
+        "bcc_id": "__pyarmor_bcc_35581__",
+        "native_label": "bcc_2798",
+        "address": "0x18003baa0",
+        "source_file_offset": 240288
+      },
+      {
+        "method": "MoveCalculator._update_available_cells_after_move",
+        "bcc_id": "__pyarmor_bcc_35582__",
+        "native_label": "bcc_2811",
+        "address": "0x18003c020",
+        "source_file_offset": 241696
+      },
+      {
+        "method": "MoveCalculator._find_best_available_move",
+        "bcc_id": "__pyarmor_bcc_35583__",
+        "native_label": "bcc_2870",
+        "address": "0x18003c780",
+        "source_file_offset": 243584
+      },
+      {
+        "method": "MoveCalculator._calculate_all_moves_for_card",
+        "bcc_id": "__pyarmor_bcc_35584__",
+        "native_label": "bcc_2898",
+        "address": "0x18003d020",
+        "source_file_offset": 245792
+      },
+      {
+        "method": "MoveCalculator._select_optimal_moves",
+        "bcc_id": "__pyarmor_bcc_35585__",
+        "native_label": "bcc_2936",
+        "address": "0x18003de90",
+        "source_file_offset": 249488
+      },
+      {
+        "method": "MoveCalculator._recursive_sequence_analysis",
+        "bcc_id": "__pyarmor_bcc_35586__",
+        "native_label": "bcc_2962",
+        "address": "0x18003e8b0",
+        "source_file_offset": 252080
+      },
+      {
+        "method": "MoveCalculator._update_recommendations",
+        "bcc_id": "__pyarmor_bcc_35587__",
+        "native_label": "bcc_3045",
+        "address": "0x180040b00",
+        "source_file_offset": 260864
+      },
+      {
+        "method": "MoveCalculator.clear_recommendations",
+        "bcc_id": "__pyarmor_bcc_35588__",
+        "native_label": "bcc_3067",
+        "address": "0x180041820",
+        "source_file_offset": 264224
+      },
+      {
+        "method": "MoveCalculator.get_cell_highlight_info",
+        "bcc_id": "__pyarmor_bcc_35589__",
+        "native_label": "bcc_3074",
+        "address": "0x180041a80",
+        "source_file_offset": 264832
+      },
+      {
+        "method": "MoveCalculator.draw_move_recommendations",
+        "bcc_id": "__pyarmor_bcc_35590__",
+        "native_label": "bcc_3093",
+        "address": "0x180041f70",
+        "source_file_offset": 266096
+      },
+      {
+        "method": "MoveCalculator._find_new_empty_cells",
+        "bcc_id": "__pyarmor_bcc_35591__",
+        "native_label": "bcc_3176",
+        "address": "0x1800461d0",
+        "source_file_offset": 283088
+      },
+      {
+        "method": "MoveCalculator._find_best_single_move",
+        "bcc_id": "__pyarmor_bcc_35592__",
+        "native_label": "bcc_3190",
+        "address": "0x1800466a0",
+        "source_file_offset": 284320
+      },
+      {
+        "method": "MoveCalculator._find_empty_cells",
+        "bcc_id": "__pyarmor_bcc_35593__",
+        "native_label": "bcc_3230",
+        "address": "0x180047500",
+        "source_file_offset": 288000
+      },
+      {
+        "method": "MoveCalculator._create_temp_card",
+        "bcc_id": "__pyarmor_bcc_35594__",
+        "native_label": "bcc_3244",
+        "address": "0x180047c70",
+        "source_file_offset": 289904
+      },
+      {
+        "method": "MoveCalculator._save_game_state",
+        "bcc_id": "__pyarmor_bcc_35595__",
+        "native_label": "bcc_3261",
+        "address": "0x180047f10",
+        "source_file_offset": 290576
+      },
+      {
+        "method": "MoveCalculator._restore_game_state",
+        "bcc_id": "__pyarmor_bcc_35596__",
+        "native_label": "bcc_3275",
+        "address": "0x1800485d0",
+        "source_file_offset": 292304
+      },
+      {
+        "method": "MoveCalculator._place_temp_card",
+        "bcc_id": "__pyarmor_bcc_35597__",
+        "native_label": "bcc_3286",
+        "address": "0x180048cb0",
+        "source_file_offset": 294064
+      },
+      {
+        "method": "MoveCalculator._simulate_full_cascade_weight",
+        "bcc_id": "__pyarmor_bcc_35598__",
+        "native_label": "bcc_3297",
+        "address": "0x180049360",
+        "source_file_offset": 295776
+      },
+      {
+        "method": "MoveCalculator._process_cell_cascade",
+        "bcc_id": "__pyarmor_bcc_35599__",
+        "native_label": "bcc_3341",
+        "address": "0x18004a1e0",
+        "source_file_offset": 299488
+      },
+      {
+        "method": "MoveCalculator._process_color_merge",
+        "bcc_id": "__pyarmor_bcc_35600__",
+        "native_label": "bcc_3381",
+        "address": "0x18004aec0",
+        "source_file_offset": 302784
+      },
+      {
+        "method": "MoveCalculator._add_cells_for_next_check",
+        "bcc_id": "__pyarmor_bcc_35601__",
+        "native_label": "bcc_3422",
+        "address": "0x18004c400",
+        "source_file_offset": 308224
+      },
+      {
+        "method": "MoveCalculator._simulate_merge_execution",
+        "bcc_id": "__pyarmor_bcc_35602__",
+        "native_label": "bcc_3443",
+        "address": "0x18004d390",
+        "source_file_offset": 312208
+      },
+      {
+        "method": "MoveCalculator._print_sequence_results",
+        "bcc_id": "__pyarmor_bcc_35603__",
+        "native_label": "bcc_3551",
+        "address": "0x18004dea0",
+        "source_file_offset": 315040
+      },
+      {
+        "method": "MoveCalculator._print_results",
+        "bcc_id": "__pyarmor_bcc_35604__",
+        "native_label": "bcc_3573",
+        "address": "0x18004f520",
+        "source_file_offset": 320800
+      },
+      {
+        "method": "SequentialStrategicPlanner.plan_sequential_moves",
+        "bcc_id": "__pyarmor_bcc_35605__",
+        "native_label": "bcc_3622",
+        "address": "0x1800504d0",
+        "source_file_offset": 324816
+      },
+      {
+        "method": "SequentialStrategicPlanner._analyze_refreshs_pipeline",
+        "bcc_id": "__pyarmor_bcc_35606__",
+        "native_label": "bcc_3642",
+        "address": "0x180050b00",
+        "source_file_offset": 326400
+      },
+      {
+        "method": "SequentialStrategicPlanner._create_simulation_state",
+        "bcc_id": "__pyarmor_bcc_35607__",
+        "native_label": "bcc_3671",
+        "address": "0x180052680",
+        "source_file_offset": 333440
+      },
+      {
+        "method": "SequentialStrategicPlanner._plan_move_sequence",
+        "bcc_id": "__pyarmor_bcc_35608__",
+        "native_label": "bcc_3681",
+        "address": "0x180052e10",
+        "source_file_offset": 335376
+      },
+      {
+        "method": "SequentialStrategicPlanner._calculate_comprehensive_move_value",
+        "bcc_id": "__pyarmor_bcc_35609__",
+        "native_label": "bcc_3745",
+        "address": "0x180053e90",
+        "source_file_offset": 339600
+      },
+      {
+        "method": "SequentialStrategicPlanner._calculate_multi_move_burn_potential",
+        "bcc_id": "__pyarmor_bcc_35610__",
+        "native_label": "bcc_3805",
+        "address": "0x180054d10",
+        "source_file_offset": 343312
+      },
+      {
+        "method": "SequentialStrategicPlanner._calculate_strategic_positioning_value",
+        "bcc_id": "__pyarmor_bcc_35611__",
+        "native_label": "bcc_3909",
+        "address": "0x180056880",
+        "source_file_offset": 350336
+      },
+      {
+        "method": "SequentialStrategicPlanner._count_color_on_field",
+        "bcc_id": "__pyarmor_bcc_35612__",
+        "native_label": "bcc_3937",
+        "address": "0x180057650",
+        "source_file_offset": 353872
+      },
+      {
+        "method": "SequentialStrategicPlanner._count_hidden_color_in_layers",
+        "bcc_id": "__pyarmor_bcc_35613__",
+        "native_label": "bcc_3948",
+        "address": "0x180057e00",
+        "source_file_offset": 355840
+      },
+      {
+        "method": "SequentialStrategicPlanner._estimate_unlock_moves_for_color",
+        "bcc_id": "__pyarmor_bcc_35614__",
+        "native_label": "bcc_3962",
+        "address": "0x180058770",
+        "source_file_offset": 358256
+      },
+      {
+        "method": "SequentialStrategicPlanner._evaluate_layer_unlock_value",
+        "bcc_id": "__pyarmor_bcc_35615__",
+        "native_label": "bcc_3983",
+        "address": "0x1800595e0",
+        "source_file_offset": 361952
+      },
+      {
+        "method": "SequentialStrategicPlanner._count_same_color_neighbors",
+        "bcc_id": "__pyarmor_bcc_35616__",
+        "native_label": "bcc_3998",
+        "address": "0x180059b80",
+        "source_file_offset": 363392
+      },
+      {
+        "method": "SequentialStrategicPlanner._simulate_placement_cascade",
+        "bcc_id": "__pyarmor_bcc_35617__",
+        "native_label": "bcc_4014",
+        "address": "0x18005a5c0",
+        "source_file_offset": 366016
+      },
+      {
+        "method": "SequentialStrategicPlanner._simulate_move_execution",
+        "bcc_id": "__pyarmor_bcc_35618__",
+        "native_label": "bcc_4125",
+        "address": "0x18005b000",
+        "source_file_offset": 368640
+      },
+      {
+        "method": "SequentialStrategicPlanner._optimize_sequence",
+        "bcc_id": "__pyarmor_bcc_35619__",
+        "native_label": "bcc_4156",
+        "address": "0x18005c090",
+        "source_file_offset": 372880
+      },
+      {
+        "method": "SequentialStrategicPlanner._get_available_cells",
+        "bcc_id": "__pyarmor_bcc_35620__",
+        "native_label": "bcc_4176",
+        "address": "0x18005c9e0",
+        "source_file_offset": 375264
+      },
+      {
+        "method": "SequentialStrategicPlanner._can_positions_interact",
+        "bcc_id": "__pyarmor_bcc_35621__",
+        "native_label": "bcc_4205",
+        "address": "0x18005d0f0",
+        "source_file_offset": 377072
+      },
+      {
+        "method": "SequentialStrategicPlanner._calculate_position_strategic_value",
+        "bcc_id": "__pyarmor_bcc_35622__",
+        "native_label": "bcc_4211",
+        "address": "0x18005d440",
+        "source_file_offset": 377920
+      },
+      {
+        "method": "HexaSortGame.__init__",
+        "bcc_id": "__pyarmor_bcc_35623__",
+        "native_label": "bcc_4231",
+        "address": "0x18005e2a0",
+        "source_file_offset": 381600
+      },
+      {
+        "method": "HexaSortGame._debug_card_state",
+        "bcc_id": "__pyarmor_bcc_35624__",
+        "native_label": "bcc_4404",
+        "address": "0x180065c20",
+        "source_file_offset": 412704
+      },
+      {
+        "method": "HexaSortGame._debug_field_state",
+        "bcc_id": "__pyarmor_bcc_35625__",
+        "native_label": "bcc_4415",
+        "address": "0x180066420",
+        "source_file_offset": 414752
+      },
+      {
+        "method": "HexaSortGame._debug_log_field_state",
+        "bcc_id": "__pyarmor_bcc_35626__",
+        "native_label": "bcc_4434",
+        "address": "0x180067680",
+        "source_file_offset": 419456
+      },
+      {
+        "method": "HexaSortGame._debug_start_move_log",
+        "bcc_id": "__pyarmor_bcc_35627__",
+        "native_label": "bcc_4445",
+        "address": "0x180067c40",
+        "source_file_offset": 420928
+      },
+      {
+        "method": "HexaSortGame._debug_log_merge",
+        "bcc_id": "__pyarmor_bcc_35628__",
+        "native_label": "bcc_4466",
+        "address": "0x180068450",
+        "source_file_offset": 422992
+      },
+      {
+        "method": "HexaSortGame._debug_log_move_complete_if_idle",
+        "bcc_id": "__pyarmor_bcc_35629__",
+        "native_label": "bcc_4484",
+        "address": "0x180068ff0",
+        "source_file_offset": 425968
+      },
+      {
+        "method": "HexaSortGame._reset_auto_calculation",
+        "bcc_id": "__pyarmor_bcc_35630__",
+        "native_label": "bcc_4502",
+        "address": "0x180069d00",
+        "source_file_offset": 429312
+      },
+      {
+        "method": "HexaSortGame._check_and_unlock_by_score",
+        "bcc_id": "__pyarmor_bcc_35631__",
+        "native_label": "bcc_4533",
+        "address": "0x18006b050",
+        "source_file_offset": 434256
+      },
+      {
+        "method": "HexaSortGame.reset_score_combo_state",
+        "bcc_id": "__pyarmor_bcc_35632__",
+        "native_label": "bcc_4573",
+        "address": "0x18006c9c0",
+        "source_file_offset": 440768
+      },
+      {
+        "method": "HexaSortGame.refresh_score_config",
+        "bcc_id": "__pyarmor_bcc_35633__",
+        "native_label": "bcc_4577",
+        "address": "0x18006cbf0",
+        "source_file_offset": 441328
+      },
+      {
+        "method": "HexaSortGame.calculate_best_moves",
+        "bcc_id": "__pyarmor_bcc_35634__",
+        "native_label": "bcc_4593",
+        "address": "0x18006d880",
+        "source_file_offset": 444544
+      },
+      {
+        "method": "HexaSortGame.update_move_recommendations_after_placement",
+        "bcc_id": "__pyarmor_bcc_35635__",
+        "native_label": "bcc_4641",
+        "address": "0x18006f120",
+        "source_file_offset": 450848
+      },
+      {
+        "method": "HexaSortGame.update_move_recommendations_after_waits_change",
+        "bcc_id": "__pyarmor_bcc_35636__",
+        "native_label": "bcc_4668",
+        "address": "0x18006fd20",
+        "source_file_offset": 453920
+      },
+      {
+        "method": "HexaSortGame.update_move_recommendations_comprehensive",
+        "bcc_id": "__pyarmor_bcc_35637__",
+        "native_label": "bcc_4715",
+        "address": "0x180071770",
+        "source_file_offset": 460656
+      },
+      {
+        "method": "HexaSortGame.clear_move_recommendations",
+        "bcc_id": "__pyarmor_bcc_35638__",
+        "native_label": "bcc_4730",
+        "address": "0x180071d10",
+        "source_file_offset": 462096
+      },
+      {
+        "method": "HexaSortGame.save_recommendations_state",
+        "bcc_id": "__pyarmor_bcc_35639__",
+        "native_label": "bcc_4737",
+        "address": "0x180072060",
+        "source_file_offset": 462944
+      },
+      {
+        "method": "HexaSortGame.restore_recommendations_state",
+        "bcc_id": "__pyarmor_bcc_35640__",
+        "native_label": "bcc_4746",
+        "address": "0x1800725b0",
+        "source_file_offset": 464304
+      },
+      {
+        "method": "HexaSortGame.update_button_positions",
+        "bcc_id": "__pyarmor_bcc_35641__",
+        "native_label": "bcc_4757",
+        "address": "0x180072d60",
+        "source_file_offset": 466272
+      },
+      {
+        "method": "HexaSortGame.save_game_state",
+        "bcc_id": "__pyarmor_bcc_35642__",
+        "native_label": "bcc_4967",
+        "address": "0x1800773f0",
+        "source_file_offset": 484336
+      },
+      {
+        "method": "HexaSortGame.undo_move",
+        "bcc_id": "__pyarmor_bcc_35643__",
+        "native_label": "bcc_4982",
+        "address": "0x180077b00",
+        "source_file_offset": 486144
+      },
+      {
+        "method": "HexaSortGame.redo_move",
+        "bcc_id": "__pyarmor_bcc_35644__",
+        "native_label": "bcc_5102",
+        "address": "0x18007d900",
+        "source_file_offset": 510208
+      },
+      {
+        "method": "HexaSortGame.create_placement_animation",
+        "bcc_id": "__pyarmor_bcc_35645__",
+        "native_label": "bcc_5195",
+        "address": "0x1800835a0",
+        "source_file_offset": 533920
+      },
+      {
+        "method": "HexaSortGame.create_undo_animations",
+        "bcc_id": "__pyarmor_bcc_35646__",
+        "native_label": "bcc_5258",
+        "address": "0x180085600",
+        "source_file_offset": 542208
+      },
+      {
+        "method": "HexaSortGame.create_redo_animations_from_states",
+        "bcc_id": "__pyarmor_bcc_35647__",
+        "native_label": "bcc_5364",
+        "address": "0x1800892e0",
+        "source_file_offset": 557792
+      },
+      {
+        "method": "HexaSortGame.apply_redo_changes",
+        "bcc_id": "__pyarmor_bcc_35648__",
+        "native_label": "bcc_5484",
+        "address": "0x18008d470",
+        "source_file_offset": 574576
+      },
+      {
+        "method": "HexaSortGame._poll_solver_worker",
+        "bcc_id": "__pyarmor_bcc_35649__",
+        "native_label": "bcc_6017",
+        "address": "0x18008e5c0",
+        "source_file_offset": 579008
+      },
+      {
+        "method": "HexaSortGame._process_pending_cascade_animations",
+        "bcc_id": "__pyarmor_bcc_35650__",
+        "native_label": "bcc_6125",
+        "address": "0x180093090",
+        "source_file_offset": 598160
+      },
+      {
+        "method": "HexaSortGame.get_cell_center",
+        "bcc_id": "__pyarmor_bcc_35651__",
+        "native_label": "bcc_6176",
+        "address": "0x180095180",
+        "source_file_offset": 606592
+      },
+      {
+        "method": "HexaSortGame.update_translations",
+        "bcc_id": "__pyarmor_bcc_35652__",
+        "native_label": "bcc_6184",
+        "address": "0x180095930",
+        "source_file_offset": 608560
+      },
+      {
+        "method": "HexaSortGame.draw_info_tooltip",
+        "bcc_id": "__pyarmor_bcc_35653__",
+        "native_label": "bcc_6927",
+        "address": "0x1800977d0",
+        "source_file_offset": 616400
+      },
+      {
+        "method": "HexaSortGame.draw_animations",
+        "bcc_id": "__pyarmor_bcc_35654__",
+        "native_label": "bcc_7004",
+        "address": "0x18009a4b0",
+        "source_file_offset": 627888
+      },
+      {
+        "method": "HexaSortGame.draw_move_recommendations",
+        "bcc_id": "__pyarmor_bcc_35655__",
+        "native_label": "bcc_7008",
+        "address": "0x18009a840",
+        "source_file_offset": 628800
+      },
+      {
+        "method": "HexaSortGame.handle_event",
+        "bcc_id": "__pyarmor_bcc_35656__",
+        "native_label": "bcc_7613",
+        "address": "0x18009e320",
+        "source_file_offset": 643872
+      },
+      {
+        "method": "HexaSortGame.handle_button_click",
+        "bcc_id": "__pyarmor_bcc_35657__",
+        "native_label": "bcc_7673",
+        "address": "0x1800a2220",
+        "source_file_offset": 660000
+      },
+      {
+        "method": "HexaSortGame.run_solver",
+        "bcc_id": "__pyarmor_bcc_35658__",
+        "native_label": "bcc_7751",
+        "address": "0x1800a52f0",
+        "source_file_offset": 672496
+      },
+      {
+        "method": "HexaSortGame.run_deep_solver",
+        "bcc_id": "__pyarmor_bcc_35659__",
+        "native_label": "bcc_7845",
+        "address": "0x1800aa9f0",
+        "source_file_offset": 694768
+      },
+      {
+        "method": "HexaSortGame._display_full_solution",
+        "bcc_id": "__pyarmor_bcc_35660__",
+        "native_label": "bcc_8124",
+        "address": "0x1800b1530",
+        "source_file_offset": 722224
+      },
+      {
+        "method": "HexaSortGame._update_enhanced_recommendations",
+        "bcc_id": "__pyarmor_bcc_35661__",
+        "native_label": "bcc_8633",
+        "address": "0x1800b3c10",
+        "source_file_offset": 732176
+      },
+      {
+        "method": "HexaSortGame.run_sniffer",
+        "bcc_id": "__pyarmor_bcc_35662__",
+        "native_label": "bcc_8687",
+        "address": "0x1800b60e0",
+        "source_file_offset": 741600
+      },
+      {
+        "method": "HexaSortGame.reload_game_from_sniffer_with_data",
+        "bcc_id": "__pyarmor_bcc_35663__",
+        "native_label": "bcc_8748",
+        "address": "0x1800b9520",
+        "source_file_offset": 754976
+      },
+      {
+        "method": "HexaSortGame.draw_sniffer_overlay",
+        "bcc_id": "__pyarmor_bcc_35664__",
+        "native_label": "bcc_8967",
+        "address": "0x1800bfd30",
+        "source_file_offset": 781616
+      },
+      {
+        "method": "HexaSortGame.draw_sniffer_error_message",
+        "bcc_id": "__pyarmor_bcc_35665__",
+        "native_label": "bcc_9043",
+        "address": "0x1800c30a0",
+        "source_file_offset": 794784
+      },
+      {
+        "method": "HexaSortGame.reload_game_from_sniffer",
+        "bcc_id": "__pyarmor_bcc_35666__",
+        "native_label": "bcc_9072",
+        "address": "0x1800c4710",
+        "source_file_offset": 800528
+      },
+      {
+        "method": "HexaSortGame.handle_mouse_down",
+        "bcc_id": "__pyarmor_bcc_35667__",
+        "native_label": "bcc_9223",
+        "address": "0x1800cc400",
+        "source_file_offset": 832512
+      },
+      {
+        "method": "HexaSortGame.handle_mouse_up",
+        "bcc_id": "__pyarmor_bcc_35668__",
+        "native_label": "bcc_9259",
+        "address": "0x1800cda40",
+        "source_file_offset": 838208
+      },
+      {
+        "method": "HexaSortGame.save_game_state_before_move",
+        "bcc_id": "__pyarmor_bcc_35669__",
+        "native_label": "bcc_9372",
+        "address": "0x1800d2fa0",
+        "source_file_offset": 860064
+      },
+      {
+        "method": "HexaSortGame.save_game_state_after_move",
+        "bcc_id": "__pyarmor_bcc_35670__",
+        "native_label": "bcc_9404",
+        "address": "0x1800d4b50",
+        "source_file_offset": 867152
+      },
+      {
+        "method": "HexaSortGame.print_game_state_json",
+        "bcc_id": "__pyarmor_bcc_35671__",
+        "native_label": "bcc_9441",
+        "address": "0x1800d64d0",
+        "source_file_offset": 873680
+      },
+      {
+        "method": "HexaSortGame.compact_refreshs",
+        "bcc_id": "__pyarmor_bcc_35672__",
+        "native_label": "bcc_9466",
+        "address": "0x1800d8360",
+        "source_file_offset": 881504
+      },
+      {
+        "method": "HexaSortGame.refill_waits_from_refreshs",
+        "bcc_id": "__pyarmor_bcc_35673__",
+        "native_label": "bcc_9474",
+        "address": "0x1800d8760",
+        "source_file_offset": 882528
+      },
+      {
+        "method": "MainHexaGame",
+        "bcc_id": "__pyarmor_bcc_35674__",
+        "native_label": "bcc_9655",
+        "address": "0x1800d9f60",
+        "source_file_offset": 888672
+      }
+    ],
+    "method_filter": [
+      "_queue_card_master_merge",
+      "_process_pending_cascade_animations"
+    ],
+    "functions": [
+      {
+        "address": "0x18001b1c0",
+        "name": "MergingLogic__queue_card_master_merge",
+        "source_file_offset": 106944
+      },
+      {
+        "address": "0x180093090",
+        "name": "HexaSortGame__process_pending_cascade_animations",
+        "source_file_offset": 598160
+      }
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "status": "full_server_endpoint_confirmed",
+  "action": [
+    75,
+    33
+  ],
+  "before_sha256": "d25e5140ecf53941b003887589dccc963bb19862b0ddc9e0bba2dda7fec5875c",
+  "source_layers_bottom_to_top": [
+    {
+      "colour": 7,
+      "count": 3
+    },
+    {
+      "colour": 3,
+      "count": 3
+    }
+  ],
+  "serial": "emulator-5556",
+  "size": [
+    400,
+    650
+  ],
+  "command": [
+    "shell",
+    "input",
+    "swipe",
+    "108",
+    "542",
+    "313",
+    "396",
+    "600"
+  ],
+  "expected_score": 253,
+  "steps": [
+    {
+      "type": "MergeStep",
+      "from_cell": 33,
+      "to_cell": 32,
+      "colour": 3,
+      "count": 3
+    },
+    {
+      "type": "MergeStep",
+      "from_cell": 26,
+      "to_cell": 33,
+      "colour": 7,
+      "count": 5
+    }
+  ],
+  "comparison": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "waits",
+      "cells"
+    ],
+    "new_preview_groups": 0
+  },
+  "server_sha256": "ccce7967408e53300c67df73201fc5a872dafd8a5167129a688d17b20ba388ac"
+}

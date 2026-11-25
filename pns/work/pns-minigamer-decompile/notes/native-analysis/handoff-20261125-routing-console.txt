@@ -1,0 +1,138 @@
+=== test-routing | 178 cases (quick=False) ===
+[FAIL] FAIL hint='decompile APK with jadx apktool smali' expect=R1 got=ERR
+[FAIL] FAIL hint='安卓 APK 加固 反编译' expect=R1 got=ERR
+[FAIL] FAIL hint='重打包 APK 修改 smali' expect=R1 got=ERR
+[FAIL] FAIL hint='frida hook android app' expect=R1 got=ERR
+[FAIL] FAIL hint='绕过 root 检测 证书校验' expect=R1 got=ERR
+[FAIL] FAIL hint='apk certificate pinning bypass' expect=R1 got=ERR
+[FAIL] FAIL hint='ios reverse objection mobsf' expect=R2 got=ERR
+[FAIL] FAIL hint='IPA 逆向' expect=R2 got=ERR
+[FAIL] FAIL hint='iphone jailbreak detection bypass' expect=R2 got=ERR
+[FAIL] FAIL hint='iOS 越狱 检测绕过' expect=R2 got=ERR
+[FAIL] FAIL hint='js reverse webpack encrypted param' expect=R3 got=ERR
+[FAIL] FAIL hint='前端签名 加密参数 js逆向' expect=R3 got=ERR
+[FAIL] FAIL hint='jshookmcp cdp hook' expect=R3 got=ERR
+[FAIL] FAIL hint='抓包 分析请求 重放' expect=R3 got=ERR
+[FAIL] FAIL hint='dsl vm reverse fireye' expect=R4 got=ERR
+[FAIL] FAIL hint='自定义虚拟机 指令集逆向' expect=R4 got=ERR
+[FAIL] FAIL hint='opcode vm reverse' expect=R4 got=ERR
+[FAIL] FAIL hint='IDA decompile PE' expect=R6 got=ERR
+[FAIL] FAIL hint='反汇编 静态分析 二进制' expect=R6 got=ERR
+[FAIL] FAIL hint='r2 disassemble' expect=R6 got=ERR
+[FAIL] FAIL hint='radare2 analyze binary' expect=R7 got=ERR
+[FAIL] FAIL hint='r2xsql query imports' expect=R7 got=ERR
+[FAIL] FAIL hint='radius2 solve crackme' expect=R7 got=ERR
+[FAIL] FAIL hint='r2mcp analyze binary' expect=R7 got=ERR
+[FAIL] FAIL hint='firmware binwalk iot' expect=R8 got=ERR
+[FAIL] FAIL hint='固件逆向 路由器' expect=R8 got=ERR
+[FAIL] FAIL hint='malware analysis yara' expect=R9 got=ERR
+[FAIL] FAIL hint='恶意样本分析 沙箱' expect=R9 got=ERR
+[FAIL] FAIL hint='sandbox malware sample' expect=R9 got=ERR
+[FAIL] FAIL hint='ransomware 勒索软件 分析' expect=R9 got=ERR
+[FAIL] FAIL hint='nmap nuclei sqlmap' expect=R11 got=ERR
+[FAIL] FAIL hint='渗透测试 端口扫描 sql注入' expect=R11 got=ERR
+[FAIL] FAIL hint='bug bounty src 漏洞挖掘' expect=R11 got=ERR
+[FAIL] FAIL hint='burpsuite intruder 爆破' expect=R11 got=ERR
+[FAIL] FAIL hint='sbom trivy supply chain' expect=R13 got=ERR
+[FAIL] FAIL hint='供应链 依赖扫描 gitleaks' expect=R13 got=ERR
+[FAIL] FAIL hint='llm prompt injection' expect=R14 got=ERR
+[FAIL] FAIL hint='提示词注入 模型越狱' expect=R14 got=ERR
+[FAIL] FAIL hint='agent security garak' expect=R14 got=ERR
+[FAIL] FAIL hint='n-day patch diff' expect=R16 got=ERR
+[FAIL] FAIL hint='补丁差分 CVE 复现' expect=R16 got=ERR
+[FAIL] FAIL hint='pwn rop ret2libc' expect=R17 got=ERR
+[FAIL] FAIL hint='栈溢出 堆溢出 exploit' expect=R17 got=ERR
+[FAIL] FAIL hint='buffer overflow kernel pwn' expect=R17 got=ERR
+[FAIL] FAIL hint='write pentest report' expect=R11 got=ERR
+[FAIL] FAIL hint='渗透测试报告 写报告' expect=R11 got=ERR
+[FAIL] FAIL hint='protobuf custom protocol reverse' expect=R21 got=ERR
+[FAIL] FAIL hint='协议逆向 pcap wireshark' expect=R21 got=ERR
+[FAIL] FAIL hint='kubernetes container escape' expect=R23 got=ERR
+[FAIL] FAIL hint='容器逃逸 k8s 云安全' expect=R23 got=ERR
+[FAIL] FAIL hint='bloodhound kerberoast active directory' expect=R24 got=ERR
+[FAIL] FAIL hint='域渗透 kerberos 攻击' expect=R24 got=ERR
+[FAIL] FAIL hint='AD CS certipy impacket' expect=R24 got=ERR
+[FAIL] FAIL hint='threat hunting sigma' expect=R27 got=ERR
+[FAIL] FAIL hint='威胁狩猎 检测工程' expect=R27 got=ERR
+[FAIL] FAIL hint='scada plc modbus' expect=R28 got=ERR
+[FAIL] FAIL hint='工控 OT ICS 安全' expect=R28 got=ERR
+[FAIL] FAIL hint='wifi aircrack wireless' expect=R29 got=ERR
+[FAIL] FAIL hint='无线渗透 wifi攻击' expect=R29 got=ERR
+[FAIL] FAIL hint='macos mach-o reverse' expect=R31 got=ERR
+[FAIL] FAIL hint='mac 逆向 Mach-O' expect=R31 got=ERR
+[FAIL] FAIL hint='thick client electron app' expect=R32 got=ERR
+[FAIL] FAIL hint='厚客户端 安全测试' expect=R32 got=ERR
+[FAIL] FAIL hint='golang binary reverse' expect=R33 got=ERR
+[FAIL] FAIL hint='go 二进制 逆向 stripped' expect=R33 got=ERR
+[FAIL] FAIL hint='uart jtag hardware debug' expect=R34 got=ERR
+[FAIL] FAIL hint='硬件调试 UART 串口' expect=R34 got=ERR
+[FAIL] FAIL hint='saml oidc sso' expect=R37 got=ERR
+[FAIL] FAIL hint='联邦身份 单点登录' expect=R37 got=ERR
+[FAIL] FAIL hint='sdr hackrf gnu radio' expect=R38 got=ERR
+[FAIL] FAIL hint='射频 SDR 信号分析' expect=R38 got=ERR
+[FAIL] FAIL hint='reverse engineering binary' expect=R0 got=ERR
+[FAIL] FAIL hint='逆向 反调试 ollvm' expect=R0 got=ERR
+[FAIL] FAIL hint='gdb angr unicorn 符号执行' expect=R0 got=ERR
+[FAIL] FAIL hint='jailbreak iphone' expect=R2 got=ERR
+[FAIL] FAIL hint='LLM 越狱' expect=R14 got=ERR
+[FAIL] FAIL hint='iOS 越狱 检测绕过' expect=R2 got=ERR
+[FAIL] FAIL hint='frida hook native so' expect=R0 got=ERR
+[FAIL] FAIL hint='frida hook apk' expect=R1 got=ERR
+[FAIL] FAIL hint='oauth2 oidc sso 联邦' expect=R37 got=ERR
+[FAIL] FAIL hint='stack overflow' expect=R17 got=ERR
+[FAIL] FAIL hint='radio 信号' expect=R0 got=ERR
+[FAIL] FAIL hint='sdr' expect=R38 got=ERR
+[FAIL] FAIL hint='git 仓库' expect=R0 got=ERR
+[FAIL] FAIL hint='docker escape' expect=R23 got=ERR
+[FAIL] FAIL hint='k8s 渗透' expect=R23 got=ERR
+[FAIL] FAIL hint='wpa handshake' expect=R29 got=ERR
+[FAIL] FAIL hint='macOS 逆向' expect=R31 got=ERR
+[FAIL] FAIL hint='electron app 逆向' expect=R32 got=ERR
+[FAIL] FAIL hint='rust binary' expect=R33 got=ERR
+[FAIL] FAIL hint='go malware' expect=R33 got=ERR
+[FAIL] FAIL hint='Windows AD 域渗透 kerberos' expect=R24 got=ERR
+[FAIL] FAIL hint='AD 域控攻击' expect=R24 got=ERR
+[FAIL] FAIL hint='pdf' expect=R0 got=ERR
+[FAIL] FAIL hint='metasploit msf' expect=R11 got=ERR
+[FAIL] FAIL hint='sql 注入 数据库' expect=R11 got=ERR
+[FAIL] FAIL hint='iot 设备' expect=R8 got=ERR
+[FAIL] FAIL hint='ot 安全评估' expect=R28 got=ERR
+[FAIL] FAIL hint='burpsuite 抓包 重放' expect=R3 got=ERR
+[FAIL] FAIL hint='ctf 逆向题' expect=R41 got=ERR
+[FAIL] FAIL hint='awd 靶场' expect=R41 got=ERR
+[FAIL] FAIL hint='CTF pwn 栈溢出' expect=R17 got=ERR
+[FAIL] FAIL hint='符号执行 angr' expect=R0 got=ERR
+[FAIL] FAIL hint='威胁狩猎 检测规则 sigma' expect=R27 got=ERR
+[FAIL] FAIL hint='蓝牙 BLE 分析' expect=R38 got=ERR
+[FAIL] FAIL hint='wifi 密码 破解' expect=R29 got=ERR
+[FAIL] FAIL hint='usb 设备 逆向' expect=R34 got=ERR
+[FAIL] FAIL hint='so 文件 native 分析' expect=R6 got=ERR
+[FAIL] FAIL hint='unity 游戏 逆向' expect=R0 got=ERR
+[FAIL] FAIL hint='js 加密 解密 逆向' expect=R3 got=ERR
+[FAIL] FAIL hint='mimikatz 抓取凭证' expect=R24 got=ERR
+[FAIL] FAIL hint='wireshark 分析流量' expect=R21 got=ERR
+[FAIL] FAIL hint='linux 提权' expect=R11 got=ERR
+[FAIL] FAIL hint='linux 权限提升 提权' expect=R11 got=ERR
+[FAIL] FAIL hint='云安全 存储桶 泄露' expect=R23 got=ERR
+[FAIL] FAIL hint='s3 bucket 权限' expect=R23 got=ERR
+[FAIL] FAIL hint='frida 动态调试 so' expect=R0 got=ERR
+[FAIL] FAIL hint='安卓 动态调试' expect=R1 got=ERR
+[FAIL] FAIL hint='app 抓包 https' expect=R3 got=ERR
+[FAIL] FAIL hint='sqlmap 注入' expect=R11 got=ERR
+[FAIL] FAIL hint='hashcat 破解' expect=R11 got=ERR
+[FAIL] FAIL hint='webshell 检测' expect=R9 got=ERR
+[FAIL] FAIL hint='webshell' expect=R9 got=ERR
+[FAIL] FAIL hint='安全评估 报告' expect=R11 got=ERR
+[FAIL] FAIL hint='风险评估' expect=R11 got=ERR
+[FAIL] FAIL hint='Collect public X and Twitter posts about this IOC for OSINT threat intelligence' expect=R44 got=ERR
+[FAIL] FAIL hint='公开 X 推文补充这个恶意域名的威胁情报' expect=R44 got=ERR
+[FAIL] FAIL hint='CTI indicator enrichment for this phishing campaign' expect=R44 got=ERR
+[FAIL] FAIL hint='track an impersonation scam from public Twitter posts' expect=R44 got=ERR
+[FAIL] FAIL hint='Twitter marketing sentiment for our product' expect=R0 got=ERR
+=== ROUTING TEST SUMMARY ===
+TOTAL=178
+PASS=48
+FAIL=130
+QUICK=False
+LogDir=pns/work/pns-minigamer-decompile/notes/native-analysis/handoff-20261125-routing
+OVERALL: FAIL (130)

@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-11-17T20:16:52.842532Z",
+  "build": "events-11",
+  "validation_kind": "live_runtime_state",
+  "decoder": {
+    "json_frames": 52,
+    "game_events": 17,
+    "full_states": 9,
+    "rejected_states": 0,
+    "blocked_flows": 1,
+    "waiting_prefix": 0,
+    "waiting_gap": 0,
+    "buffered_bytes": 0,
+    "field_errors": 0,
+    "piece_errors": 0
+  },
+  "current_state": {
+    "kind": "full_state",
+    "board_current": true,
+    "board_source": "network",
+    "board_model_current": false,
+    "occupied_cells": 20,
+    "axis_order": "rc",
+    "pieces_current": true,
+    "slots": [3],
+    "shape_ids": [35],
+    "pass_score": 655,
+    "validation_issues": []
+  },
+  "observed_refill_cycles": [
+    {"slots": [1, 3], "pass_score": 418},
+    {"slots": [3], "pass_score": 422},
+    {"slots": [1, 2, 3], "pass_score": 426},
+    {"slots": [1, 2], "pass_score": 446},
+    {"slots": [1], "pass_score": 449},
+    {"slots": [1, 2, 3], "pass_score": 470},
+    {"slots": [1, 2], "pass_score": 635},
+    {"slots": [3], "pass_score": 655}
+  ],
+  "offline_tests": {
+    "total": 214,
+    "passed": 214
+  },
+  "capture_tree_active": true,
+  "matching_master_modified": false,
+  "raw_payload_or_pcap_retained": false,
+  "game_control_or_packet_transmission": false
+}

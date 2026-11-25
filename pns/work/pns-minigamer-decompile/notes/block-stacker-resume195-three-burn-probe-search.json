@@ -1,0 +1,34 @@
+{
+  "status": "offline_probe_search_only_not_requested_or_performed",
+  "source184_sha256": "39cfc80ad5980347c10161f891f66a6cd319cc73c87511b69d2c9a760d209fae",
+  "predicted_prefix_to208": [
+    [
+      61,
+      19
+    ],
+    [
+      62,
+      26
+    ]
+  ],
+  "score_config_known_prefix": {
+    "per_card_score": 1,
+    "start_combo": 1,
+    "combo_scores": [
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "limits": {
+    "depth": 12,
+    "beam": 96,
+    "nodes": 30000,
+    "seconds": 20
+  },
+  "visited_nodes": 15521,
+  "stop_reason": "depth_limit",
+  "unsupported": {},
+  "witness": null
+}

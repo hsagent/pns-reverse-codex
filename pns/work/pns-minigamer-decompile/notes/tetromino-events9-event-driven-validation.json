@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-11-17T19:00:00+03:00",
+  "build": "events-9",
+  "problem": "new figures and field waited for another action or could be restored by an old solver result",
+  "root_causes": [
+    "controller suppressed identical fresh events by normalized content",
+    "event array normalizer returned only the first game state",
+    "GUI delayed slot snapshots by timer and score-based merging",
+    "solver lifecycle was tied to every event revision rather than immutable puzzle inputs",
+    "cached figures could become current after a board-only startup event"
+  ],
+  "fixes": [
+    "all assembler events emit immediately in wire order",
+    "TCP retransmissions remain sequence-suppressed",
+    "blockBaseDtoMap is a full current-slot snapshot",
+    "missing slots and empty maps clear pieces immediately",
+    "manual Step completed gate and timer merge are removed",
+    "solver uses a separate immutable input key and ignores stale worker results",
+    "cached figures remain non-current until a live figure snapshot",
+    "optional recommendation model is explicitly prediction, not server-confirmed geometry",
+    "sanitised event trace retains the latest 32 event summaries"
+  ],
+  "tests": {
+    "total": 230,
+    "passed": 230,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 9.945
+  },
+  "live_refill_after_fix_verified": false,
+  "matching_master_modified": false,
+  "raw_payload_or_pcap_retained": false,
+  "game_control_or_packet_transmission": false
+}

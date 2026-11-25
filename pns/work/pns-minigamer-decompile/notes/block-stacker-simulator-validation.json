@@ -1,0 +1,74 @@
+{
+  "milestone": "block_stacker_supported_subset_simulator",
+  "observed_at": "2026-11-20T21:00:54.9384364Z",
+  "validation_mode": "source_only_synthetic_offscreen",
+  "source_sha256": {
+    "core/block_stacker.py": "c954c7982ee6eead449ecc77ce548d667246c50babb9398b5cfffe5639c71b48",
+    "core/block_stacker_solver.py": "a97e94e4f409dd5c55365859b313f465245d32e9ce1cc2f069e594af2434a0b4",
+    "tests/test_block_stacker_solver.py": "acb7f61f266b650866b1f698724c2a68cd4bb7f7342dc110e053b264c6069cad"
+  },
+  "tests": {
+    "model_targeted_passed": 28,
+    "simulator_targeted_passed": 15,
+    "full_suite_passed": 334,
+    "full_suite_failed": 0,
+    "full_suite_skipped": 0,
+    "full_suite_seconds": 6.332
+  },
+  "api": [
+    "simulate_placement",
+    "PlacementResult",
+    "MergeStep",
+    "BurnStep",
+    "InvalidPlacementError",
+    "UnsupportedSimulationError"
+  ],
+  "supported": [
+    "immutable single wait-card placement",
+    "active unoccupied unlocked target validation",
+    "bottom-to-top layers with last entry as top",
+    "unique wait-card removal and waits refill from refreshs",
+    "recovered single-neighbour tie-break and top-layer transfer",
+    "same-colour count conservation",
+    "single whole-layer burn at count greater than or equal to ten",
+    "overshoot whole-layer burn",
+    "score provenance remains inexact after a burn"
+  ],
+  "explicit_unsupported_boundaries": [
+    "duplicate wait card IDs",
+    "empty or zero-count mechanical layers",
+    "multi-neighbour BCC selection",
+    "donor recheck combined with burn scheduling",
+    "multiple simultaneous burn scheduling",
+    "post-burn lower-layer cascade scheduling",
+    "burn while score-based locks require an unknown score update",
+    "exact score or combo delta after burn",
+    "legal-move search or complete plan generation"
+  ],
+  "review_fixes": [
+    "unknown score authority persists through later simulations",
+    "ambiguous duplicate wait IDs are rejected instead of partially removed",
+    "unrecovered cascade and multi-burn order is rejected instead of asserted",
+    "diagnostic empty and zero-count layers are rejected for mechanics"
+  ],
+  "ui_state": {
+    "monitor_available": true,
+    "implemented_solver": false,
+    "solver_ready": false
+  },
+  "live_boundary": {
+    "controlled_purple_three_plus_seven_move_performed_by_operator": true,
+    "latest_server_dto_updated_after_move": false,
+    "post_move_visible_score_received": false,
+    "burn_or_score_live_validation_claimed": false
+  },
+  "side_effects_not_performed": [
+    "agent_live_capture",
+    "raw_traffic_access",
+    "packet_transmission",
+    "screen_capture",
+    "game_control",
+    "installation_or_download",
+    "git_index_commit_or_branch_mutation"
+  ]
+}

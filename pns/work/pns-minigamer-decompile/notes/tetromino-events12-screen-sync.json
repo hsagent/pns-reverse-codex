@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-11-18T17:38:00+03:00",
+  "build": "events-12",
+  "problem": "traffic does not provide confirmed placement geometry after every move",
+  "solution": [
+    "capture one allowlisted PC or LDPlayer window into memory",
+    "manual first-run selection of the 9x9 board rectangle",
+    "conservative RGB feature classification with confidence and ambiguous-cell reporting",
+    "editable preview before replacing the board",
+    "user confirmation required for every screen-derived board",
+    "trained empty/occupied prototypes persisted with normalized rectangle",
+    "source screenshot never written to disk"
+  ],
+  "live_window_memory_check": {
+    "source": "ldplayer",
+    "window_found": true,
+    "width": 438,
+    "height": 684,
+    "rgb_bytes": 898776,
+    "screenshot_saved": false
+  },
+  "tests": {
+    "total": 242,
+    "passed": 242,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 7.225
+  },
+  "interactive_calibration_verified": false,
+  "matching_master_modified": false,
+  "new_dependencies_installed": false,
+  "game_control_or_packet_transmission": false
+}

@@ -1,0 +1,32 @@
+{
+  "status": "full_server_endpoint_matches",
+  "observed_at": "2026-11-25",
+  "source_sha256": "e9ad14c395d9aa3ecce99a4f14830e50afd6e4a03c6d66e2a9a3a9ecb862bd69",
+  "expected_plan_move_index": 1,
+  "performed_actions": [
+    [
+      54,
+      8
+    ],
+    [
+      56,
+      15
+    ]
+  ],
+  "comparison": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "waits",
+      "cells"
+    ],
+    "new_preview_groups": 0
+  },
+  "score": 152,
+  "board_cards": 17,
+  "next_action_pending": [
+    59,
+    16
+  ],
+  "scope": "Endpoint confirmation only;animation order not inferred"
+}

@@ -1,0 +1,213 @@
+{
+  "status": "all12_adb_placements_independently_confirmed",
+  "start_sha256": "3f34d3d1eb537629f6b4425e966a80a5f5362e5477364f007ade417b88a1b0e3",
+  "checkpoints": [
+    {
+      "action": [
+        72,
+        26
+      ],
+      "score": 243,
+      "file": "native-analysis\\adb72-to26-server.json",
+      "sha256": "7f56aa0ee6dd3929faea2167e7a199c731b42d8dc9f995f996044e1e0878887c",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        74,
+        32
+      ],
+      "score": 243,
+      "file": "native-analysis\\adb74-to32-server.json",
+      "sha256": "3a5d735483ba628135e363c12f39cfbffa619957497cc51be77c3aa3ace8778f",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "waits",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        76,
+        25
+      ],
+      "score": 253,
+      "file": "native-analysis\\adb76-to25-server.json",
+      "sha256": "2bc66cddad1aa220025fa4875065b154898afe71408d4dbc558b25cc70bda9e1",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        77,
+        26
+      ],
+      "score": 253,
+      "file": "native-analysis\\adb77-to26-server.json",
+      "sha256": "d25e5140ecf53941b003887589dccc963bb19862b0ddc9e0bba2dda7fec5875c",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        75,
+        33
+      ],
+      "score": 253,
+      "file": "native-analysis\\adb75-to33-server.json",
+      "sha256": "ccce7967408e53300c67df73201fc5a872dafd8a5167129a688d17b20ba388ac",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "waits",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        78,
+        26
+      ],
+      "score": 253,
+      "file": "native-analysis\\adb78-to26-server.json",
+      "sha256": "4161cbc3bc9f637dd68ce4089cb997d74c2d100978f876727ec36ce37c735fe9",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        80,
+        19
+      ],
+      "score": 266,
+      "file": "native-analysis\\adb80-to19-server.json",
+      "sha256": "348255c5153e34ae5593ae3a4f1d18eb05ac5e1bb93a1cdd3a437077f3323ecb",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        79,
+        26
+      ],
+      "score": 266,
+      "file": "native-analysis\\adb79-to26-server.json",
+      "sha256": "f81e72220c4bbb9c8276b736e7d6c3bcb109ba9082de0f9a0d1f67e3eb6f35a2",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "waits",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        83,
+        33
+      ],
+      "score": 278,
+      "file": "native-analysis\\adb83-to33-server.json",
+      "sha256": "3620a0f7b3c47fcca534cb3578116d696318463931b5042b2cd0eaf0387f42ee",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        81,
+        30
+      ],
+      "score": 289,
+      "file": "native-analysis\\adb81-to30-server.json",
+      "sha256": "497a74ce50320e1ea2fc9453ef8b68b0432962d8980101e3380e776a75e085a0",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        82,
+        10
+      ],
+      "score": 289,
+      "file": "native-analysis\\adb82-to10-server.json",
+      "sha256": "310c27c3588959b004edc210bf29d1e15183548c7c8e2a4ea639832d1dd1a66a",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "waits",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        84,
+        26
+      ],
+      "score": 299,
+      "file": "native-analysis\\adb84-to26-server.json",
+      "sha256": "4c71fee5c149bb927e3785b3c26eae9f0d44388fbf2e3bb7f1e90a8dab179b7e",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    }
+  ]
+}

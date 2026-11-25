@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-11-17T20:55:00+03:00",
+  "build": "events-8",
+  "root_cause": "fragmented figure events were merged by score alone, allowing old residual slots to mix with a new generation",
+  "controller_batching": {
+    "window_seconds": 0.75,
+    "same_group_requires_same_score": true,
+    "same_group_requires_disjoint_slots": true,
+    "overlap_or_timeout_starts_new_generation": true
+  },
+  "state_fixes": [
+    "merge only equal piece_batch_id events",
+    "preserve network-authoritative board during one fragmented initial deal",
+    "direct three-to-three refill advances the old recommendation exactly once",
+    "later fragments of that refill preserve the projected field",
+    "empty and unknown snapshots clear known pieces",
+    "piece-map errors clear batch cache",
+    "reconnect deletes runtime state and Tetromino cache",
+    "generic battleId-row-col traffic cannot mutate Tetromino"
+  ],
+  "tests": {
+    "total": 230,
+    "passed": 230,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 7.938
+  },
+  "live_post_fix_trace": {
+    "duration_seconds": 30,
+    "packets": 10,
+    "tetromino_events": 0,
+    "refill_runtime_verified": false
+  },
+  "matching_master_modified": false,
+  "raw_payload_or_pcap_retained": false,
+  "game_control_or_packet_transmission": false
+}

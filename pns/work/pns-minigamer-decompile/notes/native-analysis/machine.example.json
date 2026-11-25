@@ -1,0 +1,5 @@
+{
+  "adb_path": "C:\\Android\\platform-tools\\adb.exe",
+  "adb_serial": "emulator-5556",
+  "tshark_path": "C:\\Program Files\\Wireshark\\tshark.exe"
+}

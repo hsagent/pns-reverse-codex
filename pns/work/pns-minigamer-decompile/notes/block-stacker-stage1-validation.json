@@ -1,0 +1,104 @@
+{
+  "milestone": "block_stacker_stage1_monitor",
+  "observed_at": "2026-11-20T19:52:49.3955448Z",
+  "validation_mode": "synthetic_offscreen_only",
+  "python": "3.12.10",
+  "python_path": "reconstructed/.venv/Scripts/python.exe",
+  "command_workdir": "reconstructed",
+  "command": "& \"I:\\reverse-skill-main\\pns\\reconstructed\\.venv\\Scripts\\python.exe\" -B -m unittest discover -s tests -v",
+  "environment": {
+    "QT_QPA_PLATFORM": "offscreen",
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONPATH": "I:\\reverse-skill-main\\pns\\reconstructed"
+  },
+  "tests": {
+    "full_suite_passed": 319,
+    "full_suite_failed": 0,
+    "full_suite_skipped": 0,
+    "full_suite_seconds": 6.364,
+    "block_stacker_model_parser": 54,
+    "block_stacker_ui_controller": 31,
+    "review_and_error_path_regressions_added": 11,
+    "new_main_window_assertion_tests": 2,
+    "new_registry_assertion_tests": 1
+  },
+  "registry": {
+    "game_id": "hexa_sort",
+    "monitor_available": true,
+    "launchable": true,
+    "implemented": false,
+    "data_sources": ["traffic"],
+    "compatible_titles": ["puzzles_survival"]
+  },
+  "snapshot_contract": {
+    "required_fields": ["cards", "cells", "score", "waits", "refreshs", "lockScoreCells"],
+    "optional_fields": ["lockScoreCards"],
+    "cell_count": 35,
+    "layer_order": "unconfirmed",
+    "solver_ready": false,
+    "cells_subset_semantics_inferred": false,
+    "zero_count_layers_preserved": true
+  },
+  "capture_design": {
+    "server_source_port": 8013,
+    "direction": "server_to_client",
+    "scope": "one_user_confirmed_exact_pc_or_ldplayer_tcp_tuple",
+    "continuous_until_stop_or_close": true,
+    "owned_job_host": "pns_minigamer.tetromino_capture_host",
+    "prestart_connection_and_adapter_revalidated": true,
+    "controller_verifies_full_incoming_tuple": true,
+    "per_start_run_id_guards_reentrant_callbacks": true,
+    "old_configuration_cleaned_before_terminal_notifications": true,
+    "restart_waits_for_expected_terminal_signal": true,
+    "failed_to_start_finishes_without_finished_signal": true,
+    "cleanup_errors_do_not_suppress_terminal_notifications": true,
+    "failed_config_cleanup_retained_for_retry": true,
+    "stop_and_failed_close_demote_snapshot_before_host_exit": true,
+    "blocked_stream_stops_capture": true,
+    "new_capture_does_not_load_saved_dto": true,
+    "runtime_snapshot_path": "reconstructed/captures/block_stacker_latest.json",
+    "atomic_sanitized_snapshot_write": true
+  },
+  "verified_synthetically": [
+    "construction_and_main_window_open_do_not_start_capture",
+    "ui_consent_decline_and_changed_tuple_do_not_start_capture",
+    "split_reordered_retransmitted_batched_json_keeps_wire_order",
+    "no_snapshot_after_stop_or_from_another_tuple",
+    "owned_process_stop_is_idempotent_and_requires_exit_confirmation",
+    "continuous_host_exit_zero_is_not_false_capture_success",
+    "35_hex_cells_remain_visible_after_shown_offscreen_window_resize",
+    "secret_extras_are_not_rendered_or_saved",
+    "atomic_replace_error_preserves_previous_file",
+    "stopped_or_failed_capture_marks_last_snapshot_not_current",
+    "delayed_finished_keeps_restart_disabled",
+    "reentrant_same_tuple_restart_discards_old_batch_and_stdout",
+    "terminal_and_error_signal_restart_preserves_new_configuration",
+    "stop_during_start_notification_cancels_host_launch",
+    "canceled_starting_failed_to_start_releases_ui_without_finished",
+    "runtime_error_not_running_does_not_allow_premature_restart",
+    "configuration_cleanup_oserror_is_sanitized_and_does_not_block_terminal_ui",
+    "configuration_creation_oserror_never_launches_host"
+  ],
+  "not_verified": [
+    "live_block_stacker_capture",
+    "real_dto_layer_top_bottom_order",
+    "merge_target_burn_and_scoring_rules",
+    "block_stacker_solver"
+  ],
+  "side_effects_not_performed": [
+    "live_capture",
+    "sample_execution",
+    "packet_transmission",
+    "screen_capture",
+    "game_control",
+    "installation_or_download",
+    "client_global_configuration",
+    "git_index_commit_or_branch_mutation"
+  ],
+  "preserved_checkpoints": ["tetromino_events15", "matching_master_accepted_capture"],
+  "preserved_artifact_sha256": {
+    "E-047": "35ac8719cf5781232cc9dee719d9caf9314ce3b4c97b681ff5a70ce0325e207e",
+    "E-034": "ee87452e1dc2c19dd93c77d7b0716ed9f57a4f5b00e3ebd8409ee96148f20848"
+  },
+  "preserved_artifact_hashes_match_evidence": true
+}

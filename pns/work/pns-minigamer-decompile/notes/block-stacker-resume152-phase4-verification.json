@@ -1,0 +1,39 @@
+{
+  "status": "full_server_endpoint_matches",
+  "observed_at": "2026-11-25",
+  "source_sha256": "02a7922b9b4293650c162737bde1ee6557290f0d93fa424e4a8da5a33a4352c1",
+  "expected_plan_move_index": 3,
+  "performed_action": [
+    58,
+    10
+  ],
+  "comparison_to_previous_full_prediction": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "cells"
+    ],
+    "new_preview_groups": 0
+  },
+  "comparison_to_original_plan": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "cells"
+    ],
+    "new_preview_groups": 5
+  },
+  "score": 174,
+  "board_cards": 15,
+  "screenshot": {
+    "source": "Russian Underground  VR Screenshot 2026.11.25 - 19.06.27.50.png",
+    "sha256": "67d10eb8e80363822328b578947bdb24eab1bc58faf4936b007d5a189f0877c7",
+    "observed": "score174;red stacksat2and16 gone;pinkat10;onlycyan57 inqueue",
+    "privacy": "External screenshot not copied;includes unrelated desktop UI"
+  },
+  "scope": "Full endpoint only;no video for this move,per operator",
+  "next_action_pending": [
+    57,
+    26
+  ]
+}

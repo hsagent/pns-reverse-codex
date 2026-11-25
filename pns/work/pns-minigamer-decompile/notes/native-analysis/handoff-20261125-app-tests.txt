@@ -1,0 +1,482 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_access (unittest.loader._FailedTest.test_access)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_access
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_access.py", line 3, in <module>
+    from pns_minigamer.core.access import OwnerAccessPolicy
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker (unittest.loader._FailedTest.test_block_stacker)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker.py", line 11, in <module>
+    from pns_minigamer.core.block_stacker import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker_capture (unittest.loader._FailedTest.test_block_stacker_capture)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker_capture
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker_capture.py", line 12, in <module>
+    from pns_minigamer.core.block_stacker import BlockStackerSnapshot, StackLayer
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker_checkpoint (unittest.loader._FailedTest.test_block_stacker_checkpoint)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker_checkpoint
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker_checkpoint.py", line 6, in <module>
+    from pns_minigamer.core.block_stacker import StackCard, StackLayer, normalize_snapshot
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker_planner (unittest.loader._FailedTest.test_block_stacker_planner)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker_planner
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker_planner.py", line 7, in <module>
+    from pns_minigamer.core.block_stacker import normalize_snapshot
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker_score (unittest.loader._FailedTest.test_block_stacker_score)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker_score
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker_score.py", line 4, in <module>
+    from pns_minigamer.core.block_stacker_score import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker_solver (unittest.loader._FailedTest.test_block_stacker_solver)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker_solver
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker_solver.py", line 13, in <module>
+    from pns_minigamer.core.block_stacker import BlockStackerSnapshot, StackCard, StackLayer, normalize_snapshot
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker_ui (unittest.loader._FailedTest.test_block_stacker_ui)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker_ui
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker_ui.py", line 25, in <module>
+    from pns_minigamer.core.block_stacker import normalize_snapshot
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_block_stacker_unlocks (unittest.loader._FailedTest.test_block_stacker_unlocks)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_block_stacker_unlocks
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_block_stacker_unlocks.py", line 5, in <module>
+    from pns_minigamer.core.block_stacker import BlockStackerSnapshot, StackCard, StackLayer
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_blockudoku (unittest.loader._FailedTest.test_blockudoku)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_blockudoku
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_blockudoku.py", line 3, in <module>
+    from pns_minigamer.core.blockudoku import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_blockudoku_adapter (unittest.loader._FailedTest.test_blockudoku_adapter)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_blockudoku_adapter
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_blockudoku_adapter.py", line 4, in <module>
+    from pns_minigamer.core.blockudoku_adapter import BlockudokuPuzzle, state_to_puzzle
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_blockudoku_capture (unittest.loader._FailedTest.test_blockudoku_capture)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_blockudoku_capture
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_blockudoku_capture.py", line 3, in <module>
+    from pns_minigamer.core.blockudoku_capture import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_blockudoku_continuous (unittest.loader._FailedTest.test_blockudoku_continuous)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_blockudoku_continuous
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_blockudoku_continuous.py", line 12, in <module>
+    from pns_minigamer.core.tetromino_listener import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_blockudoku_stream (unittest.loader._FailedTest.test_blockudoku_stream)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_blockudoku_stream
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_blockudoku_stream.py", line 6, in <module>
+    from pns_minigamer.core.blockudoku_capture import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_capture (unittest.loader._FailedTest.test_capture)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_capture
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_capture.py", line 4, in <module>
+    from pns_minigamer.core.capture import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_config (unittest.loader._FailedTest.test_config)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_config
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_config.py", line 5, in <module>
+    from pns_minigamer.core.config import AppConfig
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_main_window_exposes_reconstructed_solvers_and_the_stacker_monitor (test_gui_smoke.GuiSmokeTests.test_main_window_exposes_reconstructed_solvers_and_the_stacker_monitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_gui_smoke.py", line 23, in test_main_window_exposes_reconstructed_solvers_and_the_stacker_monitor
+    from pns_minigamer.core.access import OwnerAccessPolicy
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+======================================================================
+ERROR: test_main_window_opens_real_stacker_window_without_capture (test_gui_smoke.GuiSmokeTests.test_main_window_opens_real_stacker_window_without_capture)
+������� �������� ������ ��������� ��������� �������, � �� placeholder solver.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_gui_smoke.py", line 71, in test_main_window_opens_real_stacker_window_without_capture
+    from pns_minigamer.core.access import OwnerAccessPolicy
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+======================================================================
+ERROR: test_matching_master_assistant_navigation_is_manual_only (test_gui_smoke.GuiSmokeTests.test_matching_master_assistant_navigation_is_manual_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_gui_smoke.py", line 117, in test_matching_master_assistant_navigation_is_manual_only
+    from pns_minigamer.ui.matching_master_window import MatchingMasterWindow
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+======================================================================
+ERROR: test_stacker_direct_open_respects_policy_and_supported_title (test_gui_smoke.GuiSmokeTests.test_stacker_direct_open_respects_policy_and_supported_title)
+������ ����� slot �� ������� ����������� disabled ������.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_gui_smoke.py", line 96, in test_stacker_direct_open_respects_policy_and_supported_title
+    from pns_minigamer.core.access import OwnerAccessPolicy
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+======================================================================
+ERROR: test_tetromino_updates_field_without_step_confirmation (test_gui_smoke.GuiSmokeTests.test_tetromino_updates_field_without_step_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_gui_smoke.py", line 143, in test_tetromino_updates_field_without_step_confirmation
+    from pns_minigamer.ui.blockudoku_window import BlockudokuWindow
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+======================================================================
+ERROR: test_match3 (unittest.loader._FailedTest.test_match3)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_match3
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_match3.py", line 3, in <module>
+    from pns_minigamer.core.match3 import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_matching_capture (unittest.loader._FailedTest.test_matching_capture)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_matching_capture
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_matching_capture.py", line 3, in <module>
+    from pns_minigamer.core.matching_capture import prepare_matching_snapshot
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_matching_capture_controller (unittest.loader._FailedTest.test_matching_capture_controller)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_matching_capture_controller
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_matching_capture_controller.py", line 12, in <module>
+    from pns_minigamer.core.tetromino_listener import GameConnection
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_matching_master (unittest.loader._FailedTest.test_matching_master)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_matching_master
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_matching_master.py", line 3, in <module>
+    from pns_minigamer.core.matching_master import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_puzzle_io (unittest.loader._FailedTest.test_puzzle_io)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_puzzle_io
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_puzzle_io.py", line 3, in <module>
+    from pns_minigamer.core.puzzle_io import parse_puzzle_payload, result_to_dict
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_solitaire (unittest.loader._FailedTest.test_solitaire)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_solitaire
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_solitaire.py", line 3, in <module>
+    from pns_minigamer.core.solitaire import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_tetromino_adapters (unittest.loader._FailedTest.test_tetromino_adapters)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tetromino_adapters
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_tetromino_adapters.py", line 12, in <module>
+    from pns_minigamer.core import tetromino_adapters as native
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_tetromino_capture_host (unittest.loader._FailedTest.test_tetromino_capture_host)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tetromino_capture_host
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_tetromino_capture_host.py", line 8, in <module>
+    from pns_minigamer import tetromino_capture_host as host
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_tetromino_events (unittest.loader._FailedTest.test_tetromino_events)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tetromino_events
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_tetromino_events.py", line 13, in <module>
+    from pns_minigamer.core.blockudoku import solve
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_tetromino_state (unittest.loader._FailedTest.test_tetromino_state)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tetromino_state
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_tetromino_state.py", line 3, in <module>
+    from pns_minigamer.core.blockudoku import Board, Move, Piece, SolveResult, apply_move
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_tile_crop (unittest.loader._FailedTest.test_tile_crop)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tile_crop
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_tile_crop.py", line 13, in <module>
+    from pns_minigamer.ui.matching_board import MatchingBoardView
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_traffic_json (unittest.loader._FailedTest.test_traffic_json)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_traffic_json
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_traffic_json.py", line 4, in <module>
+    from pns_minigamer.capture_matching_master import find_cards
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+======================================================================
+ERROR: test_water_sort (unittest.loader._FailedTest.test_water_sort)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_water_sort
+Traceback (most recent call last):
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hs\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "I:\reverse-skill-main\pns\reconstructed\tests\test_water_sort.py", line 3, in <module>
+    from pns_minigamer.core.water_sort import (
+ModuleNotFoundError: No module named 'pns_minigamer'
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.048s
+
+FAILED (errors=34)

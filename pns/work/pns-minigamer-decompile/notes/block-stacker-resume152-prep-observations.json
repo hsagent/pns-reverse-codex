@@ -1,0 +1,25 @@
+{
+  "status": "operator_screenshots_endpoints_only_pending_full_server",
+  "baseline": "block-stacker-confirmed152-20261125-server.json",
+  "observations": [
+    {
+      "action": [
+        54,
+        8
+      ],
+      "source": "Russian Underground  VR Screenshot 2026.11.25 - 18.32.10.88.png",
+      "external_sha256": "cda7b41ff6aec7509d7e9769b57a3f6b916446ad79d411d0fdca552f50050874",
+      "observed": "score152;green stackat8;purple exposedat1;only green-over-red waiting;no animation-order claim"
+    },
+    {
+      "action": [
+        56,
+        15
+      ],
+      "source": "Russian Underground  VR Screenshot 2026.11.25 - 18.35.08.54.png",
+      "external_sha256": "1ce55307333f47ec530d8cdbfa2004dd0b2b1d38f577ad00fb0306c26483c12e",
+      "observed": "score152;green stackat15;cyan exposedat8;new cyan/red/green waiting trio;no animation-order claim"
+    }
+  ],
+  "privacy": "Original screenshots include other desktop applications;no screenshot bytes copied to project. Only game observations and source hashes retained."
+}

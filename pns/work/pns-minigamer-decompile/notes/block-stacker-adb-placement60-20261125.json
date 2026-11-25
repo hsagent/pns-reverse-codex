@@ -1,0 +1,36 @@
+{
+  "status": "input_sent_pending_visual_and_server_verification",
+  "action": [
+    60,
+    26
+  ],
+  "serial": "emulator-5556",
+  "screen_size": [
+    400,
+    650
+  ],
+  "command": [
+    "shell",
+    "input",
+    "swipe",
+    "108",
+    "542",
+    "253",
+    "365",
+    "600"
+  ],
+  "source_pixel": [
+    19,
+    140,
+    19
+  ],
+  "target_pixel": [
+    255,
+    255,
+    255
+  ],
+  "before_sha256": "c00f6e22b1db2363eae48a27cee45baf5369c8b40d5d6d6988e3788ee29f8b0e",
+  "after_sha256": "1b973c39329cc2fbff8f3785555b74551a64c00a3b187a182e58fd583efdaa5e",
+  "expected_score": 208,
+  "expected_changes": "green3at32,yellow7at26,empty19,newtrio63/64/65"
+}

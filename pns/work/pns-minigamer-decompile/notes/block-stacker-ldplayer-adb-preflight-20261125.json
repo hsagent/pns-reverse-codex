@@ -1,0 +1,25 @@
+{
+  "status": "control_deferred_until_user_readiness_signal",
+  "date": "2026-11-25",
+  "user_request": "Use ADB and LDPlayer for game placements;then user said they would signal when to check.",
+  "adb_path": "C:/Users/hs/AppData/Local/Programs/PNS v2/platform-tools/adb.exe",
+  "adb_version": "1.0.41 /36.0.0-13206524",
+  "ldconsole_path": "C:/LDPlayer/LDPlayer9/ldconsole.exe",
+  "observed_instance": 1,
+  "observed_serial": "emulator-5556",
+  "observed_size": [
+    400,
+    650
+  ],
+  "observed_foreground_package": "com.teslacoilsw.launcher",
+  "reads_performed": [
+    "adb version",
+    "adb devices -l",
+    "ldconsole list2",
+    "adb shell wm size",
+    "adb shell dumpsys window:focus lines only",
+    "adb exec-out screencap -p:local preflight PNG"
+  ],
+  "mutations_performed": [],
+  "notes": "No agent launch,config change,install,game entry or taps. No more device checks until user signals readiness. Recheck identity and game state before input. Temporary preflight screenshot remains after rejected cleanup."
+}

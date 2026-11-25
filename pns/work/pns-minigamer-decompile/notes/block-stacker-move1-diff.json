@@ -1,0 +1,63 @@
+{
+  "milestone": "block_stacker_first_controlled_move",
+  "operator_move_confirmed_at": "2026-11-20T20:17:05Z",
+  "before": {
+    "observed_at": "2026-11-20T20:12:57.4190604Z",
+    "source_sha256": "17faf14600e0a0e5e0ca49f9d11637dd69f9bb41a9d28387aabf65545657cf0e",
+    "cards": [2, 1],
+    "waits": [5, 3, 4],
+    "score": 0
+  },
+  "after": {
+    "observed_at": "2026-11-20T20:16:43.5655336Z",
+    "source_sha256": "1f0eebd6775744eab9ca199e3ed688c4aef725ca68b897bf67ea648b22acb3bb",
+    "source_length": 4332,
+    "cards": [4, 2, 1],
+    "waits": [3],
+    "score": 0
+  },
+  "observed_diff": {
+    "new_board_card": {
+      "id": 4,
+      "cellId": 26,
+      "layers": [
+        {"colour": 4, "count": 9}
+      ]
+    },
+    "removed_wait_cards": [
+      {"id": 5, "cellId": 0, "layers": [{"colour": 4, "count": 5}]},
+      {"id": 4, "cellId": 0, "layers": [{"colour": 4, "count": 4}]}
+    ],
+    "remaining_wait_cards": [
+      {"id": 3, "cellId": 0, "layers": [{"colour": 2, "count": 3}]}
+    ],
+    "same_colour_count_conservation": "5 + 4 = 9",
+    "result_retains_observed_id": 4,
+    "existing_board_cards_unchanged": [1, 2],
+    "cells_set_unchanged": true,
+    "cells_wire_order_changed": true,
+    "refreshs_unchanged": true,
+    "lock_maps_unchanged": true,
+    "score_delta": 0
+  },
+  "validated": [
+    "one_operator_move_can_consume_two_same_colour_wait_cards",
+    "same_colour_counts_are_summed_in_the_new_board_stack",
+    "count_nine_did_not_change_score_in_this_transition",
+    "cells_should_be_treated_as_a_set_for_availability_not_stable_wire_order"
+  ],
+  "not_validated": [
+    "general_rule_for_which_card_id_survives",
+    "whether_first_or_last_multilayer_entry_is_top",
+    "merge_threshold_or_burn_threshold",
+    "lockScoreCards_gameplay_semantics",
+    "solver_strategy"
+  ],
+  "next_controlled_probe": {
+    "card": "remaining wait id=3, colour=2, count=3",
+    "target_condition": "place adjacent to board card id=1 at cell 11",
+    "candidate_adjacent_active_cells": [3, 4, 10, 12, 18],
+    "discriminator": "merge with first layer colour=2 would support first-array-entry-as-top; no merge would support another orientation or rule"
+  },
+  "agent_side_effects": "read_and_hash_sanitized_snapshot_only"
+}

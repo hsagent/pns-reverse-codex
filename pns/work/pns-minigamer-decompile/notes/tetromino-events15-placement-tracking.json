@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-19T15:20:00+03:00",
+  "build": "events-15",
+  "problem": "server slot snapshots arrive before or without a new blockMap, leaving the visible board stale after placement",
+  "confirmed_wire_schema": {
+    "direction": "client_to_server",
+    "transport": "exact LDPlayer TCP flow port 8013",
+    "frame": "16-byte binary prefix followed by JSON",
+    "required_keys": ["blockMapKey", "coord", "holderId"],
+    "retained_keys": ["blockMapKey", "coord"],
+    "discarded_keys": ["holderId"],
+    "observed_examples": [
+      {"blockMapKey": 2, "coord": "6_8"},
+      {"blockMapKey": 1, "coord": "8_6"}
+    ]
+  },
+  "runtime_behavior": [
+    "blockMapKey selects one current slot",
+    "coord uses the selected blockMap axis order and zero-based coordinates",
+    "the actual piece is applied with bounds/overlap validation",
+    "row/column/3x3 clears are applied immediately",
+    "the used slot is removed immediately",
+    "solver can recalculate remaining current figures before the next server blockMap",
+    "the next authoritative server blockMap overwrites local placement state",
+    "unrelated battleId-row-col JSON remains ignored"
+  ],
+  "tests": {
+    "total": 231,
+    "passed": 231,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 7.997
+  },
+  "live_production_build_verified": false,
+  "matching_master_modified": false,
+  "raw_payload_or_pcap_retained": false,
+  "game_control_or_packet_transmission": false
+}

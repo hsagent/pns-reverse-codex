@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-11-15T21:49:15+03:00",
+  "validation_kind": "offline_synthetic_and_offscreen",
+  "python_requirement": ">=3.12",
+  "platform": "Windows",
+  "tests": {
+    "total": 155,
+    "passed": 155,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 5.685
+  },
+  "command": "reconstructed/.venv/Scripts/python.exe -B -m unittest discover -s reconstructed/tests -v",
+  "regressions": [
+    "identical_new_sequence_emits_without_following_action",
+    "all_batched_events_emit_in_order",
+    "31_and_32_event_batches_preserve_initial_board",
+    "full_slot_snapshot_replaces_missing_slots",
+    "empty_map_clears_pieces_not_board",
+    "board_only_event_preserves_current_pieces",
+    "stale_worker_does_not_restore_old_state",
+    "autosolve_uses_latest_revision",
+    "manual_step_button_removed",
+    "recommendation_model_advances_on_server_slot_changes",
+    "authoritative_board_overwrites_model",
+    "missing_score_preserves_previous_value",
+    "cached_pieces_are_not_current",
+    "unidentified_outbound_battle_does_not_change_board"
+  ],
+  "live_capture_started": false,
+  "dependencies_installed": false,
+  "matching_master_code_modified": false,
+  "board_model_assumption": "User follows the displayed placements. Predictions are not server-confirmed coordinates."
+}

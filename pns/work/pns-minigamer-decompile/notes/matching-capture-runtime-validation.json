@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-11-17T16:09:07+03:00",
+  "validation_kind": "operator_runtime_confirmation",
+  "component": "Matching Master capture",
+  "result": "working",
+  "validated_behavior": [
+    "capture button lifecycle",
+    "dynamic Npcap adapter selection",
+    "exact LDPlayer game flow selection",
+    "sanitised cards snapshot acquisition"
+  ],
+  "offline_tests_before_confirmation": {
+    "total": 218,
+    "passed": 218
+  },
+  "code_changed_for_acceptance": false,
+  "new_capture_started_by_agent": false,
+  "matching_solver_changed_for_acceptance": false,
+  "tetromino_changed_for_acceptance": false,
+  "raw_payload_or_pcap_retained": false
+}

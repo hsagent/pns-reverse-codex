@@ -1,0 +1,15 @@
+{
+  "tiles": [
+    {"id": 1, "configId": "A", "blockers": []},
+    {"id": 2, "configId": "A", "blockers": []},
+    {"id": 3, "configId": "A", "blockers": []},
+    {"id": 4, "configId": "B", "blockers": [1]},
+    {"id": 5, "configId": "B", "blockers": [2]},
+    {"id": 6, "configId": "B", "blockers": [3]}
+  ],
+  "buffer": [],
+  "limits": {
+    "time_limit_seconds": 5,
+    "node_limit": 100000
+  }
+}

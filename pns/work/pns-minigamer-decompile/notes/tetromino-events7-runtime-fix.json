@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-11-16T23:35:00+03:00",
+  "build": "events-7",
+  "python_requirement": ">=3.12",
+  "root_causes": [
+    "obsolete hardcoded Npcap GUID prevented capture",
+    "downstream parser masked TShark capture failure",
+    "live blockMap uses opaque DTO objects rather than only binary occupancy flags",
+    "field validation failure hid valid pieces from the same message",
+    "identical network input cancelled a running solver and erased a ready hint"
+  ],
+  "observed_wire_structure": {
+    "field_path": "root/content/blockMap",
+    "field_entries": 18,
+    "field_value_type": "dict",
+    "piece_path": "root/content/blockBaseDtoMap",
+    "raw_dto_values_retained": false
+  },
+  "fixes": [
+    "dynamic Win32 adapter enumeration and exact local-IP matching",
+    "diagnostic host preserves TShark exit codes",
+    "block objects mark only their validated coordinates occupied",
+    "field and piece maps validate independently",
+    "valid pieces display even if field validation fails",
+    "identical solver inputs preserve active or ready search",
+    "reset removes only Tetromino cache and leaves field unknown",
+    "persistent diagnostics retain only field types and safe reason counters"
+  ],
+  "tests": {
+    "total": 214,
+    "passed": 214,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 8.067
+  },
+  "latest_live_check": {
+    "capture_started": false,
+    "reason": "no active exact LDPlayer TCP flow"
+  },
+  "matching_master_modified": false,
+  "new_dependencies_installed": false,
+  "game_control_or_packet_transmission": false,
+  "raw_payload_or_pcap_retained": false
+}

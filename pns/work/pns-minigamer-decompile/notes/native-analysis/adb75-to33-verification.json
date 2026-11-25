@@ -1,0 +1,9 @@
+{
+  "mismatched_fields": [],
+  "reordered_fields": [
+    "cards",
+    "waits",
+    "cells"
+  ],
+  "new_preview_groups": 0
+}

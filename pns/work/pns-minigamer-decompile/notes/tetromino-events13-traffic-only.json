@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-11-18T15:40:00+03:00",
+  "build": "events-13",
+  "requirement": "Tetromino field and figures must come only from passive traffic",
+  "removed_sources": [
+    "screen capture",
+    "screen calibration",
+    "manual field editor",
+    "saved-state loading at startup",
+    "recommendation-based field prediction from the GUI"
+  ],
+  "runtime_contract": [
+    "startup and listener reset show unknown/empty local state",
+    "blockBaseDtoMap immediately replaces current slots",
+    "blockMap immediately replaces board geometry",
+    "pieces-only snapshot updates figures but blocks solver until full-state",
+    "board-only full-state preserves current live figures",
+    "auto-solve runs only when live field and live figures are both current",
+    "reset and source/reconnect changes clear only Tetromino runtime files"
+  ],
+  "tests": {
+    "total": 221,
+    "passed": 221,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 7.667
+  },
+  "live_enter_place_refresh_cycle_verified": false,
+  "matching_master_modified": false,
+  "screen_capture_code_present": false,
+  "game_control_or_packet_transmission": false,
+  "raw_payload_or_pcap_retained": false
+}

@@ -1,0 +1,58 @@
+{
+  "status": "all3_endpoints_confirmed",
+  "source_sha256": "4c71fee5c149bb927e3785b3c26eae9f0d44388fbf2e3bb7f1e90a8dab179b7e",
+  "checkpoints": [
+    {
+      "action": [
+        86,
+        19
+      ],
+      "score": 299,
+      "file": "adb86-to19-server.json",
+      "sha256": "92b07c024dda02d192e3e6f5e09c16e84efd69935528fd1f79af419e8e56ba59",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        85,
+        15
+      ],
+      "score": 299,
+      "file": "adb85-to15-server.json",
+      "sha256": "8513ec152626e2652f5d384b419b204abd42febb4aa48a845610853d88aef01f",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "waits",
+          "cells"
+        ],
+        "new_preview_groups": 0
+      }
+    },
+    {
+      "action": [
+        89,
+        26
+      ],
+      "score": 310,
+      "file": "adb89-to26-server.json",
+      "sha256": "a75b108bae2bdb8fa421ed87a35d973dcb21d323c9f8c60e14fcf97ed0d85fcf",
+      "comparison": {
+        "mismatched_fields": [],
+        "reordered_fields": [
+          "cards",
+          "cells"
+        ],
+        "new_preview_groups": 5
+      }
+    }
+  ]
+}

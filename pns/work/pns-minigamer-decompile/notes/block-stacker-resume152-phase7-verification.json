@@ -1,0 +1,20 @@
+{
+  "status": "full_server_endpoint_matches",
+  "source_sha256": "f9fe5f96882dbb120c409b5ab62b879075d5bd9605db9cbda7a585664166bb7a",
+  "performed_action": [
+    62,
+    26
+  ],
+  "comparison": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "cells"
+    ],
+    "new_preview_groups": 0
+  },
+  "score": 208,
+  "board_cards": 12,
+  "future_groups": 6,
+  "original_seven_move_plan": "all_performed_and_full_endpoints_confirmed"
+}

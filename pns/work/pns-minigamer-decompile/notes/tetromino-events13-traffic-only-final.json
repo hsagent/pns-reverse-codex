@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-11-18T19:05:00+03:00",
+  "build": "events-13",
+  "requirement": "all working Tetromino state must come from passive traffic",
+  "removed_from_source": [
+    "screen capture core",
+    "screen calibration dialog",
+    "screen classifier tests",
+    "manual field editor controls",
+    "saved-state loading at startup",
+    "recommendation prediction controls"
+  ],
+  "runtime_contract": [
+    "startup and listener reset are empty",
+    "blockBaseDtoMap replaces current slot snapshot",
+    "blockMap replaces board geometry",
+    "pieces-only updates figures and blocks solver until a current full-state",
+    "board-only full-state preserves current live figures",
+    "autosolve starts only with current live field and pieces",
+    "source change and reconnect clear Tetromino runtime only"
+  ],
+  "tests": {
+    "total": 224,
+    "passed": 224,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 10.106
+  },
+  "live_cycle_after_final_cleanup_verified": false,
+  "matching_master_modified": false,
+  "screen_capture_code_present": false,
+  "manual_field_controls_present": false,
+  "game_control_or_packet_transmission": false,
+  "raw_payload_or_pcap_retained": false
+}

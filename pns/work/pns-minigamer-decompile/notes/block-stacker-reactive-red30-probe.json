@@ -1,0 +1,64 @@
+{
+  "status": "source_model_only_not_performed",
+  "baseline": "tests/fixtures/block_stacker_confirmed117_red30.json",
+  "purpose": "Red11 and exposed green recheck before shared burn; validates scheduling under competition",
+  "path": [
+    {
+      "card": 42,
+      "cell": 26,
+      "score": 117,
+      "steps": [
+        "MergeStep(from_cell=19, to_cell=26, colour=7, count=5)"
+      ]
+    },
+    {
+      "card": 43,
+      "cell": 32,
+      "score": 117,
+      "steps": []
+    },
+    {
+      "card": 44,
+      "cell": 25,
+      "score": 128,
+      "steps": [
+        "MergeStep(from_cell=25, to_cell=18, colour=2, count=3)",
+        "BurnStep(cell_id=18, colour=2, count=11, group_id=1)"
+      ]
+    },
+    {
+      "card": 45,
+      "cell": 33,
+      "score": 128,
+      "steps": [
+        "MergeStep(from_cell=32, to_cell=33, colour=6, count=2)"
+      ]
+    },
+    {
+      "card": 46,
+      "cell": 15,
+      "score": 128,
+      "steps": [
+        "MergeStep(from_cell=15, to_cell=16, colour=5, count=1)",
+        "MergeStep(from_cell=9, to_cell=15, colour=4, count=2)"
+      ]
+    },
+    {
+      "card": 47,
+      "cell": 19,
+      "score": 128,
+      "steps": []
+    },
+    {
+      "card": 48,
+      "cell": 31,
+      "score": 139,
+      "steps": [
+        "MergeStep(from_cell=25, to_cell=31, colour=1, count=3)",
+        "MergeStep(from_cell=31, to_cell=30, colour=1, count=7)",
+        "MergeStep(from_cell=32, to_cell=31, colour=4, count=2)",
+        "BurnStep(cell_id=30, colour=1, count=11, group_id=1)"
+      ]
+    }
+  ]
+}

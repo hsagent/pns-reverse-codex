@@ -1,0 +1,53 @@
+{
+  "milestone": "block_stacker_visual_mapping_and_lock_semantics",
+  "snapshot_observed_at": "2026-11-20T20:20:53.8847805Z",
+  "operator_screenshot_at": "2026-11-20T20:22:12Z",
+  "snapshot_sha256": "d0a06febb679696b662ae1bc2e09a3647ab961c3ca7a12f265382b64d5ff273e",
+  "snapshot_length": 4260,
+  "screenshot_retained": false,
+  "transition_from_e051": {
+    "added_board_cards": [
+      {"id": 3, "cellId": 16, "layers": [{"colour": 2, "count": 3}]},
+      {"id": 6, "cellId": 31, "layers": [{"colour": 7, "count": 5}]}
+    ],
+    "current_board_card_ids": [6, 4, 3, 2, 1],
+    "current_wait_ids": [7, 8],
+    "promoted_refresh_group": [6, 7, 8],
+    "score": 0
+  },
+  "visual_mapping": {
+    "cell11_card1": "left-middle multicolour stack with padlock 300",
+    "cell24_card2": "upper-right multicolour stack with padlock 450",
+    "cell16_card3": "upper-centre orange single-colour stack",
+    "cell26_card4": "lower-centre green single-colour stack",
+    "cell31_card6": "right-middle purple single-colour stack",
+    "wait_card7_colour1": "bottom-left red stack",
+    "wait_card8_colour3": "bottom-centre yellow stack"
+  },
+  "confirmed_colour_visuals": {
+    "1": "red",
+    "2": "orange",
+    "3": "yellow",
+    "4": "green",
+    "7": "purple"
+  },
+  "validated": [
+    "lockScoreCards_maps_card1_to_visible_300_lock",
+    "lockScoreCards_maps_card2_to_visible_450_lock",
+    "lockScoreCards_values_are_score_unlock_thresholds",
+    "game_ui_does_not_display_internal_card_or_cell_ids",
+    "future_operator_instructions_should_use_colour_and_relative_position"
+  ],
+  "not_validated": [
+    "top_or_bottom_layer_array_orientation",
+    "visual_colours_5_6_8",
+    "merge_or_burn_threshold",
+    "solver_strategy"
+  ],
+  "next_visual_probe": {
+    "step1": "place the currently visible red and yellow bottom stacks on separate free grey cells",
+    "step2": "when the next three bottom stacks appear, do not place them yet",
+    "step3": "capture one screenshot and sanitized DTO to identify the visible top of the two-layer stack layers=[orange3,red3]"
+  },
+  "agent_side_effects": "read_and_hash_sanitized_snapshot_and_analyze_user_supplied_screenshot_only"
+}

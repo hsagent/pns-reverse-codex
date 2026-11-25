@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-11-17T15:27:30.903793Z",
+  "build": "events-7",
+  "validation_kind": "operator_generated_live_runtime_state",
+  "decoder": {
+    "json_frames": 7,
+    "game_events": 1,
+    "full_states": 1,
+    "rejected_states": 0,
+    "blocked_flows": 0,
+    "waiting_prefix": 0,
+    "waiting_gap": 0,
+    "block_errors": 0,
+    "field_errors": 0,
+    "piece_errors": 0
+  },
+  "state": {
+    "kind": "full_state",
+    "board_source": "network",
+    "board_current": true,
+    "occupied_cells": 27,
+    "axis_order": "rc",
+    "pieces_current": true,
+    "slots": [1, 2, 3],
+    "shape_ids": [23, 18, 14],
+    "unknown_shape_ids": [],
+    "pass_score": 450,
+    "validation_issues": []
+  },
+  "runtime_files": {
+    "sanitised_state_written": true,
+    "confirmed_board_written": true,
+    "sanitised_diagnostics_written": true
+  },
+  "offline_tests_after_fix": {
+    "total": 214,
+    "passed": 214,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 7.926
+  },
+  "raw_payload_or_dto_values_retained_in_validation": false,
+  "matching_master_modified": false,
+  "game_control_or_packet_transmission": false
+}

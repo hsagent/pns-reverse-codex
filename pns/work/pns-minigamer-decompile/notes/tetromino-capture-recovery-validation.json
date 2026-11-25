@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-11-16T19:45:04+03:00",
+  "build": "events-5",
+  "python_requirement": ">=3.12",
+  "platform": "Windows",
+  "tests": {
+    "total": 204,
+    "passed": 204,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 9.409
+  },
+  "fixed_defects": [
+    "same_puzzle_event_cancelled_running_solver",
+    "same_puzzle_event_erased_ready_hint",
+    "missing_explicit_session_and_cache_reset",
+    "hardcoded_npcap_guid_no_longer_exists",
+    "downstream_parser_masked_tshark_capture_failure"
+  ],
+  "native_adapter_matching_verified": true,
+  "live_diagnostic": {
+    "duration_seconds": 30,
+    "source": "ldplayer",
+    "interface_name": "Ethernet",
+    "capture_opened": true,
+    "tool_exit_code": 0,
+    "packets": 8,
+    "json_frames": 0,
+    "recognized_game_states": 0,
+    "actual_board_and_pieces_verified": false
+  },
+  "new_dependencies_installed": false,
+  "matching_master_code_modified": false,
+  "game_control_or_packet_transmission": false,
+  "raw_pcap_or_payload_retained": false
+}

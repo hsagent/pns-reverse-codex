@@ -1,0 +1,48 @@
+{
+  "status": "input_sent_verification_failed",
+  "action": [
+    88,
+    18
+  ],
+  "before_sha256": "00c238582fd1b012fd741c04eaba4c8edad1e9cd50f8b12f37463313dc45b058",
+  "source_layers_bottom_to_top": [
+    {
+      "colour": 5,
+      "count": 3
+    }
+  ],
+  "serial": "emulator-5556",
+  "size": [
+    400,
+    650
+  ],
+  "command": [
+    "shell",
+    "input",
+    "swipe",
+    "108",
+    "542",
+    "193",
+    "336",
+    "600"
+  ],
+  "expected_score": 310,
+  "allow_inert_score_unlocks": true,
+  "steps": [
+    {
+      "type": "MergeStep",
+      "from_cell": 12,
+      "to_cell": 18,
+      "colour": 5,
+      "count": 3
+    },
+    {
+      "type": "MergeStep",
+      "from_cell": 26,
+      "to_cell": 18,
+      "colour": 5,
+      "count": 2
+    }
+  ],
+  "error_type": "TimeoutExpired"
+}

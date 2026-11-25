@@ -1,0 +1,13 @@
+{
+  "status": "input_did_not_place_card",
+  "comparison_to_before": {
+    "mismatched_fields": [],
+    "reordered_fields": [],
+    "new_preview_groups": 0
+  },
+  "reason": "queue recentered after reentry;empty old slot used",
+  "next_source": [
+    200,
+    542
+  ]
+}

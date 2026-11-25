@@ -1,0 +1,69 @@
+{
+  "status": "operator_video_sequence_confirmed_pending_full_server",
+  "observed_at": "2026-11-25",
+  "action": [
+    61,
+    19
+  ],
+  "source": {
+    "filename": "Russian Underground  VR 2026.11.25 - 19.15.58.01.mp4",
+    "sha256": "e0be7fd9d5a9677ffc81bb2e397bb42d205b8cfddceffa9525e44ee820ff47b4",
+    "bytes": 6788161,
+    "duration_seconds": 5.034,
+    "width": 1920,
+    "height": 1080
+  },
+  "frames": {
+    "method": "Windows.Media.Editing nearest-frame thumbnails;4fps sampling",
+    "thumbnail_size": [
+      1600,
+      900
+    ],
+    "crop_game_only": [
+      1098,
+      34,
+      420,
+      794
+    ],
+    "directory": "native-analysis/resume195-video-game"
+  },
+  "sequence": [
+    {
+      "time_range_seconds": [
+        1.25,
+        1.75
+      ],
+      "event": "Purple-over-yellow card61 placedat19"
+    },
+    {
+      "time_range_seconds": [
+        2.0,
+        2.25
+      ],
+      "event": "Purple2 transferred19->27;yellow2 exposedat19"
+    },
+    {
+      "time_range_seconds": [
+        2.5,
+        2.75
+      ],
+      "event": "Yellow2 transferred26->19;26 clears;purple stackstillpresentat27"
+    },
+    {
+      "time_range_seconds": [
+        3.0,
+        4.75
+      ],
+      "event": "Purple11at27 burns after yellowtransfer"
+    },
+    {
+      "time_seconds": 5.0,
+      "event": "Score195 shown;yellowstackat19;27empty;onlyblue62andgreen60remain inqueue"
+    }
+  ],
+  "scope": "Animation order and visible endpoint verified. Hidden layer counts and complete future groups require new full server snapshot. Timing is limited to sampled nearest frames.",
+  "next_action_not_yet_requested": [
+    62,
+    26
+  ]
+}

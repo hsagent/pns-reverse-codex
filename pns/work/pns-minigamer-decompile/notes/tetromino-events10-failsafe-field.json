@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-11-17T22:25:00+03:00",
+  "build": "events-10",
+  "problem": "after the first placed piece the assistant displayed cells absent from the game",
+  "confirmed_cause": {
+    "saved_board_source": "prediction",
+    "board_model_current": true,
+    "server_block_map_for_move": false,
+    "explanation": "the optional recommendation model assumed the user followed the suggested coordinates"
+  },
+  "fail_safe_fix": [
+    "recommendation field model disabled by default",
+    "pieces-only snapshots never change geometry without explicit opt-in",
+    "prediction boards are not persisted as confirmed occupancy",
+    "old prediction cache is ignored and removed on startup",
+    "solver hint remains a non-mutating graphics overlay",
+    "only server blockMap or explicit manual synchronization changes geometry by default"
+  ],
+  "tests": {
+    "total": 229,
+    "passed": 229,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 7.023
+  },
+  "live_first_move_after_fix_verified": false,
+  "matching_master_modified": false,
+  "raw_payload_or_pcap_retained": false,
+  "game_control_or_packet_transmission": false
+}

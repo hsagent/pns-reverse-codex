@@ -1,0 +1,53 @@
+{
+  "milestone": "block_stacker_double_burn35_live",
+  "observed_at": "2026-11-24T15:58:14Z",
+  "source": "reconstructed/captures/block_stacker_latest.json",
+  "source_sha256": "91ac252bfb7cd620e8733f538b96a512ecddbb4574648be0851549ffab92b234",
+  "operator_confirmed_actions": [[19,16],[20,1],[22,15],[23,3],[21,8]],
+  "intermediate_observations": [
+    "card22 red4 merged with red2 into red6 at cell15; score remained35",
+    "card23 cyan2/purple3 was placed at cell3 without a merge; score remained35"
+  ],
+  "final_observation": {
+    "score_before": 35,
+    "score_after": 64,
+    "score_delta": 29,
+    "burned_red_count": 12,
+    "burned_pink_count": 11,
+    "base_score": 23,
+    "live_combo_bonus": 6,
+    "remaining_card21": {"cellId": 8, "layers": [{"colour": 3, "count": 1}]},
+    "card23_preserved_at_cell3": true,
+    "waits_refilled_to_ids": [25,26,24]
+  },
+  "validated": [
+    "one controlled placement can produce two burns",
+    "red12 and pink11 were removed from the server state",
+    "per-card base score is one for this observation",
+    "the first live combo bonus for two burns in one move is six",
+    "the prior explicit bonus-five profile is incorrect for this live round"
+  ],
+  "not_validated": [
+    "later combo bonus entries",
+    "unlock interleaving at score300 or450",
+    "global planner optimality",
+    "solver UI readiness"
+  ],
+  "capture_liveness_observation": {
+    "host_process_active": true,
+    "tshark_process_active": true,
+    "duration_argument_present": false,
+    "capture_tuple_matches_established_game_connection": true,
+    "diagnostics_sha256": "c757eba22d11ea109377e2accf4d9a5e1dd829b2a9617522c4f39dc40072b6e6",
+    "diagnostics_blocked_flows": 0,
+    "diagnostics_rejected_snapshots": 0,
+    "conclusion": "no timed shutdown reproduced; missing heartbeat can look inactive between payloads"
+  },
+  "side_effects_not_performed": [
+    "agent game control",
+    "raw traffic retention",
+    "pcap retention",
+    "packet transmission",
+    "git commit or index mutation"
+  ]
+}

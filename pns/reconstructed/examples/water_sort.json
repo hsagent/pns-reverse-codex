@@ -1,0 +1,12 @@
+{
+  "bottles": [
+    ["R", "B"],
+    ["B", "R"],
+    []
+  ],
+  "capacities": [2, 2, 2],
+  "limits": {
+    "time_limit_seconds": 5,
+    "node_limit": 100000
+  }
+}

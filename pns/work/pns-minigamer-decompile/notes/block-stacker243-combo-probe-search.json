@@ -1,0 +1,299 @@
+{
+  "status": "offline_search_only_no_game_input",
+  "source_sha256": "3f34d3d1eb537629f6b4425e966a80a5f5362e5477364f007ade417b88a1b0e3",
+  "limits": {
+    "depth": 12,
+    "beam": 96,
+    "nodes": 40000,
+    "seconds": 35
+  },
+  "visited_nodes": 11132,
+  "depth": 12,
+  "probe": null,
+  "best_supported_score": 299,
+  "best_supported_plan": [
+    {
+      "action": [
+        72,
+        26
+      ],
+      "score_with_incomplete_table": 243,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 27,
+          "colour": 6,
+          "count": 2
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 32,
+          "to_cell": 26,
+          "colour": 4,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "action": [
+        74,
+        32
+      ],
+      "score_with_incomplete_table": 243,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 25,
+          "to_cell": 32,
+          "colour": 3,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "action": [
+        76,
+        25
+      ],
+      "score_with_incomplete_table": 253,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 25,
+          "to_cell": 26,
+          "colour": 4,
+          "count": 4
+        },
+        {
+          "type": "BurnStep",
+          "cell_id": 26,
+          "colour": 4,
+          "count": 10,
+          "group_id": 1
+        }
+      ]
+    },
+    {
+      "action": [
+        77,
+        26
+      ],
+      "score_with_incomplete_table": 253,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 25,
+          "colour": 8,
+          "count": 1
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 18,
+          "to_cell": 26,
+          "colour": 7,
+          "count": 1
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 19,
+          "to_cell": 18,
+          "colour": 1,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "action": [
+        75,
+        33
+      ],
+      "score_with_incomplete_table": 253,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 33,
+          "to_cell": 32,
+          "colour": 3,
+          "count": 3
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 33,
+          "colour": 7,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "action": [
+        78,
+        26
+      ],
+      "score_with_incomplete_table": 253,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 27,
+          "colour": 6,
+          "count": 2
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 33,
+          "to_cell": 26,
+          "colour": 7,
+          "count": 8
+        }
+      ]
+    },
+    {
+      "action": [
+        80,
+        19
+      ],
+      "score_with_incomplete_table": 266,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 19,
+          "to_cell": 27,
+          "colour": 6,
+          "count": 1
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 19,
+          "colour": 7,
+          "count": 9
+        },
+        {
+          "type": "BurnStep",
+          "cell_id": 19,
+          "colour": 7,
+          "count": 13,
+          "group_id": 1
+        }
+      ]
+    },
+    {
+      "action": [
+        79,
+        26
+      ],
+      "score_with_incomplete_table": 266,
+      "steps": []
+    },
+    {
+      "action": [
+        83,
+        33
+      ],
+      "score_with_incomplete_table": 278,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 33,
+          "to_cell": 32,
+          "colour": 3,
+          "count": 4
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 33,
+          "colour": 7,
+          "count": 2
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 18,
+          "colour": 1,
+          "count": 1
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 32,
+          "to_cell": 26,
+          "colour": 3,
+          "count": 11
+        },
+        {
+          "type": "BurnStep",
+          "cell_id": 26,
+          "colour": 3,
+          "count": 12,
+          "group_id": 1
+        }
+      ]
+    },
+    {
+      "action": [
+        81,
+        30
+      ],
+      "score_with_incomplete_table": 289,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 31,
+          "to_cell": 30,
+          "colour": 5,
+          "count": 8
+        },
+        {
+          "type": "BurnStep",
+          "cell_id": 30,
+          "colour": 5,
+          "count": 11,
+          "group_id": 1
+        }
+      ]
+    },
+    {
+      "action": [
+        82,
+        10
+      ],
+      "score_with_incomplete_table": 289,
+      "steps": []
+    },
+    {
+      "action": [
+        84,
+        26
+      ],
+      "score_with_incomplete_table": 299,
+      "steps": [
+        {
+          "type": "MergeStep",
+          "from_cell": 26,
+          "to_cell": 33,
+          "colour": 7,
+          "count": 1
+        },
+        {
+          "type": "MergeStep",
+          "from_cell": 18,
+          "to_cell": 26,
+          "colour": 1,
+          "count": 8
+        },
+        {
+          "type": "BurnStep",
+          "cell_id": 26,
+          "colour": 1,
+          "count": 10,
+          "group_id": 1
+        }
+      ]
+    }
+  ],
+  "unsupported": {},
+  "optimality_claim": false
+}

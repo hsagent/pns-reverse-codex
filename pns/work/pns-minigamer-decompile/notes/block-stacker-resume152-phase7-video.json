@@ -1,0 +1,65 @@
+{
+  "status": "operator_video_and_full_server_endpoint_match",
+  "observed_at": "2026-11-25",
+  "action": [
+    62,
+    26
+  ],
+  "source": {
+    "filename": "Russian Underground  VR 2026.11.25 - 19.39.57.03.mp4",
+    "sha256": "6ed664991a74f8241bd186d447320e843b1f26b1c034d5e6f9297b07bb2ccdd9",
+    "bytes": 8905259,
+    "duration_seconds": 5.951,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60
+  },
+  "frames": {
+    "method": "Windows.Media.Editing nearest-frame thumbnails;4fps sampling",
+    "thumbnail_size": [
+      1600,
+      900
+    ],
+    "crop_game_only": [
+      1046,
+      34,
+      420,
+      794
+    ],
+    "directory": "native-analysis/resume208-video-game-calibrated"
+  },
+  "sequence": [
+    {
+      "time_range_seconds": [
+        1.0,
+        1.5
+      ],
+      "event": "Blue3 card62 placedat26"
+    },
+    {
+      "time_range_seconds": [
+        1.75,
+        2.75
+      ],
+      "event": "Blue8 transfers18->26;cell18 clears while blue2at33 stillpresent"
+    },
+    {
+      "time_range_seconds": [
+        3.0,
+        3.5
+      ],
+      "event": "Blue2 transfers33->26;33 clears"
+    },
+    {
+      "time_range_seconds": [
+        4.0,
+        5.75
+      ],
+      "event": "Combined blue13 burns at26;score208 shown"
+    }
+  ],
+  "server_artifact": "block-stacker-resume152-phase7-server.json",
+  "server_sha256": "f9fe5f96882dbb120c409b5ab62b879075d5bd9605db9cbda7a585664166bb7a",
+  "scope": "Transfer order and full endpoint confirmed;sampled times approximate. Seven-move candidate fully operator-performed.",
+  "cleanup_status": "Automatic approval review rejected temporary crop/launcher screenshot cleanup:blocked by policy. Files left intact."
+}

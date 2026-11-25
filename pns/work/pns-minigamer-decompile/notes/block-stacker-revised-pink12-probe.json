@@ -1,0 +1,32 @@
+{
+  "status": "model_only_not_performed",
+  "baseline_sha256": "268fcd34dfc1cad600116e516ce0934d6a430a3d95bcd7eabbd18c444289f511",
+  "path": [
+    {
+      "card": 49,
+      "cell": 18,
+      "score": 128,
+      "steps": []
+    },
+    {
+      "card": 48,
+      "cell": 32,
+      "score": 128,
+      "steps": [
+        "MergeStep(from_cell=32, to_cell=25, colour=1, count=4)",
+        "MergeStep(from_cell=31, to_cell=32, colour=4, count=5)"
+      ]
+    },
+    {
+      "card": 53,
+      "cell": 3,
+      "score": 140,
+      "steps": [
+        "MergeStep(from_cell=4, to_cell=3, colour=8, count=8)",
+        "MergeStep(from_cell=3, to_cell=10, colour=8, count=11)",
+        "MergeStep(from_cell=2, to_cell=3, colour=6, count=2)",
+        "BurnStep(cell_id=10, colour=8, count=12, group_id=1)"
+      ]
+    }
+  ]
+}

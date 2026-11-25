@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-11-16T23:14:00+03:00",
+  "build": "events-7",
+  "schema_evidence": {
+    "source": "user-generated events-6 capture diagnostics",
+    "field_path": "root/content/blockMap",
+    "type": "dict",
+    "entries": 18,
+    "value_types": {"dict": 18},
+    "coordinate_keys": 18,
+    "contains_zero": true,
+    "contains_nine": false,
+    "binary_occupancy_values": 0,
+    "rejected_board_values_before_fix": 4
+  },
+  "fix": {
+    "block_objects_mark_validated_coordinates_occupied": true,
+    "opaque_block_objects_are_not_persisted": true,
+    "binary_occupancy_format_retained": true,
+    "valid_pieces_are_not_hidden_by_invalid_board": true,
+    "board_schema_is_not_erased_by_later_piece_only_event": true,
+    "flow_block_reasons_are_sanitised": true
+  },
+  "offline_tests": {
+    "total": 214,
+    "passed": 214,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 8.067
+  },
+  "targeted_diagnostic_host_tests_passed": 3,
+  "latest_live_check": {
+    "capture_started": false,
+    "reason": "no active exact LDPlayer TCP flow",
+    "runtime_redraw_after_fix_verified": false
+  },
+  "matching_master_modified": false,
+  "new_dependencies_installed": false,
+  "raw_payload_or_block_objects_retained": false
+}

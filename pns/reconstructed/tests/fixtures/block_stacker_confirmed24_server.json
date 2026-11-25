@@ -1,0 +1,224 @@
+{
+  "provenance": "Independent full server DTO obtained after traffic-4 binary-header fix; operator confirmed traffic read and board drawn on 2026-11-22. Current round score24 is distinct from previous recorded140 round.",
+  "server_sha256": "04e2f7091802c351f1cd792950b2315720ce796e6af481749c9166fc3aad31f6",
+  "snapshot": {
+    "cards": [
+      {
+        "id": 11,
+        "cellId": 27,
+        "layers": [
+          {
+            "colour": 1,
+            "count": 8
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "cellId": 9,
+        "layers": [
+          {
+            "colour": 2,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "cellId": 10,
+        "layers": [
+          {
+            "colour": 8,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "cellId": 24,
+        "layers": [
+          {
+            "colour": 1,
+            "count": 3
+          },
+          {
+            "colour": 3,
+            "count": 3
+          },
+          {
+            "colour": 5,
+            "count": 3
+          },
+          {
+            "colour": 7,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "cellId": 11,
+        "layers": [
+          {
+            "colour": 2,
+            "count": 3
+          },
+          {
+            "colour": 4,
+            "count": 3
+          },
+          {
+            "colour": 6,
+            "count": 3
+          },
+          {
+            "colour": 8,
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "cells": [
+      31,
+      12,
+      27,
+      19,
+      33,
+      18,
+      25,
+      26,
+      8,
+      2,
+      9,
+      16,
+      30,
+      23,
+      10,
+      15,
+      1,
+      24,
+      3,
+      32,
+      11,
+      4
+    ],
+    "score": 24,
+    "waits": [
+      {
+        "id": 12,
+        "cellId": 0,
+        "layers": [
+          {
+            "colour": 6,
+            "count": 2
+          },
+          {
+            "colour": 5,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "cellId": 0,
+        "layers": [
+          {
+            "colour": 4,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "cellId": 0,
+        "layers": [
+          {
+            "colour": 1,
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "refreshs": [
+      [
+        {
+          "id": 15,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 3,
+              "count": 2
+            },
+            {
+              "colour": 2,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 7,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 8,
+              "count": 4
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": 18,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 3,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 1,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 8,
+              "count": 3
+            },
+            {
+              "colour": 1,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    ],
+    "lockScoreCells": {},
+    "lockScoreCards": {
+      "1": 300,
+      "2": 450
+    },
+    "layer_order": "bottom_to_top",
+    "solver_ready": false
+  }
+}

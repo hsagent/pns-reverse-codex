@@ -1,0 +1,6 @@
+# Portable export: text has stable LF bytes on every checkout.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary

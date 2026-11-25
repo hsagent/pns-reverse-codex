@@ -1,0 +1,49 @@
+{
+  "milestone": "block_stacker_capture_heartbeat_and_live_combo_regression",
+  "observed_at": "2026-11-24T16:05:56.4085600Z",
+  "source_sha256": {
+    "ui/block_stacker_window.py": "ba56809305ebe6047bb5fa9ccdeb447604d83d2015b029331815ea527a74db22",
+    "tests/test_block_stacker_ui.py": "78fec8048044ed914eff824b4c05af49f548addc5a0a07715b978bfed5207e14",
+    "tests/test_block_stacker_solver.py": "0bfa02f084451d15aae71d99567ad483d59d356ae1c478871d890d42f367d69c"
+  },
+  "runtime_observation": {
+    "capture_host_active": true,
+    "tshark_active": true,
+    "game_connection_established": true,
+    "exact_tuple_matches_capture": true,
+    "duration_argument_present": false,
+    "timed_shutdown_reproduced": false
+  },
+  "ui_change": {
+    "heartbeat_interval_seconds": 1,
+    "shows_host_active_before_first_packet": true,
+    "shows_seconds_since_last_tcp_packet": true,
+    "states_that_idle_pause_is_not_shutdown": true,
+    "automatic_flow_switching": false
+  },
+  "combo_regression": {
+    "score_before": 35,
+    "score_after": 64,
+    "base_score": 23,
+    "combo_bonus": 6,
+    "burns": [
+      {"colour": 8, "count": 11},
+      {"colour": 1, "count": 12}
+    ]
+  },
+  "tests": {
+    "solver_targeted_passed": 45,
+    "ui_targeted_passed": 36,
+    "full_suite_passed": 392,
+    "full_suite_failed": 0,
+    "full_suite_skipped": 0,
+    "full_suite_seconds": 9.230
+  },
+  "side_effects_not_performed": [
+    "automatic capture restart",
+    "automatic flow change",
+    "agent game control",
+    "packet transmission",
+    "git commit or index mutation"
+  ]
+}

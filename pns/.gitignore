@@ -1,0 +1,11 @@
+/.venv/
+/work/**/tools/
+/reconstructed/.venv/
+/reconstructed/.wheelhouse/
+/reconstructed/captures/
+/reconstructed/.numba-cache/
+**/__pycache__/
+**/*.pyc
+**/machine.local.json
+**/.env
+**/.env.*

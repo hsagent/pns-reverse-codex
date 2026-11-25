@@ -1,0 +1,18 @@
+{
+  "milestone": "block_stacker_stage1_runtime_launch",
+  "observed_at": "2026-11-20T20:07:25Z",
+  "source": "operator_confirmation",
+  "operator_statement": "запуск прошел",
+  "validated": [
+    "current_application_build_launches"
+  ],
+  "not_validated": [
+    "live_block_stacker_capture",
+    "snapshot_rendered_from_real_dto",
+    "real_dto_layer_top_bottom_order",
+    "merge_target_burn_and_scoring_rules",
+    "block_stacker_solver"
+  ],
+  "related_evidence": ["E-048"],
+  "solver_ready": false
+}

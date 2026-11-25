@@ -1,0 +1,49 @@
+{
+  "observed_at": "2026-11-17T16:55:00+03:00",
+  "build": "events-8",
+  "problem": "new Tetromino figures did not appear after all three previous figures were placed",
+  "fresh_runtime_evidence": {
+    "latest_slots": [3],
+    "latest_shape_ids": [37],
+    "latest_pass_score": 599,
+    "decoder_game_events": 6,
+    "decoder_errors": 0,
+    "game_screen_showed_three_new_figures": true
+  },
+  "root_causes": [
+    "fragmented slot events were treated as independent full generations",
+    "piece merging used score only and could mix an old residual slot with a new generation",
+    "direct three-to-three refill was not recognized when no empty slot snapshot was sent",
+    "network-authoritative field could lose current status during fragments",
+    "reconnect could retain data from a previous TCP session",
+    "piece-map validation failure did not clear the old batch cache"
+  ],
+  "fixes": [
+    "controller assigns a bounded piece_batch_id only to disjoint fragments arriving within 750ms",
+    "state merges pieces only inside one explicit batch ID",
+    "repeated slots or a later window start a new generation",
+    "direct refill consumes all old recommended slots exactly once",
+    "subsequent fragments of the same refill preserve the projected field",
+    "network-authoritative board remains current during initial fragmented deal",
+    "reconnect clears runtime state and Tetromino cache",
+    "piece-map validation failure clears figures and batch state",
+    "empty and unknown snapshots cannot revive old slots"
+  ],
+  "tests": {
+    "total": 230,
+    "passed": 230,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 9.376
+  },
+  "bounded_live_trace": {
+    "duration_seconds": 30,
+    "packets": 10,
+    "sanitised_events": 0,
+    "result": "no refill event occurred in diagnostic window"
+  },
+  "runtime_refill_after_fix_verified": false,
+  "matching_master_modified": false,
+  "raw_payload_or_pcap_retained": false,
+  "game_control_or_packet_transmission": false
+}

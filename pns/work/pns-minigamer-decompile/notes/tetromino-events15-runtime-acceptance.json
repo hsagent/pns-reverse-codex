@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-11-19T16:33:28+03:00",
+  "build": "events-15",
+  "validation_kind": "operator_runtime_acceptance",
+  "accepted_behavior": [
+    "server blockMap remains authoritative",
+    "server blockBaseDtoMap replaces current slots",
+    "client blockMapKey/coord placement updates field immediately",
+    "row/column/3x3 clears and used-slot removal are applied",
+    "next server blockMap corrects local state",
+    "no screen/manual synchronization or recommendation prediction"
+  ],
+  "offline_tests_before_acceptance": {
+    "total": 231,
+    "passed": 231
+  },
+  "evidence_source": "E-046",
+  "code_changed_for_acceptance": false,
+  "new_capture_started_by_agent": false,
+  "matching_master_modified": false,
+  "game_control_or_packet_transmission": false,
+  "raw_payload_or_pcap_retained": false
+}

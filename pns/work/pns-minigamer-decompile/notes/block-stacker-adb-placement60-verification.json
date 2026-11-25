@@ -1,0 +1,20 @@
+{
+  "source": "reconstructed/captures/block_stacker_latest.json",
+  "sha256": "aea4bd2630d4be7eabded6e1fc04c825beaee0260d066ccad8b135f46e613ec4",
+  "action": [
+    60,
+    26
+  ],
+  "comparison": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "cells"
+    ],
+    "new_preview_groups": 0
+  },
+  "status": "full_server_endpoint_confirmed",
+  "score": 208,
+  "cards": 12,
+  "future_groups": 5
+}

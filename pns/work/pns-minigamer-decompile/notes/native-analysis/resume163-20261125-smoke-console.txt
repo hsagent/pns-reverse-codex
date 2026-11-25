@@ -1,0 +1,32 @@
+=== reverse-skill smoke | LogDir=pns/work/pns-minigamer-decompile/notes/native-analysis/resume163-20261125-smoke | Host=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe ===
+[FAIL] verify-routing-coherence exit 1
+[OK] parse verify-routing-coherence.ps1
+[OK] parse master-route.ps1
+[OK] parse case-init.ps1
+[OK] parse lib\WorkRoot.ps1
+[OK] parse bootstrap-reverse.ps1
+[OK] parse refresh-tool-index.ps1
+[OK] parse smoke.ps1
+[OK] parse append-evidence.ps1
+[OK] parse case-guard.ps1
+[OK] parse test-routing.ps1
+[OK] parse extract-summaries.ps1
+[OK] parse test-bootstrap-codex-encoding.ps1
+[OK] Codex config UTF-8 round-trip regression
+[OK] route apk -> apk-reverse
+[OK] route js -> js-reverse
+[OK] route ida -> ida-reverse
+[OK] route pentest -> pentest-tools
+[OK] route llm -> llm-security
+[OK] route zh-apk -> apk-reverse
+[OK] route zh-pentest -> pentest-tools
+[OK] route zh-js -> js-reverse
+[OK] route evidence -> case-review
+[OK] duplicate Evidence ID rejected without mutation
+=== SMOKE SUMMARY ===
+VERIFY_EXIT=1
+PARSE ok=12 fail=0
+ROUTE ok=9 fail=0 / 9
+FAIL_COUNT=1
+LogDir=pns/work/pns-minigamer-decompile/notes/native-analysis/resume163-20261125-smoke
+OVERALL: FAIL

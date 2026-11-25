@@ -1,0 +1,10 @@
+{
+  "active_card": {"id": 900, "cardBaseId": 5},
+  "pyramid": [
+    {"id": 1, "cardBaseId": 6, "x": 0, "y": 0, "floor": 0, "show": true, "opera": true},
+    {"id": 2, "cardBaseId": 7, "x": 1, "y": 0, "floor": 0, "show": true, "opera": true}
+  ],
+  "deck": [],
+  "streak_target": 2,
+  "time_limit_seconds": 1.5
+}

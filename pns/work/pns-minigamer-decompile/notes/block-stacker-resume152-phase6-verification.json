@@ -1,0 +1,25 @@
+{
+  "status": "full_server_endpoint_and_video_sequence_match",
+  "observed_at": "2026-11-25",
+  "source_sha256": "4fd20a0f48cf1f467486c5899bb9372199be2fbf08885f8fd0e4def197bf5702",
+  "performed_action": [
+    61,
+    19
+  ],
+  "comparison": {
+    "mismatched_fields": [],
+    "reordered_fields": [
+      "cards",
+      "cells"
+    ],
+    "new_preview_groups": 0
+  },
+  "score": 195,
+  "board_cards": 14,
+  "future_groups": 6,
+  "video_ref": "block-stacker-resume152-phase6-video.json",
+  "next_action_pending": [
+    62,
+    26
+  ]
+}

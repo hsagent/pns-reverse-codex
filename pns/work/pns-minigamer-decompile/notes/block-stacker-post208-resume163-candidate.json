@@ -1,0 +1,243 @@
+{
+  "status": "offline_candidate_only_not_requested_or_performed",
+  "source_phase3_sha256": "4d815e70ce694011e845749235af56abd136756989fb9bcb9f5e7dfb5a4eee16",
+  "start_is_predicted": true,
+  "predicted_start_score": 208,
+  "known_unperformed_prefix": [
+    [
+      58,
+      10
+    ],
+    [
+      57,
+      26
+    ],
+    [
+      61,
+      19
+    ],
+    [
+      62,
+      26
+    ]
+  ],
+  "score_config": {
+    "per_card_score": 1,
+    "start_combo": 1,
+    "combo_scores": [
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "score_config_limit": "Higher combo entries unknown;candidate is exact under known profile only if all placements have at most two burns and no unlock. Never infer higher live bonuses.",
+  "limits": {
+    "max_depth": 12,
+    "beam_width": 48,
+    "max_nodes": 20000,
+    "time_limit_seconds": 15
+  },
+  "moves": [
+    {
+      "card_id": 60,
+      "cell_id": 26,
+      "score_after": 208,
+      "steps": [
+        {
+          "from_cell": 26,
+          "to_cell": 32,
+          "colour": 4,
+          "count": 1
+        },
+        {
+          "from_cell": 19,
+          "to_cell": 26,
+          "colour": 3,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "card_id": 63,
+      "cell_id": 12,
+      "score_after": 208,
+      "steps": []
+    },
+    {
+      "card_id": 65,
+      "cell_id": 18,
+      "score_after": 220,
+      "steps": [
+        {
+          "from_cell": 12,
+          "to_cell": 18,
+          "colour": 3,
+          "count": 3
+        },
+        {
+          "from_cell": 18,
+          "to_cell": 26,
+          "colour": 3,
+          "count": 5
+        },
+        {
+          "cell_id": 26,
+          "colour": 3,
+          "count": 12,
+          "group_id": 1
+        }
+      ]
+    },
+    {
+      "card_id": 64,
+      "cell_id": 2,
+      "score_after": 220,
+      "steps": []
+    },
+    {
+      "card_id": 68,
+      "cell_id": 15,
+      "score_after": 231,
+      "steps": [
+        {
+          "from_cell": 9,
+          "to_cell": 15,
+          "colour": 2,
+          "count": 7
+        },
+        {
+          "cell_id": 15,
+          "colour": 2,
+          "count": 11,
+          "group_id": 1
+        }
+      ]
+    },
+    {
+      "card_id": 67,
+      "cell_id": 31,
+      "score_after": 231,
+      "steps": [
+        {
+          "from_cell": 31,
+          "to_cell": 25,
+          "colour": 2,
+          "count": 1
+        },
+        {
+          "from_cell": 30,
+          "to_cell": 31,
+          "colour": 5,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "card_id": 66,
+      "cell_id": 4,
+      "score_after": 231,
+      "steps": []
+    },
+    {
+      "card_id": 70,
+      "cell_id": 9,
+      "score_after": 231,
+      "steps": [
+        {
+          "from_cell": 9,
+          "to_cell": 8,
+          "colour": 5,
+          "count": 1
+        },
+        {
+          "from_cell": 9,
+          "to_cell": 2,
+          "colour": 1,
+          "count": 3
+        },
+        {
+          "from_cell": 10,
+          "to_cell": 9,
+          "colour": 8,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "card_id": 69,
+      "cell_id": 26,
+      "score_after": 231,
+      "steps": [
+        {
+          "from_cell": 26,
+          "to_cell": 32,
+          "colour": 4,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "card_id": 71,
+      "cell_id": 19,
+      "score_after": 231,
+      "steps": []
+    },
+    {
+      "card_id": 73,
+      "cell_id": 27,
+      "score_after": 243,
+      "steps": [
+        {
+          "from_cell": 19,
+          "to_cell": 27,
+          "colour": 2,
+          "count": 2
+        },
+        {
+          "from_cell": 26,
+          "to_cell": 19,
+          "colour": 1,
+          "count": 2
+        },
+        {
+          "from_cell": 25,
+          "to_cell": 26,
+          "colour": 2,
+          "count": 7
+        },
+        {
+          "from_cell": 27,
+          "to_cell": 26,
+          "colour": 2,
+          "count": 4
+        },
+        {
+          "cell_id": 26,
+          "colour": 2,
+          "count": 12,
+          "group_id": 1
+        }
+      ]
+    }
+  ],
+  "burn_counts": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "requires_unknown_higher_combo": false,
+  "score_after": 243,
+  "visited_nodes": 7625,
+  "stop_reason": "depth_limit",
+  "unsupported": [],
+  "blocked_examples": []
+}
