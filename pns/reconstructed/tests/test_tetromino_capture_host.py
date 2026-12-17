@@ -5,10 +5,41 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+from pns_minigamer.core.tetromino_listener import GameConnection, select_game_connection
+
 from pns_minigamer import tetromino_capture_host as host
 
 
 class CaptureHostDiagnosticTests(unittest.TestCase):
+    def test_supported_ports_are_selected_without_broadening_flow(self):
+        survival = GameConnection("192.0.2.10", 50000, "203.0.113.10", 8013, 1)
+        conquest = GameConnection("192.0.2.10", 50001, "203.0.113.10", 8085, 2)
+        self.assertEqual(select_game_connection((survival, conquest), "pc"), survival)
+        self.assertEqual(select_game_connection((survival, conquest), "pc", 8085), conquest)
+        self.assertIn("src port 8085", conquest.bidirectional_bpf_filter)
+        self.assertIn("dst port 8085", conquest.bidirectional_bpf_filter)
+        with self.assertRaises(ValueError):
+            select_game_connection((survival,), "pc", 8085)
+        with self.assertRaises(ValueError):
+            select_game_connection((survival,), "pc", 443)
+
+    def test_host_passes_conquest_port_to_exact_bidirectional_filter(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.arguments(directory)
+            args.remove("--diagnose-schema")
+            args.extend(["--remote-port", "8085", "--bidirectional"])
+            child = Mock()
+            child.wait.return_value = 0
+            with patch.object(host, "_create_capture_job", return_value=42), \
+                    patch.object(host.subprocess, "Popen", return_value=child) as spawn:
+                self.assertEqual(host.main(args), 0)
+            command = spawn.call_args.args[0]
+            capture_filter = command[command.index("-f") + 1]
+            self.assertIn("src port 8085", capture_filter)
+            self.assertIn("dst port 8085", capture_filter)
+            self.assertNotIn("8013", capture_filter)
+            self.assertNotIn("-w", command)
+
     def arguments(self, directory):
         executable = Path(directory) / "tshark.exe"
         executable.touch()

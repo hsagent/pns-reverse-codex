@@ -33,7 +33,7 @@ class MatchingBoardView(QGraphicsView):
     def __init__(self, parent=None, assets_dir: Path | None = None) -> None:
         super().__init__(parent)
         self.setScene(QGraphicsScene(self))
-        self.setMinimumSize(720, 500)
+        self.setMinimumSize(560, 420)
         self.setBackgroundBrush(QBrush(QColor("#20242b")))
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
         self.assets_dir = assets_dir or Path(__file__).resolve().parents[2] / "assets" / "matching_master" / "tiles"
@@ -60,6 +60,11 @@ class MatchingBoardView(QGraphicsView):
     def reload_icons(self) -> None:
         self._draw(self._buffer)
 
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        if not self.scene().sceneRect().isEmpty():
+            self.fitInView(self.scene().sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+
     def set_plan(self, steps: Sequence[Mapping[str, Any]], step_index: int = 0) -> None:
         self._steps = [dict(step) for step in steps]
         self._step_index = max(0, min(step_index, max(0, len(self._steps) - 1)))
@@ -77,7 +82,7 @@ class MatchingBoardView(QGraphicsView):
         scene.clear()
         self._items.clear()
         if not self._tiles:
-            scene.addText("Нет загруженных плиток")
+            scene.addText("Нет загруженных плиток", QFont("Segoe UI", 12))
             return
         min_x = min(int(tile.get("x", 0)) for tile in self._tiles.values())
         min_y = min(int(tile.get("y", 0)) for tile in self._tiles.values())
@@ -137,7 +142,8 @@ class MatchingBoardView(QGraphicsView):
             self._items[tile_id] = TileGraphics(rectangle, color_text, image_item, highlight)
 
         buffer_y = (max_y - min_y + 2) * Y_STEP + TILE_HEIGHT
-        title = scene.addSimpleText("BUFFER (слева направо)")
+        title = scene.addSimpleText(f"Буфер: {len(buffer)}/7")
+        title.setFont(QFont("Segoe UI", 12))
         title.setBrush(QBrush(QColor("#e7e9ed")))
         title.setPos(0, buffer_y - 25)
         for index, config_id in enumerate(buffer):

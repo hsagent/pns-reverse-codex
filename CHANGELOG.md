@@ -1,3 +1,24 @@
+# PNS MiniGamer changelog
+
+## 0.2.0 - 2026-12-17
+
+### Features
+- Publish the eight implemented solvers accepted by the operator on 2026-12-12: Tetromino Master, Block Stacker, Gem Master, Reagent Sort, Matching Master, Book Sort, Chief Collector, and Solitaire Master.
+- Keep Card Duel (card_duel) explicitly in development, unimplemented, unverified in game, and unavailable to launch.
+- Update solver logic, live capture handling, GUI windows, and regression coverage since the 2026-11-25 source export.
+
+### Documentation
+- Replace historical live-round startup instructions with current installation and solver status documentation.
+- Provide a source ZIP, SHA-256 checksum, and refreshed per-file export manifest.
+
+### Validation
+- All 819 offline tests pass in the original working copy and prepared export, including offscreen GUI checks.
+- CLI reports eight implemented solvers and one unimplemented Card Duel entry. No live gameplay was performed for this release.
+
+---
+
+The following changelog belongs to the inherited reverse-skill package.
+
 # Changelog
 
 All notable changes to **reverse-skill** are documented in this file.

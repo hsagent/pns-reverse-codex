@@ -1,0 +1,657 @@
+{
+  "evidence": "E-107; independent full endpoint after118->25, not a simulated future",
+  "source_sha256": "dd9002d15c47f94591f4306d853320ebca3f445a7521291b927505cf2320c947",
+  "snapshot": {
+    "cards": [
+      {
+        "id": 93,
+        "cellId": 12,
+        "layers": [
+          {
+            "colour": 5,
+            "count": 3
+          },
+          {
+            "colour": 1,
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": 109,
+        "cellId": 19,
+        "layers": [
+          {
+            "colour": 2,
+            "count": 3
+          },
+          {
+            "colour": 8,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": 111,
+        "cellId": 33,
+        "layers": [
+          {
+            "colour": 5,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": 99,
+        "cellId": 18,
+        "layers": [
+          {
+            "colour": 6,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": 118,
+        "cellId": 25,
+        "layers": [
+          {
+            "colour": 7,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 110,
+        "cellId": 26,
+        "layers": [
+          {
+            "colour": 3,
+            "count": 8
+          }
+        ]
+      },
+      {
+        "id": 54,
+        "cellId": 8,
+        "layers": [
+          {
+            "colour": 3,
+            "count": 2
+          },
+          {
+            "colour": 5,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 64,
+        "cellId": 2,
+        "layers": [
+          {
+            "colour": 1,
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": 70,
+        "cellId": 9,
+        "layers": [
+          {
+            "colour": 8,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 115,
+        "cellId": 30,
+        "layers": [
+          {
+            "colour": 3,
+            "count": 1
+          },
+          {
+            "colour": 6,
+            "count": 1
+          },
+          {
+            "colour": 2,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": 82,
+        "cellId": 10,
+        "layers": [
+          {
+            "colour": 8,
+            "count": 2
+          },
+          {
+            "colour": 6,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": 114,
+        "cellId": 23,
+        "layers": [
+          {
+            "colour": 5,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": 87,
+        "cellId": 16,
+        "layers": [
+          {
+            "colour": 6,
+            "count": 2
+          },
+          {
+            "colour": 3,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "cellId": 1,
+        "layers": [
+          {
+            "colour": 7,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 85,
+        "cellId": 15,
+        "layers": [
+          {
+            "colour": 6,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "cellId": 24,
+        "layers": [
+          {
+            "colour": 1,
+            "count": 3
+          },
+          {
+            "colour": 3,
+            "count": 3
+          },
+          {
+            "colour": 5,
+            "count": 3
+          },
+          {
+            "colour": 7,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "cellId": 3,
+        "layers": [
+          {
+            "colour": 5,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "cellId": 11,
+        "layers": [
+          {
+            "colour": 2,
+            "count": 3
+          },
+          {
+            "colour": 4,
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": 66,
+        "cellId": 4,
+        "layers": [
+          {
+            "colour": 7,
+            "count": 3
+          },
+          {
+            "colour": 3,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "cells": [
+      12,
+      31,
+      27,
+      19,
+      33,
+      18,
+      25,
+      26,
+      8,
+      2,
+      9,
+      30,
+      10,
+      23,
+      16,
+      1,
+      15,
+      24,
+      3,
+      11,
+      4,
+      32
+    ],
+    "score": 432,
+    "waits": [
+      {
+        "id": 117,
+        "cellId": 0,
+        "layers": [
+          {
+            "colour": 3,
+            "count": 1
+          },
+          {
+            "colour": 1,
+            "count": 2
+          },
+          {
+            "colour": 7,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": 119,
+        "cellId": 0,
+        "layers": [
+          {
+            "colour": 1,
+            "count": 3
+          },
+          {
+            "colour": 4,
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "refreshs": [
+      [
+        {
+          "id": 120,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 5,
+              "count": 1
+            },
+            {
+              "colour": 3,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": 121,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 4,
+              "count": 1
+            },
+            {
+              "colour": 1,
+              "count": 1
+            },
+            {
+              "colour": 5,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": 122,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 6,
+              "count": 2
+            },
+            {
+              "colour": 1,
+              "count": 1
+            },
+            {
+              "colour": 5,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": 123,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 4,
+              "count": 2
+            },
+            {
+              "colour": 8,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 3,
+              "count": 2
+            },
+            {
+              "colour": 7,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 2,
+              "count": 1
+            },
+            {
+              "colour": 4,
+              "count": 1
+            },
+            {
+              "colour": 3,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": 126,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 6,
+              "count": 2
+            },
+            {
+              "colour": 3,
+              "count": 1
+            },
+            {
+              "colour": 8,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": 127,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 7,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": 128,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 6,
+              "count": 3
+            },
+            {
+              "colour": 5,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": 129,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 4,
+              "count": 3
+            },
+            {
+              "colour": 3,
+              "count": 2
+            },
+            {
+              "colour": 1,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 7,
+              "count": 3
+            },
+            {
+              "colour": 6,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": 131,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 6,
+              "count": 3
+            },
+            {
+              "colour": 5,
+              "count": 2
+            },
+            {
+              "colour": 8,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": 132,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 1,
+              "count": 1
+            },
+            {
+              "colour": 4,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": 133,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 5,
+              "count": 1
+            },
+            {
+              "colour": 1,
+              "count": 1
+            },
+            {
+              "colour": 2,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": 134,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 2,
+              "count": 1
+            },
+            {
+              "colour": 5,
+              "count": 2
+            },
+            {
+              "colour": 6,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": 135,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 4,
+              "count": 4
+            },
+            {
+              "colour": 3,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": 136,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 7,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": 137,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 8,
+              "count": 1
+            },
+            {
+              "colour": 2,
+              "count": 2
+            },
+            {
+              "colour": 6,
+              "count": 3
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": 138,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 1,
+              "count": 2
+            },
+            {
+              "colour": 2,
+              "count": 1
+            },
+            {
+              "colour": 8,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": 139,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 3,
+              "count": 2
+            },
+            {
+              "colour": 8,
+              "count": 1
+            },
+            {
+              "colour": 7,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": 140,
+          "cellId": 0,
+          "layers": [
+            {
+              "colour": 7,
+              "count": 3
+            },
+            {
+              "colour": 8,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    ],
+    "lockScoreCells": {},
+    "lockScoreCards": {
+      "2": 450
+    },
+    "layer_order": "bottom_to_top",
+    "solver_ready": false
+  }
+}

@@ -16,7 +16,9 @@ from .core.matching_master import (
     plan_matching_progress,
     solve_matching_master,
 )
+from .core.gem_master import load_gem_master, solve_gem_master
 from .core.solitaire import load_solitaire, solve_solitaire
+from .core.tidy_master import load_tidy_master, solve_tidy_master
 from .core.water_sort import load_water_sort, solve_water_sort
 
 
@@ -28,7 +30,9 @@ def _parser() -> argparse.ArgumentParser:
     action.add_argument("--solve-matching-master", type=Path, metavar="MATCHING_MASTER_JSON")
     action.add_argument("--plan-matching-progress", type=Path, metavar="CAPTURED_MATCHING_JSON")
     action.add_argument("--solve-solitaire", type=Path, metavar="SOLITAIRE_JSON")
+    action.add_argument("--solve-tidy-master", type=Path, metavar="TIDY_MASTER_JSON")
     action.add_argument("--solve-water-sort", type=Path, metavar="WATER_SORT_JSON")
+    action.add_argument("--solve-gem-master", type=Path, metavar="GEM_MASTER_JSON")
     action.add_argument("--list-games", action="store_true")
     return parser
 
@@ -62,6 +66,12 @@ def main(argv: list[str] | None = None) -> int:
             streak_target=puzzle.streak_target,
             time_limit=puzzle.time_limit_seconds,
         )
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.solve_tidy_master:
+        board, time_limit = load_tidy_master(args.solve_tidy_master)
+        result = solve_tidy_master(board, time_limit_seconds=time_limit)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
 
@@ -103,6 +113,18 @@ def main(argv: list[str] | None = None) -> int:
             puzzle.capacities,
             time_limit_seconds=puzzle.time_limit_seconds,
             node_limit=puzzle.node_limit,
+        )
+        print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.solve_gem_master:
+        puzzle = load_gem_master(args.solve_gem_master)
+        result = solve_gem_master(
+            puzzle,
+            time_limit_seconds=puzzle.time_limit_seconds,
+            node_limit=puzzle.node_limit,
+            early_burn_bonus=puzzle.early_burn_bonus,
+            strict_height_penalty=puzzle.strict_height_penalty,
         )
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         return 0

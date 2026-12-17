@@ -3,44 +3,41 @@ from __future__ import annotations
 import math
 
 from PySide6.QtCore import QPointF, Qt
-from PySide6.QtGui import QBrush, QColor, QPen, QPolygonF, QResizeEvent
+from PySide6.QtGui import QBrush, QColor, QFont, QPen, QPolygonF, QResizeEvent
 from PySide6.QtWidgets import QGraphicsScene, QGraphicsView, QWidget
 
-from ..core.block_stacker import BlockStackerSnapshot, cell_position
+from ..core.block_stacker import BlockStackerSnapshot, StackCard, cell_position
+from .block_stacker_card_art import GAME_COLOURS, StackCardGraphicsItem
 
 
 class BlockStackerBoardView(QGraphicsView):
-    """Диагностическая визуализация 35 клеток с подтверждённым верхом layers[-1]."""
+    """Показывает поле снимка и подсвечивает рекомендуемую постановку."""
 
-    _GAME_COLOURS = {
-        1: "#d71920",  # red
-        2: "#f05a1f",  # orange
-        3: "#f1d318",  # yellow
-        4: "#20bc22",  # green
-        5: "#20bfd0",  # cyan
-        6: "#187bd1",  # blue
-        7: "#7924d4",  # purple
-        8: "#d52acb",  # magenta
-    }
+    _GAME_COLOURS = GAME_COLOURS
 
     def __init__(self, parent: QWidget | None = None) -> None:
         """Создаёт пустой viewport без чтения экрана или захвата трафика."""
         super().__init__(parent)
         self.setScene(QGraphicsScene(self))
-        self.setMinimumSize(440, 470)
+        self.setMinimumSize(300, 280)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setBackgroundBrush(QBrush(QColor("#20242b")))
         self.snapshot: BlockStackerSnapshot | None = None
         self.draw_snapshot(None)
 
-    def draw_snapshot(self, snapshot: BlockStackerSnapshot | None) -> None:
-        """Вход: проверенный снимок; выход: поле со слоями в исходном JSON-порядке."""
+    def draw_snapshot(
+        self, snapshot: BlockStackerSnapshot | None, *, highlight_cell: int | None = None,
+        preview_card: StackCard | None = None,
+    ) -> None:
         self.snapshot = snapshot
+        self.highlighted_cell = highlight_cell
         scene = self.scene()
         scene.clear()
-        if snapshot is None:
-            label = scene.addText("Ожидание данных Block Stacker")
+        if snapshot is None or not (snapshot.cells or snapshot.cards or snapshot.lock_score_cells):
+            label = scene.addText(
+                "Ожидание снимка Block Stacker" if snapshot is None else "В снимке нет клеток поля"
+            )
             label.setDefaultTextColor(QColor("#e7e9ed"))
             scene.setSceneRect(scene.itemsBoundingRect().adjusted(-20, -20, 20, 20))
             return
@@ -48,8 +45,8 @@ class BlockStackerBoardView(QGraphicsView):
         active = set(snapshot.cells)
         locked = {cell for cell, score in snapshot.lock_score_cells}
         card_locks = dict(snapshot.lock_score_cards)
-        radius = 40
-        for cell_id in range(1, 36):
+        radius = 34
+        for cell_id in sorted(active | cards.keys() | locked):
             q, r = cell_position(cell_id)
             cx = radius * 1.5 * q
             cy = math.sqrt(3) * radius * (r + (q % 2) * 0.5)
@@ -63,27 +60,33 @@ class BlockStackerBoardView(QGraphicsView):
             card_lock = card_locks.get(card.card_id) if card is not None else None
             pen = QPen(QColor("#ffb454") if cell_id in locked or card_lock is not None
                        else QColor("#66717f"), 2)
+            preview = cell_id == highlight_cell and card is None
+            if preview:
+                pen = QPen(QColor("#65d7ff"), 4)
+                background = "#254858"
             tile = scene.addPolygon(polygon, pen, QBrush(QColor(background)))
-            tile.setToolTip(f"cellId={cell_id}; cell_lock={cell_id in locked}; card_lock={card_lock}")
+            tile.setZValue(0)
+            tile.setToolTip(
+                f"Подсказка: стопка #{preview_card.card_id} → клетка {cell_id}"
+                if preview and preview_card is not None
+                else f"cellId={cell_id}; cell_lock={cell_id in locked}; card_lock={card_lock}"
+            )
             title = scene.addSimpleText(str(cell_id))
             title.setBrush(QBrush(QColor("#e7e9ed")))
-            title.setPos(cx - 8, cy - 30)
-            if card is None:
+            font = QFont(title.font())
+            font.setPixelSize(9)
+            font.setBold(True)
+            title.setFont(font)
+            title.setPos(cx - radius * 0.78, cy - radius * 0.56)
+            title.setZValue(3)
+            shown_card = preview_card if preview else card
+            if shown_card is None:
                 continue
-            visible_layers = card.layers[-6:]
-            height = min(8, 40 / max(1, len(visible_layers)))
-            for index, layer in enumerate(visible_layers):
-                color = QColor(self._GAME_COLOURS.get(layer.colour, "#d6d9df"))
-                y = cy - 9 + (len(visible_layers) - 1 - index) * height
-                stripe = scene.addRect(cx - 25, y, 50, height - 1,
-                                       QPen(Qt.PenStyle.NoPen), QBrush(color))
-                stripe.setToolTip(
-                    f"Слой снизу {len(card.layers) - len(visible_layers) + index + 1}: "
-                    f"colour={layer.colour}; count={layer.count}; top={index == len(visible_layers) - 1}"
-                )
-            count = scene.addSimpleText(f"Σ {sum(layer.count for layer in card.layers)}")
-            count.setBrush(QBrush(QColor("#e7e9ed")))
-            count.setPos(cx - 15, cy + 25)
+            stack = StackCardGraphicsItem(shown_card, cx, cy, radius, preview=preview)
+            if preview and preview_card is not None:
+                stack.setToolTip(f"Подсказка: стопка #{preview_card.card_id} → клетка {cell_id}.\n"
+                                 f"{stack.toolTip()}")
+            scene.addItem(stack)
             if card_lock is not None:
                 lock = scene.addSimpleText(f"LOCK {card_lock}")
                 lock.setBrush(QBrush(QColor("#ffb454")))

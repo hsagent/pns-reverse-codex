@@ -1,4 +1,5 @@
 /.venv/
+/work/**/artifacts/
 /work/**/tools/
 /reconstructed/.venv/
 /reconstructed/.wheelhouse/
@@ -7,5 +8,17 @@
 **/__pycache__/
 **/*.pyc
 **/machine.local.json
+**/stacker-board.local.json
+**/stacker-entry.local.png
 **/.env
 **/.env.*
+
+# Operator runtime exports are mutable; reviewed snapshots live in case notes.
+/reconstructed/chief-collector-moves.json
+**/*.pcap
+**/*.pcapng
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3

@@ -132,8 +132,33 @@ class _JsonFrame:
     validate_root_start: bool = False
     root_pending: bool = False
 
+    def _binary_span(self, payload: bytes | bytearray, position: int) -> tuple[int, int] | None:
+        """Optional transport policy: body start/end, or an unavailable header end."""
+        return None
+
     def next_value(self, payload: bytes | bytearray) -> tuple[Any, int] | None:
         while self.cursor < len(payload):
+            if self.start is None:
+                span = self._binary_span(payload, self.cursor)
+                if span is not None:
+                    body_start, end = span
+                    if body_start - self.prefix_start > _MAX_PREFIX_BYTES:
+                        raise _FrameLimitError("JSON prefix exceeds the framing limit", "prefix_limit")
+                    if end > len(payload):
+                        return None
+                    body = bytes(payload[body_start:end]).strip(b" \t\r\n")
+                    # Recovery may inspect only bytes after this declared
+                    # transport body, never a nested JSON candidate in it.
+                    self.cursor = end
+                    value = None
+                    if body.startswith((b"{", b"[")):
+                        frame = _JsonFrame(validate_root_start=self.validate_root_start).next_value(body)
+                        if frame is None or body[frame[1]:].strip(b" \t\r\n"):
+                            raise _FrameSyntaxError("transport_body")
+                        value = frame[0]
+                    self.cursor = end
+                    self.prefix_start = end
+                    return value, end
             byte = payload[self.cursor]
             self.cursor += 1
             if self.start is None:

@@ -80,12 +80,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--local-ip", required=True)
     parser.add_argument("--local-port", required=True, type=int)
     parser.add_argument("--remote-ip", required=True)
+    parser.add_argument("--remote-port", type=int, choices=(8013, 8085), default=8013)
     parser.add_argument("--duration", type=int)
     parser.add_argument("--bidirectional", action="store_true")
     parser.add_argument("--diagnose-schema", action="store_true")
     args = parser.parse_args(argv)
     try:
-        connection = GameConnection(args.local_ip, args.local_port, args.remote_ip, 8013, 0)
+        connection = GameConnection(args.local_ip, args.local_port, args.remote_ip, args.remote_port, 0)
         if not args.tshark.is_absolute() or args.tshark.name.lower() != "tshark.exe" or not args.tshark.is_file():
             raise ValueError("Invalid TShark path")
         command = [

@@ -17,10 +17,12 @@ from ..core.access import OwnerAccessPolicy
 from ..core.registry import GameRegistry
 from .blockudoku_window import BlockudokuWindow
 from .block_stacker_window import BlockStackerWindow
+from .gem_master_window import GemMasterWindow
 from .match3_window import Match3Window
 from .matching_master_window import MatchingMasterWindow
 from .owner_dialog import OwnerDialog
 from .solitaire_window import SolitaireWindow
+from .tidy_master_window import TidyMasterWindow
 from .water_sort_window import WaterSortWindow
 
 
@@ -54,7 +56,7 @@ class MainWindow(QMainWindow):
         game_layout = QVBoxLayout(game_box)
         self.game_combo = QComboBox()
         for game in registry:
-            suffix = "" if game.implemented else " — монитор, solver в разработке" if game.monitor_available else " — реконструкция ожидается"
+            suffix = "" if game.implemented else " — монитор, solver в разработке" if game.monitor_available else " — в разработке"
             self.game_combo.addItem(game.name + suffix, game.game_id)
         self.game_combo.currentIndexChanged.connect(self.refresh_state)
         game_layout.addWidget(self.game_combo)
@@ -94,8 +96,8 @@ class MainWindow(QMainWindow):
     def refresh_state(self) -> None:
         game = self.registry.get(self.current_game_id())
         allowed = self.access.capabilities().allows_game(game.game_id)
-        supported_monitor_title = not game.monitor_available or str(self.title_combo.currentData()) in game.compatible_titles
-        self.open_button.setEnabled(allowed and game.launchable and supported_monitor_title)
+        supported_title = str(self.title_combo.currentData()) in game.compatible_titles
+        self.open_button.setEnabled(allowed and game.launchable and supported_title)
         self.open_button.setText("Открыть монитор данных" if game.monitor_available and not game.implemented else "Открыть решатель")
         self.source_combo.setEnabled(not game.monitor_available)
         if game.monitor_available:
@@ -104,12 +106,15 @@ class MainWindow(QMainWindow):
             self.source_combo.setCurrentIndex(0)
         if not allowed:
             self.status.setText("Игра не разрешена owner policy.")
-        elif not supported_monitor_title:
-            self.status.setText("Монитор Block Stacker пока поддерживает только Puzzles & Survival.")
+        elif not supported_title:
+            if game.game_id == "hexa_sort":
+                self.status.setText("Решатель «Укладка Блоков» поддерживает только Puzzles & Survival.")
+            else:
+                self.status.setText("Эта мини-игра не поддерживается выбранной основной игрой.")
         elif game.monitor_available and not game.implemented:
-            self.status.setText("Монитор трафика доступен. Решатель Block Stacker ещё не восстановлен.")
+            self.status.setText(f"Монитор трафика доступен. Решатель «{game.name}» ещё не восстановлен.")
         elif not game.implemented:
-            self.status.setText("Модуль найден в декомпиляции, но ещё не реконструирован.")
+            self.status.setText("Модуль находится в разработке и ещё не реконструирован.")
         else:
             self.status.setText("Готово к локальному запуску без сети.")
 
@@ -118,20 +123,28 @@ class MainWindow(QMainWindow):
 
     def open_solver(self) -> None:
         game_id = self.current_game_id()
+        game = self.registry.get(game_id)
+        selected_title = str(self.title_combo.currentData())
+        if (
+            not game.launchable
+            or not self.access.capabilities().allows_game(game_id)
+            or selected_title not in game.compatible_titles
+        ):
+            return
         if game_id == "hexa_sort":
-            game = self.registry.get(game_id)
-            if (not game.launchable or not self.access.capabilities().allows_game(game_id)
-                    or str(self.title_combo.currentData()) not in game.compatible_titles):
-                return
             window = BlockStackerWindow(self)
         elif game_id == "blockudoku":
             window = BlockudokuWindow(self)
+        elif game_id == "slidris":
+            window = GemMasterWindow(self)
         elif game_id == "flask":
             window = WaterSortWindow(self)
         elif game_id == "match3":
-            window = Match3Window(self)
+            window = Match3Window(self, title_id=selected_title)
         elif game_id == "sniffer_3_image":
             window = MatchingMasterWindow(self)
+        elif game_id == "tidy_master":
+            window = TidyMasterWindow(self, title_id=selected_title)
         elif game_id == "solitaire":
             window = SolitaireWindow(self)
         else:

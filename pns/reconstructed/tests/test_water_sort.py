@@ -1,8 +1,15 @@
 import unittest
 
 from pns_minigamer.core.water_sort import (
+    UNKNOWN_COLOR,
+    WaterSortMove,
     apply_water_sort_move,
+    apply_water_sort_pour,
+    legal_water_sort_moves,
+    legal_water_sort_pour,
     parse_water_sort_payload,
+    plan_water_sort_progress,
+    replay_water_sort_moves,
     solve_water_sort,
 )
 
@@ -35,6 +42,98 @@ class WaterSortTests(unittest.TestCase):
     def test_payload_rejects_network_fields(self) -> None:
         with self.assertRaises(ValueError):
             parse_water_sort_payload({"bottles": [], "server": "not-allowed"})
+
+    def test_gameplay_legality_allows_pruned_user_pours(self) -> None:
+        """User pours from completed or single-color bottles into empty tubes are legal in gameplay."""
+        state = ((3, 3, 3, 3), (10, 10), ())
+        capacities = (4, 4, 4)
+
+        from_completed = legal_water_sort_pour(state, capacities, 0, 2)
+        self.assertEqual(from_completed, WaterSortMove(source=0, destination=2, count=4, color=3))
+        after_completed = apply_water_sort_move(state, capacities, from_completed)
+        self.assertEqual(after_completed, ((), (10, 10), (3, 3, 3, 3)))
+
+        from_pure = legal_water_sort_pour(state, capacities, 1, 2)
+        self.assertEqual(from_pure, WaterSortMove(source=1, destination=2, count=2, color=10))
+        after_pure, applied = apply_water_sort_pour(state, capacities, 1, 2)
+        self.assertEqual(applied, from_pure)
+        self.assertEqual(after_pure, ((3, 3, 3, 3), (), (10, 10)))
+
+    def test_partial_pour_transfers_min_of_top_run_and_free_space(self) -> None:
+        state = ((1, 5, 5, 5), (2, 2, 5))
+        capacities = (4, 4)
+        move = legal_water_sort_pour(state, capacities, 0, 1)
+        self.assertEqual(move, WaterSortMove(source=0, destination=1, count=1, color=5))
+        updated = apply_water_sort_move(state, capacities, move)
+        self.assertEqual(updated, ((1, 5, 5), (2, 2, 5, 5)))
+
+    def test_unknown_layers_never_treated_as_known_color(self) -> None:
+        """0, '?' and None are unknown placeholders: never pourable, never matching, never solved."""
+        all_unknown = ((0, 0, 0, 0), ())
+        self.assertIsNone(legal_water_sort_pour(all_unknown, (4, 4), 0, 1))
+        self.assertEqual(legal_water_sort_moves(all_unknown, (4, 4)), ())
+        solved_attempt = solve_water_sort(all_unknown, (4, 4))
+        self.assertFalse(solved_attempt.solved)
+
+        # Exposed '?' cannot receive a pour or pour onto another '?'
+        exposed_pair = ((0, 0), ("?",), (3,))
+        self.assertIsNone(legal_water_sort_pour(exposed_pair, (4, 4, 4), 0, 1))
+        self.assertIsNone(legal_water_sort_pour(exposed_pair, (4, 4, 4), 2, 1))
+
+        # Known top layer above hidden '0' pours only the known run
+        known_over_unknown = ((0, 0, 7, 7), ())
+        move = legal_water_sort_pour(known_over_unknown, (4, 4), 0, 1)
+        self.assertEqual(move, WaterSortMove(source=0, destination=1, count=2, color=7))
+        after = apply_water_sort_move(known_over_unknown, (4, 4), move)
+        self.assertEqual(after, ((0, 0), (7, 7)))
+
+    def test_plan_progress_distinguishes_full_reveal_exhausted_and_limit(self) -> None:
+        # 1. Full solution when all layers are known
+        full = plan_water_sort_progress(((1, 2), (2, 1), ()), (2, 2, 2))
+        self.assertEqual(full.outcome, "full_solution")
+        self.assertTrue(full.solved)
+        self.assertEqual(
+            replay_water_sort_moves(((1, 2), (2, 1), ()), (2, 2, 2), full.moves),
+            full.final_state,
+        )
+
+        # 2. Reveal-seeking progress when hidden layers exist underneath known tops
+        hidden_state = ((0, 0, 3, 3), (1, 1, 3), ())
+        reveal = plan_water_sort_progress(hidden_state, (4, 4, 4))
+        self.assertEqual(reveal.outcome, "reveal_required")
+        self.assertFalse(reveal.solved)
+        self.assertGreaterEqual(reveal.newly_exposed_unknowns, 1)
+        replayed = replay_water_sort_moves(hidden_state, (4, 4, 4), reveal.moves)
+        self.assertEqual(replayed, reveal.final_state)
+        self.assertEqual(replayed[0], (0, 0))
+
+        # 3. Exhausted when all top layers are hidden or deadlocked
+        deadlocked = plan_water_sort_progress(((0, 0), (0, 0)), (4, 4))
+        self.assertEqual(deadlocked.outcome, "no_solution")
+        self.assertEqual(deadlocked.termination, "exhausted")
+        self.assertEqual(deadlocked.moves, ())
+
+        # 4. Node limit reached on complex branching board
+        branching = ((1, 2, 3, 4), (4, 3, 2, 1), (2, 4, 1, 3), (3, 1, 4, 2), (), ())
+        limited = plan_water_sort_progress(branching, (4, 4, 4, 4, 4, 4), node_limit=2)
+        self.assertEqual(limited.outcome, "limit_reached")
+        self.assertEqual(limited.termination, "node_limit")
+
+    def test_parse_payload_normalizes_unknowns_and_rejects_booleans(self) -> None:
+        parsed = parse_water_sort_payload(
+            {
+                "bottles": [["?", 3], [None, 10], []],
+                "capacities": [4, 4, 4],
+                "bottle_ids": [10, 20, 30],
+            }
+        )
+        self.assertEqual(parsed.bottles, ((UNKNOWN_COLOR, 3), (UNKNOWN_COLOR, 10), ()))
+        self.assertEqual(parsed.bottle_ids, (10, 20, 30))
+
+        with self.assertRaises(ValueError):
+            parse_water_sort_payload({"bottles": [[True]], "capacities": [4]})
+        with self.assertRaises(ValueError):
+            parse_water_sort_payload({"bottles": [[1]], "capacities": [True]})
 
 
 if __name__ == "__main__":

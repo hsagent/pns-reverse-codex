@@ -10,7 +10,7 @@ from io import StringIO
 from typing import Any
 
 from pns_minigamer.core.block_stacker import BlockStackerSnapshot, StackLayer
-from pns_minigamer.core.block_stacker_capture import BlockStackerJsonAssembler
+from pns_minigamer.core.block_stacker_capture import BlockStackerJsonAssembler, BlockStackerProtocolInspector
 from pns_minigamer.core.blockudoku_capture import BlockudokuJsonAssembler
 from pns_minigamer.core.traffic_json import TcpFlow, TcpPayloadRecord
 
@@ -45,6 +45,36 @@ def payload(value: Any) -> bytes:
     return json.dumps(value, separators=(",", ":"), ensure_ascii=True).encode("ascii")
 
 
+def framed_payload(value: Any, *, server_lengths: bool = True) -> bytes:
+    """Создаёт синтетический frame с общей границей тела и заданной длиной обёртки."""
+    body = payload(value)
+    header = bytearray(47)
+    header[:2] = b"\xfe "
+    header[4:8] = (len(body) + (39 if server_lengths else 40)).to_bytes(4, "big")
+    header[43:47] = len(body).to_bytes(4, "big")
+    header[10:16] = b'[{"}]\x00'
+    return bytes(header) + body
+
+
+def client_16b_frame(value: Any, *, cmd: int = 102, header_tail: bytes | None = None) -> bytes:
+    """Создаёт синтетический 16-байтовый клиентский :8013 кадр перед JSON-объектом."""
+    body = value if isinstance(value, bytes) else payload(value)
+    header = bytearray(16)
+    header[:2] = b"\xfe "
+    header[4:8] = (len(body) + 8).to_bytes(4, "big")
+    header[8:12] = cmd.to_bytes(4, "big")
+    header[12:16] = len(body).to_bytes(4, "big")
+    if header_tail is not None:
+        header[16 - len(header_tail):16] = header_tail
+    return bytes(header) + body
+
+
+def client_29b_heartbeat(epoch_ms: bytes = b"1764950123456") -> bytes:
+    """Создаёт синтетический 29-байтовый клиентский heartbeat (16b header + 13 цифр)."""
+    assert len(epoch_ms) == 13 and epoch_ms.isdigit()
+    return client_16b_frame(epoch_ms, cmd=0)
+
+
 class BlockStackerCaptureTests(unittest.TestCase):
     """Проверяет переиспользование фреймера и атомарную выдачу полных снимков."""
 
@@ -73,6 +103,184 @@ class BlockStackerCaptureTests(unittest.TestCase):
             self.assertEqual(assembler.buffered_bytes, 0)
         self.assertEqual(assembler.statistics["json_frames"], 0)
         self.assertEqual(len(assembler.feed_record(record(100, OBSERVED_FORMAT))), 1)
+
+    def test_protocol_inspector_keeps_only_field_names_and_types_for_both_directions(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        data = payload({
+            "command": {"cardId": 18, "cellId": 25, "sessionToken": "synthetic-secret"},
+            "requestId": "private-request-value",
+        })
+        shapes = inspector.inspect_record(record(100, data, OUTBOUND_FLOW))
+        self.assertEqual(len(shapes), 1)
+        rendered = json.dumps(shapes, sort_keys=True)
+        self.assertIn('"cardId"', rendered)
+        self.assertIn('"cellId"', rendered)
+        self.assertIn('"integer"', rendered)
+        self.assertNotIn("synthetic-secret", rendered)
+        self.assertNotIn("private-request-value", rendered)
+        self.assertNotIn("sessionToken", rendered)
+        self.assertNotIn('"18"', rendered)
+        self.assertNotIn('"25"', rendered)
+        self.assertEqual(inspector.statistics["json_frames"], 1)
+        self.assertEqual(inspector.inspect_record(record(100, data, OUTBOUND_FLOW)), ())
+        server_shapes = inspector.inspect_record(record(500, data, FLOW))
+        self.assertEqual(len(server_shapes), 1)
+        self.assertEqual(inspector.statistics["server_json_frames"], 1)
+        self.assertEqual(inspector.statistics["client_json_frames"], 1)
+
+    def test_protocol_inspector_reports_only_counts_when_every_key_is_redacted(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        data = payload({"sessionToken": "synthetic-secret", "authValue": "synthetic-auth"})
+        shapes = inspector.inspect_record(record(100, data, OUTBOUND_FLOW))
+        rendered = json.dumps(shapes, sort_keys=True)
+        self.assertIn('"field_count": 2', rendered)
+        self.assertIn('"omitted_key_count": 2', rendered)
+        self.assertNotIn("sessionToken", rendered)
+        self.assertNotIn("authValue", rendered)
+        self.assertNotIn("synthetic-secret", rendered)
+        self.assertNotIn("synthetic-auth", rendered)
+
+    def test_protocol_inspector_emits_only_typed_placement_request_and_ack(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        request = payload({
+            "cardId": 7,
+            "cellId": 2,
+            "merges": "synthetic-merge-details",
+            "sessionToken": "synthetic-secret",
+        })
+        inspector.inspect_record(record(100, request, OUTBOUND_FLOW))
+        request_events = inspector.drain_events()
+        self.assertEqual(request_events, ({"kind": "placement_request", "card_id": 7, "cell_id": 2},))
+        self.assertNotIn("synthetic-merge-details", json.dumps(request_events))
+        self.assertNotIn("synthetic-secret", json.dumps(request_events))
+
+        reply = payload({
+            "bizResult": None, "content": 1, "pass": False, "result": 0, "score": 37, "type": 4,
+        })
+        inspector.inspect_record(record(500, reply, FLOW))
+        self.assertEqual(inspector.drain_events(), ({
+            "kind": "placement_ack", "pass_state": False, "score": 37, "result": 0, "type": 4,
+        },))
+
+    def test_protocol_inspector_parses_framed_client_request_across_tcp_segments(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        data = framed_payload({"cardId": 18, "cellId": 25}, server_lengths=False)
+        cut = 19
+
+        self.assertEqual(inspector.inspect_record(record(100, data[:cut], OUTBOUND_FLOW)), ())
+        shapes = inspector.inspect_record(record(100 + cut, data[cut:], OUTBOUND_FLOW))
+
+        self.assertEqual(len(shapes), 1)
+        self.assertEqual(inspector.statistics["client_json_frames"], 1)
+        self.assertEqual(inspector.statistics["client_blocked_flows"], 0)
+        self.assertEqual(inspector.drain_events(), ({
+            "kind": "placement_request", "card_id": 18, "cell_id": 25,
+        },))
+
+    def test_protocol_inspector_does_not_block_on_non_json_client_payload(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        data = b"\xfe " + b"\x00" * 80
+        inspector.inspect_record(record(100, data, OUTBOUND_FLOW))
+        self.assertEqual(inspector.statistics["client_json_frames"], 0)
+        self.assertEqual(inspector.statistics["client_blocked_flows"], 0)
+
+    def test_protocol_inspector_parses_framed_ack_from_server_direction(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        data = framed_payload({
+            "bizResult": None, "content": 1, "pass": False,
+            "result": 0, "score": 37, "type": 4,
+        })
+        inspector.inspect_record(record(100, data, FLOW))
+        self.assertEqual(inspector.statistics["server_json_frames"], 1)
+        self.assertEqual(inspector.drain_events(), ({
+            "kind": "placement_ack", "pass_state": False, "score": 37,
+            "result": 0, "type": 4,
+        },))
+
+    def test_protocol_inspector_keeps_actual_cell_when_merges_metadata_is_large_or_structured(self) -> None:
+        for merges in ("x" * 5000, [{"from": 1, "to": 2}]):
+            with self.subTest(kind=type(merges).__name__):
+                inspector = BlockStackerProtocolInspector()
+                inspector.inspect_record(record(100, payload({
+                    "cardId": 7, "cellId": 2, "merges": merges,
+                }), OUTBOUND_FLOW))
+                self.assertEqual(
+                    inspector.drain_events(),
+                    ({"kind": "placement_request", "card_id": 7, "cell_id": 2},),
+                )
+
+    def test_protocol_inspector_accepts_placement_without_optional_merges(self) -> None:
+        """A valid move still correlates when the client omits its merge hint."""
+        for request in ({"cardId": 7, "cellId": 3}, {"cardId": 7, "cellId": 4, "merges": None}):
+            with self.subTest(request=request):
+                inspector = BlockStackerProtocolInspector()
+                inspector.inspect_record(record(100, payload(request), OUTBOUND_FLOW))
+                self.assertEqual(
+                    inspector.drain_events(),
+                    ({"kind": "placement_request", "card_id": 7, "cell_id": request["cellId"]},),
+                )
+
+    def test_protocol_ack_exposes_only_validated_refresh_groups(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        inspector.inspect_record(record(100, payload({
+            "cardId": 7, "cellId": 2, "merges": "synthetic-merge-details",
+        }), OUTBOUND_FLOW))
+        inspector.drain_events()
+        inspector.inspect_record(record(500, payload({
+            "bizResult": None, "content": 1, "pass": True, "result": 0,
+            "score": 37, "type": 4,
+            "refreshs": [[{"id": 99, "cellId": 0,
+                            "layers": [{"colour": 4, "count": 2}]}]],
+        }), FLOW))
+        event = inspector.drain_events()[0]
+        self.assertEqual(event["kind"], "placement_ack")
+        self.assertEqual(event["refresh_groups"], (({
+            "id": 99, "cellId": 0, "layers": [{"colour": 4, "count": 2}],
+        },),))
+
+    def test_protocol_ack_rejects_malformed_refresh_group(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        inspector.inspect_record(record(100, payload({
+            "cardId": 7, "cellId": 2, "merges": "synthetic-merge-details",
+        }), OUTBOUND_FLOW))
+        inspector.drain_events()
+        inspector.inspect_record(record(500, payload({
+            "bizResult": None, "content": 1, "pass": True, "result": 0,
+            "score": 37, "type": 4,
+            "refreshs": [[{"id": 99, "cellId": 0, "token": "secret"}]],
+        }), FLOW))
+        event = inspector.drain_events()[0]
+        self.assertNotIn("refresh_groups", event)
+
+    def test_protocol_ack_accepts_object_biz_result_without_copying_contents_and_redacts_only_id(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        shapes = inspector.inspect_record(record(100, payload({
+            "bizResult": {"reward": "synthetic-secret", "onlyId": "private-only-id"},
+            "content": 1, "pass": True, "result": 0, "score": 80, "type": 4,
+            "onlyId": "private-only-id",
+        }), FLOW))
+        events = inspector.drain_events()
+        self.assertEqual(events, ({
+            "kind": "placement_ack", "pass_state": True,
+            "score": 80, "result": 0, "type": 4,
+        },))
+        serialized = json.dumps({"events": events, "shapes": shapes})
+        self.assertNotIn("synthetic-secret", serialized)
+        self.assertNotIn("private-only-id", serialized)
+        self.assertNotIn("reward", serialized)
+
+    def test_protocol_inspector_emits_level_goal_from_direct_pass_dto_and_view_content(self) -> None:
+        for container, pass_id, expected_goal in (("passDto", 1, 80), ("content", 8601, 30), ("passDto", 10, 600)):
+            with self.subTest(container=container, pass_id=pass_id):
+                inspector = BlockStackerProtocolInspector()
+                dto = state(0)
+                dto["passId"] = pass_id
+                dto["onlyId"] = "private-only-id"
+                shapes = inspector.inspect_record(record(100, payload({container: dto}), FLOW))
+                self.assertEqual(inspector.drain_events(), ({
+                    "kind": "level_goal", "pass_id": pass_id, "goal": expected_goal,
+                },))
+                self.assertNotIn("private-only-id", json.dumps(shapes))
 
     def test_split_json_waits_for_all_outer_bytes(self) -> None:
         """Каждый раз выдаёт снимок только после завершения внешнего JSON-кадра."""
@@ -406,6 +614,220 @@ class BlockStackerCaptureTests(unittest.TestCase):
         assembler.reset()
         self.assertEqual(assembler.statistics["json_frames"], 0)
         self.assertEqual(assembler.statistics["rejected_snapshots"], 0)
+
+    def test_protocol_inspector_parses_typed_merge_waves_and_recovers_after_keepalive_or_gap(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        keepalive = b"\xfe \x00\x00\x00\x00\x00\x27" + b"\x00" * 35 + b"\x00\x00\x00\x00"
+        req1 = framed_payload({"cardId": 115, "cellId": 12, "merges": ""}, server_lengths=False)
+        req2 = framed_payload(
+            {"cardId": 116, "cellId": 17, "merges": "10_17|11_17#16_17"},
+            server_lengths=False,
+        )
+        req3 = framed_payload(
+            {"cardId": 117, "cellId": 33, "merges": "#18_11"},
+            server_lengths=False,
+        )
+        stream = keepalive + req1 + keepalive + req2
+        inspector.inspect_record(record(100, stream, OUTBOUND_FLOW))
+        # Simulate a dropped capture segment before req3 on the same outbound flow.
+        inspector.inspect_record(record(100 + len(stream) + 64, req3, OUTBOUND_FLOW))
+        self.assertEqual(
+            inspector.drain_events(),
+            (
+                {"kind": "placement_request", "card_id": 115, "cell_id": 12, "merge_waves": ()},
+                {
+                    "kind": "placement_request",
+                    "card_id": 116,
+                    "cell_id": 17,
+                    "merge_waves": (((10, 17), (11, 17)), ((16, 17),)),
+                },
+                {
+                    "kind": "placement_request",
+                    "card_id": 117,
+                    "cell_id": 33,
+                    "merge_waves": ((), ((18, 11),)),
+                },
+            ),
+        )
+
+        for malformed_merges in ("01_2", "1_36", "5_5", "1_2_3"):
+            with self.subTest(malformed_merges=malformed_merges):
+                sub_inspector = BlockStackerProtocolInspector()
+                sub_inspector.inspect_record(
+                    record(
+                        100,
+                        framed_payload(
+                            {"cardId": 118, "cellId": 4, "merges": malformed_merges},
+                            server_lengths=False,
+                        ),
+                        OUTBOUND_FLOW,
+                    )
+                )
+                self.assertEqual(
+                    sub_inspector.drain_events(),
+                    ({"kind": "placement_request", "card_id": 118, "cell_id": 4},),
+                )
+
+    def test_protocol_inspector_retains_more_than_eight_events_per_coalesced_segment(self) -> None:
+        inspector = BlockStackerProtocolInspector()
+        coalesced = b"".join(
+            framed_payload({"cardId": 100 + idx, "cellId": (idx % 35) + 1, "merges": ""}, server_lengths=False)
+            for idx in range(12)
+        )
+        inspector.inspect_record(record(100, coalesced, OUTBOUND_FLOW))
+        events = inspector.drain_events()
+        self.assertEqual(len(events), 12)
+        self.assertEqual([item["card_id"] for item in events], list(range(100, 112)))
+
+    def test_live_29b_heartbeat_plus_16b_place_at_offset_45_is_extracted(self) -> None:
+        """Проверяет реальный сбой: 29b heartbeat + 16b header ставит '{' на байт 45 (< 47)."""
+        heartbeat = client_29b_heartbeat(b"1764950123456")
+        place = client_16b_frame({
+            "holderId": 999888777,
+            "cardId": 7_310_000_000_002,
+            "cellId": 15,
+            "merges": "10_15|11_15#15_16",
+        })
+        self.assertEqual(len(heartbeat), 29)
+        self.assertEqual((heartbeat + place).index(b"{"), 45)
+
+        for coalesced in (True, False):
+            with self.subTest(coalesced=coalesced):
+                inspector = BlockStackerProtocolInspector()
+                if coalesced:
+                    inspector.inspect_record(record(100, heartbeat + place, OUTBOUND_FLOW))
+                else:
+                    inspector.inspect_record(record(100, heartbeat, OUTBOUND_FLOW))
+                    inspector.inspect_record(record(129, place, OUTBOUND_FLOW))
+                events = inspector.drain_events()
+                self.assertEqual(
+                    events,
+                    ({
+                        "kind": "placement_request",
+                        "card_id": 7_310_000_000_002,
+                        "cell_id": 15,
+                        "merge_waves": (((10, 15), (11, 15)), ((15, 16),)),
+                    },),
+                )
+                self.assertEqual(inspector.statistics["client_json_frames"], 1)
+                self.assertEqual(inspector.statistics["client_blocked_flows"], 0)
+                self.assertNotIn("999888777", json.dumps({"events": events, "shapes": inspector.protocol_shapes}))
+
+    def test_over_200_idle_29b_heartbeats_exceeding_4096_bytes_do_not_block_client_flow(self) -> None:
+        """Сотни 29b heartbeat (> 4096 байт) не копят буфер и не вызывают prefix_limit."""
+        heartbeat_count = 220
+        place = client_16b_frame({"holderId": 12345, "cardId": 501, "cellId": 22, "merges": ""})
+
+        inspector_seq = BlockStackerProtocolInspector()
+        seq = 1000
+        for idx in range(heartbeat_count):
+            hb = client_29b_heartbeat(f"{1764950000000 + idx:013d}".encode("ascii"))
+            inspector_seq.inspect_record(record(seq, hb, OUTBOUND_FLOW))
+            seq += len(hb)
+            self.assertEqual(inspector_seq._client.buffered_bytes, 0)
+        self.assertGreater(seq - 1000, 4096)
+        inspector_seq.inspect_record(record(seq, place, OUTBOUND_FLOW))
+        self.assertEqual(
+            inspector_seq.drain_events(),
+            ({"kind": "placement_request", "card_id": 501, "cell_id": 22, "merge_waves": ()},),
+        )
+        self.assertEqual(inspector_seq.statistics["client_json_frames"], 1)
+        self.assertEqual(inspector_seq.statistics["client_blocked_flows"], 0)
+
+        inspector_coalesced = BlockStackerProtocolInspector()
+        burst = b"".join(
+            client_29b_heartbeat(f"{1764950000000 + idx:013d}".encode("ascii"))
+            for idx in range(heartbeat_count)
+        ) + place
+        self.assertGreater(len(burst), 6000)
+        inspector_coalesced.inspect_record(record(1000, burst, OUTBOUND_FLOW))
+        self.assertEqual(
+            inspector_coalesced.drain_events(),
+            ({"kind": "placement_request", "card_id": 501, "cell_id": 22, "merge_waves": ()},),
+        )
+        self.assertEqual(inspector_coalesced.statistics["client_blocked_flows"], 0)
+
+    def test_16b_client_headers_ending_in_bracket_or_brace_and_punctuation_splits(self) -> None:
+        """Длина 91 ('[') и 123 ('{') в 16-м байте заголовка и разрез '[{"}]\\x00' не ломают JSON."""
+        # Pad to exact 91 (0x5b = '[') and 123 (0x7b = '{') byte bodies.
+        body_91 = b'{"cardId":301,"cellId":9,"merges":"","pad":"' + b"a" * (91 - 46) + b'"}'
+        body_123 = b'{"cardId":302,"cellId":8,"merges":"","pad":"' + b"b" * (123 - 46) + b'"}'
+        self.assertEqual(len(body_91), 0x5B)
+        self.assertEqual(len(body_123), 0x7B)
+
+        frame_91 = client_16b_frame(body_91)
+        frame_123 = client_16b_frame(body_123)
+        self.assertEqual(frame_91[15:17], b"[{")
+        self.assertEqual(frame_123[15:17], b"{{")
+
+        for label, frame, expected_card, expected_cell in (
+            ("len_91_bracket", frame_91, 301, 9),
+            ("len_123_brace", frame_123, 302, 8),
+            (
+                "punct_16b",
+                client_16b_frame({"cardId": 303, "cellId": 7, "merges": ""}, header_tail=b'[{"}]\x00'),
+                303,
+                7,
+            ),
+        ):
+            for cut in (1, 11, 12, 13, 14, 15, 16, 17, 25):
+                for reverse in (False, True):
+                    with self.subTest(label=label, cut=cut, reverse=reverse):
+                        inspector = BlockStackerProtocolInspector()
+                        parts = [
+                            record(100, frame[:cut], OUTBOUND_FLOW),
+                            record(100 + cut, frame[cut:], OUTBOUND_FLOW),
+                        ]
+                        if reverse:
+                            parts.reverse()
+                        inspector.inspect_record(parts[0])
+                        inspector.inspect_record(parts[1])
+                        self.assertEqual(
+                            inspector.drain_events(),
+                            ({
+                                "kind": "placement_request",
+                                "card_id": expected_card,
+                                "cell_id": expected_cell,
+                                "merge_waves": (),
+                            },),
+                        )
+                        self.assertEqual(inspector.statistics["client_blocked_flows"], 0)
+
+    def test_view_101_heartbeats_multiple_place_102_and_16b_gap_recovery(self) -> None:
+        """VIEW=101 + heartbeat + серия PLACE=102 и восстановление после потери TCP-пакета."""
+        inspector = BlockStackerProtocolInspector()
+        view_101 = client_16b_frame({"holderId": 777666555}, cmd=101)
+        hb1 = client_29b_heartbeat(b"1764950200001")
+        place_1 = client_16b_frame({"holderId": 777666555, "cardId": 401, "cellId": 3, "merges": ""})
+        hb2 = client_29b_heartbeat(b"1764950205002")
+        place_2 = client_16b_frame({"holderId": 777666555, "cardId": 402, "cellId": 14, "merges": "3_14"})
+        place_3 = client_16b_frame({"holderId": 777666555, "cardId": 403, "cellId": 28, "merges": "14_28#28_29"})
+
+        stream = view_101 + hb1 + place_1 + hb2 + place_2
+        inspector.inspect_record(record(500, stream, OUTBOUND_FLOW))
+        # Simulate dropped outbound heartbeat/segment before split 16-byte place_3.
+        gap_seq = 500 + len(stream) + 58
+        inspector.inspect_record(record(gap_seq, place_3[:22], OUTBOUND_FLOW))
+        inspector.inspect_record(record(gap_seq + 22, place_3[22:], OUTBOUND_FLOW))
+
+        events = inspector.drain_events()
+        self.assertEqual(
+            events,
+            (
+                {"kind": "placement_request", "card_id": 401, "cell_id": 3, "merge_waves": ()},
+                {"kind": "placement_request", "card_id": 402, "cell_id": 14, "merge_waves": (((3, 14),),)},
+                {
+                    "kind": "placement_request",
+                    "card_id": 403,
+                    "cell_id": 28,
+                    "merge_waves": (((14, 28),), ((28, 29),)),
+                },
+            ),
+        )
+        # VIEW=101 + 3x PLACE=102 == 4 client JSON frames.
+        self.assertEqual(inspector.statistics["client_json_frames"], 4)
+        self.assertEqual(inspector.statistics["client_blocked_flows"], 0)
+        self.assertNotIn("777666555", json.dumps({"events": events, "shapes": inspector.protocol_shapes}))
 
 
 if __name__ == "__main__":

@@ -103,3 +103,43 @@
 - E-101 | n/a_re | validated_adb_sequence_with_independent_full_endpoints | All12 additional ADB moves243->299 match full DTOs;real299 regression | E-101.md
 - E-102 | n/a_re | validated_narrow_inert_unlock_only | Three moves299->310;terminal blue11 burn removes card1 lock300 with no new chain;415tests | E-102.md
 - E-103 | n/a_re | validated_case_capture_fix | Restarted LDPlayer ADB works;capture follows one adapter owning the selected socket;289 full state unchanged | E-103.md
+- E-104 | n/a_re | validated_transport_framing_and_full_endpoint | Redundant47byte header lengths prevent0x5B false array;pending88->18 confirmed310/15stacks without repeat | E-104.md
+- E-105 | n/a_re | validated_adb_full_endpoints_and_two_burn_wave | Eleven resumed actions310->346 fully match;cyan10 then pink10/blue10 plus bonus6 | E-105.md
+- E-106 | n/a_re | observed_endpoint_reconciled_with_explicit_live_profile | Card107 revealed missing donor recheck;input stopped;opt-in policy21/21 DTO cases,440tests;animation order unconfirmed | E-106.md
+- E-107 | n/a_re | actual432_confirmed_and_model_exhaustion_verified | 29actual310->432 endpoints;100state graph stops442;successor guard blocks doomed input;450tests;real-game impossibility not claimed | E-107.md
+- E-108 | n/a_re | new_round_and_full_buffer_runtime_verified | Fresh0baseline;18actual placements to31;whole known buffer plus retained better suffix;458tests;600still open | E-108.md
+- E-109 | n/a_re | installed_APK_source_and_explicit_live_profile | Combo table6..36;integrated merge/burn/unlock chain;full-buffer SHA replay;actual42->54->64;relative-prefix repair;520tests | E-109.md
+- E-110 | n/a_re | manual_GUI_full_buffer_and_verified_runtime | Cancellable snapshot-bound planner,target highlight,no UI auto-input;15actual APK endpoints through108;528tests;600open | E-110.md
+
+- E-111 | n/a_re | active300unlock_full_endpoint_verified | 289->319;green burn opens300 and triggers pink burn in same placement;529tests | E-111.md
+
+- E-112 | n/a_re | active450unlock_full_endpoint_verified | 441->452;both unlocks removed;purple transfers expose cyan;530tests | E-112.md
+
+- E-113 | n/a_re | level_win_visually_confirmed | 114APK full endpoints to597;one terminal swipe;600display/WIN;model607 kept separate;536tests | E-113.md
+
+- E-114 | n/a_re | uniform_full_route_domain_verified | Unsupported overflow excluded from every search/retained/export/replay step;540tests;114actual routes rechecked;no game input | E-114.md
+
+- E-115 | n/a_re | new_level12_initial_endpoints_and_source_GUI_verified | New0/600baseline18cells;menu/dragcalibrationrepaired;9actualmoves/11points;oldno-opreviewpreserved;543tests | E-115.md
+
+- E-116 | n/a_re | first_move_visibility_filter_and_extended_live_chain | First-cell restriction preserves full horizon and strict pixel guard;549tests;8new endpoints;77accepted level12 placements;score243;covered next target remains blocked | E-116.md
+- E-117 | n/a_re | per_cell_full_buffer_search_no_goal_found | Six separate starts searched all17 known cards;best568/600 with10free;beam-pruned,not exhaustive;no live input | E-117.md
+- E-118 | n/a_re | GUI_recalculation_after_off_target_placement | Video shows same score and one fewer free cell;changed DTO clears stale hint and starts a new plan;45 UI tests;no live input | E-118.md
+- E-119 | n/a_re | compact_solver_GUI_and_hex_stack_art | 900×660 default; one-row toolbar; shared raised-hex board/tray art;45 GUI tests;synthetic snapshots only | E-119.md
+- E-120 | n/a_re | automatic_buffer_search_and_server_snapshot_boundary | Full known buffer searches without button click on each full DTO;46 UI tests;per-move outbound event format unconfirmed | E-120.md
+- E-121 | n/a_re | transport_tested_live_target_matching_verified |47-byte transport fixed;live target131 and shown193/166 now matched;remaining incorrect retract guard is E-122 | E-121.md
+- E-122 | n/a_re | live_verified | Independent undo metadata guard corrected;80 targeted tests pass;live111 selection removed from field,tray4-to5 and79-move automatic replan with one full snapshot;operator confirmed working | E-122.md
+- E-123 | n/a_re | compact_GUI_verified |820x700 play view;board,hint,actual tray and monitor only;diagnostics in Settings;55 Matching tests and GUI smoke passed;native display/toggle verified | E-123.md
+- E-124 | n/a_re | live_reveal_verified_source_policy_tested |hidden51→50 via showCards178/config15;one full snapshot;initial/manual/reveal policy;65 Matching tests+GUI smoke;runtime reload pending | E-124.md
+- E-125 | n/a_re | protocol_live_verified_and_water_sort_module_tested |APK Lua WATERSORTACTIVITY+MINIWATERSORT+Pyarmor RGB0..19;live TCP8013 pour11->6 matched video;15 Water Sort+6 GUI smoke+65 Matching+25 traffic_json pass | E-125.md
+- E-126 | n/a_re | source_verified_and_operator_confirmed |Advancing sn pours/bottleInfo,win passId=0,Adventure/MiniGameCenter type=2 miniGameDto,off-hint UI & queued worker revision;18 Water Sort+6 GUI smoke+65 Matching+25 traffic_json pass | E-126.md
+- E-127 | n/a_re | live_verified_and_operator_accepted |Gem Master (slidris) live-confirmed & accepted by operator;APK GemMasterBlockColor 1..7 (20/20 live color match)+expanded +1..+10 buffer UI;311 regression tests pass | E-127.md
+- E-128 | n/a_re | live_verified_and_operator_accepted |Solitaire Master (solitaire) live-confirmed & accepted by operator;APK Lua protocol/tables,cardType 2/3 solver,passive TCP :8013 reducer & visual PySide6 assistant;329/329 regression tests pass | E-128.md
+- E-129 | n/a_re | live_verified_and_operator_accepted |Tidy Master (tidy_master / Сортировка книг) live-confirmed & accepted by operator on PC game.exe;APK Lua protocol,75 layouts & PlayerPrefs BoxesSort sync,live PNS themeId=1/themeId=2 palettes,bounded A* solver & secret-free TCP :8013 reducer;379/379 regression tests pass | E-129.md
+- E-130 | n/a_re | live_verified_and_operator_accepted |Block Stacker (hexa_sort / Укладчик блоков) live per-move board updates confirmed & accepted by operator on PC game.exe;bounded RFC 8259 client framing,CardMasterPass 204-row goal sync,merge_waves replay & result==0 PLACE=102 ACK reconciliation;705/705 tests pass | E-130.md
+- E-131 | n/a_re | live_transport_and_board_verified |Chief Collector (match3): observed91 20 header and client heartbeat fixed;2 live snapshots,3 accepted deltas,no failures;42/42 screen cells match top-origin wire rows;continued with user rules and window reference in E-132 | E-131.md
+- E-132 | n/a_re | source_rules_and_native_gui_verified |Chief Collector: screenshot rules and APK type mapping;colored crates,pipe immunity,defense4neighbors,special creation;vector reference window and goals HUD;type counters,partial updates and obstacle representation sync;779/779tests;spawn anchor and live rule endpoint pending | E-132.md
+- E-133 | n/a_re | refresh_overlay_regression_and_live_full_board_verified |Chief Collector: four screen color mismatches;native final refreshElems stage was discarded;validated partial/full overlay after batches;786/786tests;full snapshot42/42;subsequent delta exposed missing swap in E-134 | E-133.md
+- E-134 | n/a_re | native_command_swap_regression_verified |Chief Collector: line4blue bomb type1 and operator3x3effect;next delta41/42exposed missing-type default tap;static dest1253/cmd202right203down204tap;scoped command parsing and unknown-action invalidation;793/793tests;helper reloaded,live baseline pending | E-134.md
+- E-135 | n/a_re | native_header_live_tap_delta_and_42_cell_endpoint_verified |Chief Collector: real29byte client header dest16/cmd20/size25;GET201 and user tap204 observed;route retained across fragmentation;800/800tests;fresh full baseline and one live delta count3/max9 independently match42/42screen,6moves;native swaps covered by static contract and regression only | E-135.md
+- E-136 | n/a_re | video_blue_five_creation_and_visible_update_verified |User recording: swap forms two intersecting blue triples,one blue color grenade;final game/helper42/42match,3moves,5yellow/1chest;all-own-color effect operator-confirmed,activation absent;old monitor PIDclosed;no production changes or independent server delta | E-136.md
+- E-137 | n/a_re | live_waves_verified_and_operator_accepted |Chief Collector (match3) live-verified across 3 exported move logs (44 moves / 84 server waves, 0 diffs) & accepted by operator («да фиксируем»); pass-through upward gravity, Box=20 & Fence=21 wave physics, _created_kind & cascade min(group) spawn, 2-step beam search with _pace_penalty, _consumed_special_cost & obstacle_only feeder focus; 87 collector + 25 live-UI + 819/819 total tests pass | E-137.md

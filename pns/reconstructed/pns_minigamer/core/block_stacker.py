@@ -194,7 +194,7 @@ def _json_mapping(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def _snapshot_candidates(envelope: Mapping[str, Any]) -> tuple[Mapping[str, Any], ...]:
-    """Обходит только content/result и passDto.miniGameDto, с лимитами 4/64/64 КиБ."""
+    """Обходит content/result, прямой passDto (START=2) и обёртку passDto.miniGameDto."""
     if not isinstance(envelope, Mapping):
         raise ValueError(_ENVELOPE_ERROR)
     stack: list[tuple[Any, int, bool]] = [(envelope, 0, False)]
@@ -223,7 +223,7 @@ def _snapshot_candidates(envelope: Mapping[str, Any]) -> tuple[Mapping[str, Any]
             except (ValueError, RecursionError):
                 continue
         if isinstance(current, Mapping):
-            if not legacy_wrapper and _REQUIRED_FIELDS <= current.keys():
+            if _REQUIRED_FIELDS <= current.keys():
                 candidates.append(current)
                 # Полный кандидат атомарен: повторно искать его вложенные состояния нельзя.
                 continue

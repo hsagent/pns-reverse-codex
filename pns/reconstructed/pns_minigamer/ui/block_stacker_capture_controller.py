@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, QProcess, QProcessEnvironment, QTimer, Signal
 
-from ..core.block_stacker_capture import BlockStackerJsonAssembler
+from ..core.block_stacker_capture import BlockStackerJsonAssembler, BlockStackerProtocolInspector
 from ..core.tetromino_listener import GameConnection, capture_arguments
 from ..core.traffic_json import parse_tshark_payload_line
 
@@ -21,6 +21,8 @@ class BlockStackerCaptureController(QObject):
     status_changed = Signal(str)
     running_changed = Signal(bool)
     diagnostics_changed = Signal(object)
+    protocol_schemas_changed = Signal(object)
+    protocol_event = Signal(object)
     failed = Signal(str)
 
     MAX_LINE_BYTES = 150000
@@ -40,6 +42,7 @@ class BlockStackerCaptureController(QObject):
         self._startup_timer.setInterval(10000)
         self._startup_timer.timeout.connect(lambda: self._fail("Host захвата не запустился вовремя"))
         self._assembler = BlockStackerJsonAssembler()
+        self._protocol_inspector = BlockStackerProtocolInspector()
         self._stdout = bytearray()
         self._config: tempfile.TemporaryDirectory | None = None
         self._stopping = False
@@ -49,6 +52,10 @@ class BlockStackerCaptureController(QObject):
         self.packets_seen = 0
         self.payload_packets_seen = 0
         self.payload_bytes_seen = 0
+        self.server_payload_packets_seen = 0
+        self.server_payload_bytes_seen = 0
+        self.client_payload_packets_seen = 0
+        self.client_payload_bytes_seen = 0
         self.current_connection: GameConnection | None = None
 
     @property
@@ -74,11 +81,16 @@ class BlockStackerCaptureController(QObject):
         self._run_id += 1
         run_id = self._run_id
         self._assembler.reset()
+        self._protocol_inspector.reset()
         self._stdout.clear()
         self._stopping = self._failed = False
         self.packets_seen = 0
         self.payload_packets_seen = 0
         self.payload_bytes_seen = 0
+        self.server_payload_packets_seen = 0
+        self.server_payload_bytes_seen = 0
+        self.client_payload_packets_seen = 0
+        self.client_payload_bytes_seen = 0
         self.current_connection = connection
         try:
             self._config = tempfile.TemporaryDirectory(prefix="pns-block-stacker-")
@@ -101,7 +113,7 @@ class BlockStackerCaptureController(QObject):
             "-s", "-B", "-m", "pns_minigamer.tetromino_capture_host",
             "--tshark", str(TSHARK_PATH), "--interface", interface,
             "--local-ip", connection.local_ip, "--local-port", str(connection.local_port),
-            "--remote-ip", connection.remote_ip,
+            "--remote-ip", connection.remote_ip, "--bidirectional",
         ])
         self.running_changed.emit(True)
         if run_id != self._run_id or self._stopping or self._failed:
@@ -152,33 +164,66 @@ class BlockStackerCaptureController(QObject):
             self._fail("Превышен лимит строки захвата")
 
     def _consume_line(self, line: bytes, run_id: int) -> None:
-        """Вход: TShark TSV; выход: только проверенный снимок и числовая диагностика."""
+        """Вход: точный двусторонний flow; выход: DTO или очищенная схема кадра."""
         if not line or run_id != self._run_id:
             return
         try:
             record = parse_tshark_payload_line(line.decode("ascii"))
             connection = self.current_connection
-            if connection is None or (
+            observed_flow = (
                 record.flow.source_ip, record.flow.source_port,
                 record.flow.destination_ip, record.flow.destination_port,
-            ) != (connection.remote_ip, connection.remote_port, connection.local_ip, connection.local_port):
+            )
+            inbound_flow = (
+                connection.remote_ip, connection.remote_port, connection.local_ip, connection.local_port,
+            ) if connection is not None else None
+            outbound_flow = (
+                connection.local_ip, connection.local_port, connection.remote_ip, connection.remote_port,
+            ) if connection is not None else None
+            if connection is None or observed_flow not in (inbound_flow, outbound_flow):
                 self._fail("Host вернул данные вне выбранного TCP-потока; захват остановлен")
                 return
+            direction = "server_to_client" if observed_flow == inbound_flow else "client_to_server"
             self.packets_seen += 1
             if record.payload:
                 self.payload_packets_seen += 1
                 self.payload_bytes_seen += len(record.payload)
-            snapshots = self._assembler.feed_record(record)
+                if direction == "server_to_client":
+                    self.server_payload_packets_seen += 1
+                    self.server_payload_bytes_seen += len(record.payload)
+                else:
+                    self.client_payload_packets_seen += 1
+                    self.client_payload_bytes_seen += len(record.payload)
+            protocol_shapes = self._protocol_inspector.inspect_record(record)
+            protocol_events = self._protocol_inspector.drain_events()
+            snapshots = self._assembler.feed_record(record) if direction == "server_to_client" else ()
         except (ValueError, TypeError, UnicodeError, RecursionError):
             self._fail("Некорректный или слишком большой поток захвата")
             return
         statistics = self._assembler.statistics
+        protocol_statistics = self._protocol_inspector.statistics
         self.diagnostics_changed.emit({
             "packets": self.packets_seen,
             "payload_packets": self.payload_packets_seen,
             "payload_bytes": self.payload_bytes_seen,
+            "server_payload_packets": self.server_payload_packets_seen,
+            "server_payload_bytes": self.server_payload_bytes_seen,
+            "client_payload_packets": self.client_payload_packets_seen,
+            "client_payload_bytes": self.client_payload_bytes_seen,
+            "protocol_json_frames": protocol_statistics["json_frames"],
+            "protocol_blocked_flows": protocol_statistics["blocked_flows"],
+            "protocol_server_json_frames": protocol_statistics["server_json_frames"],
+            "protocol_server_blocked_flows": protocol_statistics["server_blocked_flows"],
+            "protocol_client_json_frames": protocol_statistics["client_json_frames"],
+            "protocol_client_blocked_flows": protocol_statistics["client_blocked_flows"],
             **statistics,
         })
+        if protocol_shapes:
+            self.protocol_schemas_changed.emit({"direction": direction, "shapes": protocol_shapes})
+        for protocol_event in protocol_events:
+            if run_id != self._run_id or self._failed or self._stopping:
+                return
+            self.protocol_event.emit(protocol_event)
         if run_id != self._run_id or self._failed or self._stopping:
             return
         if statistics["blocked_flows"]:
@@ -186,17 +231,17 @@ class BlockStackerCaptureController(QObject):
             return
         if not statistics["stacker_snapshots"]:
             if not self.payload_packets_seen:
-                message = "Служебные TCP-пакеты принимаются; игровых данных ещё нет. Войдите в Block Stacker."
+                message = "Служебные TCP-пакеты принимаются; игровых данных ещё нет."
             elif statistics["waiting_prefix"]:
-                message = "Данные принимаются, но отсутствует начало TCP/JSON. Остановите и запустите монитор перед входом в Block Stacker."
+                message = "Данные принимаются, но отсутствует начало TCP/JSON."
             elif statistics["waiting_gap"]:
                 message = "Данные принимаются; ожидается пропущенный фрагмент TCP, полный снимок ещё не собран."
             elif not statistics["json_frames"]:
-                message = "Данные TCP принимаются; полный JSON ещё не собран. Войдите в Block Stacker для получения снимка."
+                message = "Данные принимаются; полный JSON ещё не собран."
             elif statistics["invalid_snapshots"]:
                 message = "JSON принимается, но снимок Block Stacker не прошёл проверку схемы."
             else:
-                message = "JSON принимается; полного снимка Block Stacker ещё нет. Войдите в мини-игру."
+                message = "JSON принимается; полного снимка Block Stacker ещё нет."
             self.status_changed.emit(message)
         for snapshot in snapshots:
             # Signal callback может явно запустить новый capture до возврата из emit.

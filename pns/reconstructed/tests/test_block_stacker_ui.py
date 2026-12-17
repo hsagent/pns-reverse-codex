@@ -16,7 +16,6 @@ from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
     QApplication,
     QGraphicsPolygonItem,
-    QGraphicsRectItem,
     QGraphicsSimpleTextItem,
     QMessageBox,
     QPushButton,
@@ -25,10 +24,15 @@ from PySide6.QtWidgets import (
 from pns_minigamer.core.block_stacker import normalize_snapshot
 from pns_minigamer.core.tetromino_adapters import CaptureAdapter
 from pns_minigamer.core.tetromino_listener import GameConnection
+from pns_minigamer.ui.block_stacker_card_art import StackCardGraphicsItem
 from pns_minigamer.ui.block_stacker_capture_controller import BlockStackerCaptureController
 from pns_minigamer.ui.block_stacker_window import BlockStackerWindow
-from test_block_stacker_capture import payload, state
-from test_matching_capture_controller import FakeProcess, packet
+try:
+    from tests.test_block_stacker_capture import payload, state
+    from tests.test_matching_capture_controller import FakeProcess, packet
+except ModuleNotFoundError:
+    from test_block_stacker_capture import payload, state
+    from test_matching_capture_controller import FakeProcess, packet
 
 
 INTERFACE = r"\Device\NPF_{11111111-2222-3333-4444-555555555555}"
@@ -95,12 +99,12 @@ class BlockStackerUiTests(unittest.TestCase):
         self.enterContext(patch("pns_minigamer.ui.block_stacker_window.BlockStackerCaptureController", return_value=controller))
         path = root / "captures" / "state.json"
         self.enterContext(patch.object(BlockStackerWindow, "_snapshot_path", return_value=path))
-        window = BlockStackerWindow()
+        window = BlockStackerWindow(auto_plan=False)
         self.addCleanup(window.close)
         return window, process, path
 
     def test_idle_construction_and_exact_continuous_host_arguments(self) -> None:
-        """Создание ничего не запускает; explicit start задаёт один входящий поток без PCAP."""
+        """Создание ничего не запускает; explicit start задаёт exact двусторонний flow без PCAP."""
         process, controller, _ = self._controller(start=False)
         self.assertEqual(process.starts, 0)
         with patch.dict(os.environ, {"SSLKEYLOGFILE": "synthetic-private", "PYTHONPATH": "untrusted"}):
@@ -111,7 +115,7 @@ class BlockStackerUiTests(unittest.TestCase):
         for name, value in (("--interface", INTERFACE), ("--local-ip", CONNECTION.local_ip),
                             ("--local-port", "50000"), ("--remote-ip", CONNECTION.remote_ip)):
             self.assertEqual(process.arguments[process.arguments.index(name) + 1], value)
-        self.assertNotIn("--bidirectional", process.arguments)
+        self.assertIn("--bidirectional", process.arguments)
         self.assertNotIn("--duration", process.arguments)
         self.assertNotIn("-w", process.arguments)
         self.assertFalse(process.environment.contains("SSLKEYLOGFILE"))
@@ -141,6 +145,43 @@ class BlockStackerUiTests(unittest.TestCase):
         self.assertEqual(reports[-1]["stacker_snapshots"], 4)
         self.assertTrue(all(type(value) is int for report in reports for value in report.values()))
         self.assertNotIn(CONNECTION.remote_ip, str(reports))
+        self.assertEqual(process.kills, 0)
+
+    def test_outbound_json_exposes_only_schema_and_does_not_replace_board(self) -> None:
+        process, controller, _ = self._controller()
+        snapshots, schemas, reports, events = [], [], [], []
+        controller.snapshot_ready.connect(snapshots.append)
+        controller.protocol_schemas_changed.connect(schemas.append)
+        controller.diagnostics_changed.connect(reports.append)
+        controller.protocol_event.connect(events.append)
+        fields = packet(payload({
+            "cardId": 18,
+            "cellId": 25,
+            "merges": "synthetic-merge-details",
+            "sessionToken": "synthetic-secret",
+        }), 100).decode("ascii").rstrip("\n").split("\t")
+        fields[2], fields[3], fields[4], fields[5] = (
+            CONNECTION.local_ip, CONNECTION.remote_ip, str(CONNECTION.local_port), str(CONNECTION.remote_port),
+        )
+        controller._feed_stdout(("\t".join(fields) + "\n").encode("ascii"))
+        self.assertEqual(snapshots, [])
+        self.assertEqual(len(schemas), 1)
+        self.assertEqual(schemas[0]["direction"], "client_to_server")
+        rendered = json.dumps(schemas, sort_keys=True)
+        self.assertIn('"cardId"', rendered)
+        self.assertIn('"cellId"', rendered)
+        self.assertNotIn("synthetic-secret", rendered)
+        self.assertNotIn("private-request-value", rendered)
+        self.assertNotIn("sessionToken", rendered)
+        self.assertEqual(reports[-1]["protocol_json_frames"], 1)
+        self.assertEqual(reports[-1]["client_payload_packets"], 1)
+        self.assertEqual(reports[-1]["client_payload_bytes"], len(payload({
+            "cardId": 18, "cellId": 25, "merges": "synthetic-merge-details",
+            "sessionToken": "synthetic-secret",
+        })))
+        self.assertEqual(events, [{"kind": "placement_request", "card_id": 18, "cell_id": 25}])
+        self.assertNotIn("synthetic-merge-details", json.dumps(events))
+        self.assertEqual(controller._assembler.statistics["stacker_snapshots"], 0)
         self.assertEqual(process.kills, 0)
 
     def test_ack_only_packets_do_not_claim_game_data_received(self) -> None:
@@ -448,7 +489,9 @@ class BlockStackerUiTests(unittest.TestCase):
     def test_window_opens_without_capture_or_loading_a_saved_snapshot(self) -> None:
         """Создание монитора не маскирует отсутствие solver и не запускает сбор данных."""
         window, process, path = self._window()
-        self.assertIn("stage-1", window.windowTitle())
+        self.assertIn("Block Stacker", window.windowTitle())
+        self.assertEqual((window.width(), window.height()), (820, 590))
+        self.assertEqual((window.minimumWidth(), window.minimumHeight()), (680, 500))
         self.assertEqual(process.starts, 0)
         self.assertIsNone(window.snapshot)
         self.assertFalse(path.exists())
@@ -459,7 +502,7 @@ class BlockStackerUiTests(unittest.TestCase):
         self.assertIn("не активирован", window.solver_status.text())
         self.assertFalse(any("решить" in button.text().lower() for button in window.findChildren(QPushButton)))
 
-    def test_snapshot_draws_35_hexes_and_atomically_saves_only_allowlisted_dto(self) -> None:
+    def test_snapshot_draws_board_and_atomically_saves_only_allowlisted_dto(self) -> None:
         """Поле, очереди и JSON используют DTO с подтверждённым последним верхним слоем."""
         window, _process, path = self._window()
         raw = state()
@@ -469,24 +512,30 @@ class BlockStackerUiTests(unittest.TestCase):
         window._snapshot_ready(snapshot)
         self.assertIs(window.snapshot, snapshot)
         self.assertIs(window.board_view.snapshot, snapshot)
-        self.assertEqual(sum(isinstance(item, QGraphicsPolygonItem) for item in window.board_view.scene().items()), 35)
-        stripes = [item for item in window.board_view.scene().items() if isinstance(item, QGraphicsRectItem)
-                   and "Слой снизу" in item.toolTip()]
-        bottom = next(item for item in stripes if "colour=2" in item.toolTip())
-        top = next(item for item in stripes if "colour=5" in item.toolTip())
-        self.assertLess(top.rect().y(), bottom.rect().y())
-        self.assertIn("top=True", top.toolTip())
-        self.assertIn("top=False", bottom.toolTip())
-        self.assertEqual(top.brush().color().name(), "#20bfd0")
+        visible_cells = set(snapshot.cells) | {card.cell_id for card in snapshot.cards} | dict(snapshot.lock_score_cells).keys()
+        self.assertEqual(
+            sum(isinstance(item, QGraphicsPolygonItem) for item in window.board_view.scene().items()),
+            len(visible_cells),
+        )
+        stack_items = [item for item in window.board_view.scene().items()
+                       if isinstance(item, StackCardGraphicsItem)]
+        self.assertEqual(len(stack_items), len(snapshot.cards))
+        stack = next(item for item in stack_items if item.card.card_id == snapshot.cards[0].card_id)
+        self.assertEqual(stack.card.layers[-1].colour, 5)
+        self.assertEqual(stack.card.layers[-1].count, 0)
+        self.assertIn("Сверху вниз", stack.toolTip())
         labels = [item.text() for item in window.board_view.scene().items()
                   if isinstance(item, QGraphicsSimpleTextItem)]
         self.assertIn("LOCK 12", labels)
         self.assertEqual(json.loads(path.read_text(encoding="utf-8")), snapshot.to_dict())
         self.assertEqual(json.loads(window.json_view.toPlainText()), snapshot.to_dict())
-        self.assertEqual(json.loads(window.waits_view.toPlainText())["refreshs"], snapshot.to_dict()["refreshs"])
+        self.assertIs(window.waits_view.snapshot, snapshot)
+        self.assertIs(window.buffer_view.snapshot, snapshot)
+        tray_card = next(view for view in window.waits_view._cards if view.card.card_id == snapshot.waits[0].card_id)
+        self.assertIn("зелёный ×2", tray_card.toolTip())
         self.assertNotIn("synthetic-private", path.read_text(encoding="utf-8"))
         self.assertEqual(snapshot.layer_order, "bottom_to_top")
-        self.assertEqual(json.loads(window.waits_view.toPlainText())["layer_order"], "bottom_to_top")
+        self.assertEqual(json.loads(window.json_view.toPlainText())["layer_order"], "bottom_to_top")
         self.assertFalse(snapshot.solver_ready)
         self.assertEqual(list(path.parent.glob("*.tmp")), [])
         window.show()
@@ -505,8 +554,10 @@ class BlockStackerUiTests(unittest.TestCase):
         window._running_changed(True)
         self.assertIsNone(window.snapshot)
         self.assertIsNone(window.board_view.snapshot)
+        self.assertIsNone(window.waits_view.snapshot)
+        self.assertIsNone(window.buffer_view.snapshot)
         self.assertEqual(window.json_view.toPlainText(), "")
-        self.assertIn("старые данные не используются", window.snapshot_status.text())
+        self.assertIn("Ожидание полного снимка сервера", window.snapshot_status.text())
         self.assertFalse(window.start_button.isEnabled())
         self.assertTrue(window.stop_button.isEnabled())
         self.assertFalse(window.interface_combo.isEnabled())
@@ -658,6 +709,22 @@ class BlockStackerUiTests(unittest.TestCase):
         self.assertEqual(process.starts, 1)
         self.assertEqual(process.arguments[process.arguments.index("--interface") + 1], INTERFACE)
 
+    def test_protocol_schema_file_contains_only_bounded_structural_metadata(self) -> None:
+        window, _process, path = self._window()
+        window._protocol_schemas_ready({
+            "direction": "server_to_client",
+            "shapes": [{"paths": [{
+                "path": "root/content",
+                "keys": ["waits", "refreshs"],
+                "types": {"waits": "array", "refreshs": "array"},
+            }]}],
+        })
+        saved_path = path.with_name("block_stacker_protocol_schemas.json")
+        saved = json.loads(saved_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved[0]["direction"], "server_to_client")
+        self.assertEqual(saved[0]["paths"][0]["keys"], ["waits", "refreshs"])
+        self.assertNotIn("value", saved[0]["paths"][0])
+
     def test_flow_changed_during_confirmation_requires_new_consent(self) -> None:
         """Замена TCP-порта после modal question не запускается по старому согласию."""
         window, process, _path = self._window()
@@ -671,11 +738,19 @@ class BlockStackerUiTests(unittest.TestCase):
     def test_diagnostics_accept_only_known_integer_counters(self) -> None:
         """Не выводит неизвестные keys, bool, адреса или raw-текст даже из подменённого signal."""
         window, _process, path = self._window()
-        window._diagnostics_ready({"packets": 2, "json_frames": 1, "waiting_gap": True,
+        window._diagnostics_ready({"packets": 2, "json_frames": 1,
+                                   "client_payload_packets": 3, "client_payload_bytes": 42,
+                                   "waiting_gap": True,
                                    "raw": "synthetic-private", "synthetic-private-key": 123})
-        self.assertEqual(json.loads(window.metrics.text()), {"packets": 2, "json_frames": 1})
+        self.assertEqual(json.loads(window.metrics.text()), {
+            "packets": 2, "json_frames": 1,
+            "client_payload_packets": 3, "client_payload_bytes": 42,
+        })
         saved = json.loads(path.with_name("block_stacker_diagnostics.json").read_text())
-        self.assertEqual(saved, {"packets": 2, "json_frames": 1})
+        self.assertEqual(saved, {
+            "packets": 2, "json_frames": 1,
+            "client_payload_packets": 3, "client_payload_bytes": 42,
+        })
 
     def test_capture_health_distinguishes_idle_running_host_from_stopped(self) -> None:
         """Отсутствие новых payload не выдаётся за автоматическую остановку host."""
@@ -717,6 +792,35 @@ class BlockStackerUiTests(unittest.TestCase):
             window.closeEvent(event)
         self.assertFalse(event.isAccepted())
         self.assertIn("Не удалось подтвердить остановку", window.status.text())
+
+    def test_start_pass_dto_syncs_level_goal_before_snapshot_render_and_accepts_object_biz_result(self) -> None:
+        """START=2 passDto обновляет цель из CardMasterPass до отрисовки снимка, а PLACE=102 принимает bizResult={}."""
+        window, _process, _path = self._window()
+        window.capture_controller.start(CONNECTION, INTERFACE)
+        dto = state(0)
+        dto["cards"][0]["layers"] = [{"colour": 2, "count": 3}]
+        dto["passId"] = 1
+        dto["onlyId"] = "private-only-id"
+        raw_start = payload({"passDto": dto})
+        window.capture_controller._feed_stdout(packet(raw_start, 100))
+        self.assertIsNotNone(window.snapshot)
+        self.assertEqual(window.goal_spin.value(), 80)
+        self.assertIn("0/80", window.board_summary.text())
+        self.assertNotIn("private-only-id", window.json_view.toPlainText())
+        self.assertNotIn("private-only-id", window.protocol_view.toPlainText())
+
+        fields = packet(payload({"cardId": 7310000000002, "cellId": 2}), 200).decode("ascii").rstrip("\n").split("\t")
+        fields[2], fields[3], fields[4], fields[5] = (
+            CONNECTION.local_ip, CONNECTION.remote_ip, str(CONNECTION.local_port), str(CONNECTION.remote_port),
+        )
+        window.capture_controller._feed_stdout(("\t".join(fields) + "\n").encode("ascii"))
+        raw_ack = payload({
+            "bizResult": {"reward": "private-reward"},
+            "content": 1, "pass": True, "result": 0, "score": 0, "type": 4,
+        })
+        window.capture_controller._feed_stdout(packet(raw_ack, 100 + len(raw_start)))
+        self.assertEqual(len(window.snapshot.cards), 2)
+        self.assertNotIn("private-reward", window.protocol_view.toPlainText())
 
 
 if __name__ == "__main__":

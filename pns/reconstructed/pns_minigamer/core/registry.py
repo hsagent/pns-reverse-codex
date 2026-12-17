@@ -55,15 +55,15 @@ def default_registry() -> GameRegistry:
     titles = ("puzzles_survival", "puzzles_conquest", "ant_legion")
     return GameRegistry(
         (
-            GameDescriptor("blockudoku", "Tetromino Master / Мастер Тетромино", True, offline_sources, titles),
-            GameDescriptor("hexa_sort", "Block Stacker / Укладчик блоков", False,
+            GameDescriptor("blockudoku", "Тетромино Мастер", True, offline_sources, titles),
+            GameDescriptor("hexa_sort", "Укладка Блоков", True,
                            ("traffic",), ("puzzles_survival",), monitor_available=True),
-            GameDescriptor("slidris", "Slidris / Gem Master", False, offline_sources, titles),
-            GameDescriptor("flask", "Water Sort", True, offline_sources, titles),
-            GameDescriptor("sniffer_3_image", "3 Image / Matching Master", True, offline_sources, titles),
-            GameDescriptor("tidy_master", "Tidy Master", False, offline_sources, ("puzzles_survival", "puzzles_conquest")),
-            GameDescriptor("card_duel", "Card Duel", False, offline_sources, ("puzzles_survival", "puzzles_conquest")),
-            GameDescriptor("match3", "Match-3 (classic)", True, offline_sources, titles),
-            GameDescriptor("solitaire", "Solitaire", True, offline_sources, titles),
+            GameDescriptor("slidris", "Мастер Самоцветов", True, offline_sources, titles),
+            GameDescriptor("flask", "Сортировка Реагентов", True, offline_sources, titles),
+            GameDescriptor("sniffer_3_image", "Мастер Подбора", True, offline_sources, titles),
+            GameDescriptor("tidy_master", "Сортировка книг", True, offline_sources, ("puzzles_survival", "puzzles_conquest")),
+            GameDescriptor("card_duel", "Дуэль Карт", False, offline_sources, ("puzzles_survival", "puzzles_conquest")),
+            GameDescriptor("match3", "Главный Коллекционер", True, offline_sources, titles),
+            GameDescriptor("solitaire", "Мастер Пасьянса", True, offline_sources, titles),
         )
     )

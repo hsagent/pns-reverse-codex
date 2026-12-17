@@ -139,12 +139,13 @@ class BlockStackerTests(unittest.TestCase):
         self.assertIsNone(find_snapshot({"cards": [], "score": 0}))
 
     def test_known_containers_and_legacy_pass_dto_json_strings(self) -> None:
-        """Принимает root/content/result и только наблюдавшийся passDto.miniGameDto."""
+        """Принимает root/content/result, прямой passDto (START=2) и passDto.miniGameDto."""
         expected = normalize_snapshot(state())
         encoded = json.dumps(state())
         envelopes = (
             state(), {"content": state()}, {"result": state()}, {"content": encoded},
             {"result": [{"content": state()}]}, {"result": json.dumps([state()])},
+            {"passDto": state()}, {"passDto": encoded},
             {"passDto": {"miniGameDto": state()}},
             {"content": {"passDto": {"miniGameDto": encoded}}},
             {"passDto": json.dumps({"miniGameDto": state()})},
@@ -157,7 +158,8 @@ class BlockStackerTests(unittest.TestCase):
         """Не ищет случайные карточки в auth/payload и не угадывает generic hexa-схему."""
         for envelope in (
             {"authorization": {"content": state()}}, {"payload": state()},
-            {"miniGameDto": state()}, {"passDto": state()}, {"passDto": {"content": state()}},
+            {"miniGameDto": state()}, {"passDto": {"content": state()}},
+            {"passDto": {"result": state()}},
             {"hexa_sort": {"board": [[1, 2]], "topColour": 3}},
         ):
             self.assertIsNone(find_snapshot(envelope))

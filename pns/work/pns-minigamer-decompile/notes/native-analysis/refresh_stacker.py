@@ -15,7 +15,21 @@ from pns_minigamer.core.block_stacker import normalize_snapshot
 from pns_minigamer.core.block_stacker_checkpoint import compare_checkpoint
 
 
-def refresh(prefix, expected, start_levels=False):
+def entry_template():
+    # A locally reviewed menu image may differ across levels. The strict
+    # pixel guard and resume coordinate remain in force; never weaken a
+    # failed guard or overwrite the historical reference to get past it.
+    local=HERE/'stacker-entry.local.png'
+    return local.name if local.is_file() else 'adb-event-refreshed-entry.png'
+
+
+def refresh(prefix, expected, start_levels=False, *, new_round_baseline=False):
+    # Baseline capture is read-only with respect to cards. It must be explicit
+    # and cannot substitute the old round's model for the newly started game.
+    if (expected is None) != new_round_baseline:
+        raise ValueError('Select an expected endpoint or an explicit new-round baseline')
+    # The capture child runs from ROOT rather than the caller's directory.
+    prefix = Path(prefix).resolve()
     def out(suffix):
         return prefix.with_name(prefix.name + '-' + suffix)
     if out('server.json').exists():
@@ -52,7 +66,7 @@ def refresh(prefix, expected, start_levels=False):
             button_guard(screen(out('exit.png')), 'adb-minigame-exit-menu.png', (225,348,334,374))
             tap(280,362)
             time.sleep(4)
-        button_guard(screen(out('levels.png')), 'adb-event-refreshed-entry.png', (291,260,366,278))
+        button_guard(screen(out('levels.png')), entry_template(), (291,260,366,278))
         tap(329,268)  # The full DTO arrives when the existing challenge resumes.
         time.sleep(3)
         screen(out('ready.png'))
@@ -66,6 +80,15 @@ def refresh(prefix, expected, start_levels=False):
         if child.returncode:
             raise ValueError('No full server endpoint; input remains paused')
         observed = normalize_snapshot(json.loads(out('server.json').read_text(encoding='utf-8')))
+        if new_round_baseline:
+            if observed.score != 0 or not observed.waits:
+                raise ValueError('Expected a fresh zero-score round with a visible queue; no card input')
+            out('verification.json').write_text(json.dumps({
+                'status': 'new_round_baseline_captured', 'score': observed.score,
+                'comparison_to_previous_round': False, 'no_card_input': True,
+                'known_buffer_cards': len(observed.waits) + sum(map(len, observed.refreshs)),
+            }, indent=2) + '\n', encoding='utf-8')
+            return observed, None
         comparison = compare_checkpoint(expected, observed)
         out('verification.json').write_text(json.dumps(asdict(comparison),indent=2)+'\n',encoding='utf-8')
         if not comparison.matches_known_state:
@@ -88,9 +111,14 @@ def refresh(prefix, expected, start_levels=False):
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('--expected',type=Path,required=True)
+    source=p.add_mutually_exclusive_group(required=True)
+    source.add_argument('--expected',type=Path)
+    source.add_argument('--new-round-baseline',action='store_true')
     p.add_argument('--prefix',type=Path,required=True)
     p.add_argument('--start-levels',action='store_true')
     a=p.parse_args()
-    state,comparison=refresh(a.prefix,normalize_snapshot(json.loads(a.expected.read_text(encoding='utf-8'))),a.start_levels)
-    print(json.dumps({'score':state.score,'cards':len(state.cards),'comparison':asdict(comparison)}))
+    expected=normalize_snapshot(json.loads(a.expected.read_text(encoding='utf-8'))) if a.expected else None
+    state,comparison=refresh(a.prefix,expected,a.start_levels,new_round_baseline=a.new_round_baseline)
+    print(json.dumps({'score':state.score,'cards':len(state.cards),
+                     'comparison':asdict(comparison) if comparison else None,
+                     'known_buffer_cards':len(state.waits)+sum(map(len,state.refreshs))}))

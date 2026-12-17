@@ -243,6 +243,7 @@ def simulate_placement(
     *,
     score_config: ScoreConfig | None = None,
     allow_inert_score_unlocks: bool = False,
+    recheck_exposed_donors: bool = False,
 ) -> PlacementResult:
     """Place one waiting card and resolve every source-supported cascade.
 
@@ -258,6 +259,12 @@ def simulate_placement(
     a burnable top layer. Cell unlocks, overdue locks and all cases needing
     new merge scheduling remain unsupported.
 
+    The default preserves the recovered native focus/FIFO behavior. The
+    explicit live profile ``recheck_exposed_donors`` also queues a surviving
+    donor whose exposed top already matches a neighbour when the next focus
+    remains on the target. This matches the independent live107 endpoint and
+    historical DTO regressions; its animation order is not video-confirmed.
+
     The waiting-card removal/refill order follows
     ``hexa_solver.pyc.1shot.das:6266-6377,6651-6750``.  Input objects are never
     mutated.
@@ -270,6 +277,8 @@ def simulate_placement(
         raise TypeError("score_config must be ScoreConfig or None")
     if type(allow_inert_score_unlocks) is not bool:
         raise TypeError("allow_inert_score_unlocks must be bool")
+    if type(recheck_exposed_donors) is not bool:
+        raise TypeError("recheck_exposed_donors must be bool")
     if allow_inert_score_unlocks and any(
         threshold <= snapshot.score
         for _, threshold in snapshot.lock_score_cells + snapshot.lock_score_cards
@@ -368,6 +377,8 @@ def simulate_placement(
             if not donor.layers:
                 remove_empty_card(donor_cell)
             focus = target_cell if matching(target_cell) else donor_cell
+            if recheck_exposed_donors and donor_cell != focus and matching(donor_cell):
+                check_cells.append(donor_cell)
             check_cells.append(focus)
             continue
 

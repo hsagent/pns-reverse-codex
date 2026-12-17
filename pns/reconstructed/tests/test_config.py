@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from pns_minigamer.core.config import AppConfig
-from pns_minigamer.core.registry import default_registry
+from pns_minigamer.core.registry import GameDescriptor, default_registry
 
 
 class ConfigAndSourceTests(unittest.TestCase):
@@ -18,23 +18,51 @@ class ConfigAndSourceTests(unittest.TestCase):
             AppConfig.from_dict({"language": "ru", "token": "not-allowed"})
 
     def test_registry_reports_reconstructed_games_as_implemented(self) -> None:
-        implemented = [game.game_id for game in default_registry() if game.implemented]
+        registry = default_registry()
+        implemented = [game.game_id for game in registry if game.implemented]
         self.assertEqual(
             implemented,
-            ["blockudoku", "flask", "sniffer_3_image", "match3", "solitaire"],
+            [
+                "blockudoku",
+                "hexa_sort",
+                "slidris",
+                "flask",
+                "sniffer_3_image",
+                "tidy_master",
+                "match3",
+                "solitaire",
+            ],
+        )
+        self.assertEqual(
+            {game.game_id: game.name for game in registry},
+            {
+                "blockudoku": "Тетромино Мастер",
+                "hexa_sort": "Укладка Блоков",
+                "slidris": "Мастер Самоцветов",
+                "flask": "Сортировка Реагентов",
+                "sniffer_3_image": "Мастер Подбора",
+                "tidy_master": "Сортировка книг",
+                "card_duel": "Дуэль Карт",
+                "match3": "Главный Коллекционер",
+                "solitaire": "Мастер Пасьянса",
+            },
         )
 
-    def test_block_stacker_monitor_is_launchable_but_not_an_implemented_solver(self) -> None:
-        """Разделяет настоящий stage-1 монитор, готовый solver и неподдержанные основные игры."""
+    def test_block_stacker_solver_uses_traffic_monitor_and_puzzles_survival_only(self) -> None:
+        """Проверяет параметры «Укладки Блоков» и совместимость launchable для monitor-only режима."""
         game = default_registry().get("hexa_sort")
-        self.assertFalse(game.implemented)
+        self.assertTrue(game.implemented)
         self.assertTrue(game.monitor_available)
         self.assertTrue(game.launchable)
         self.assertEqual(game.data_sources, ("traffic",))
         self.assertEqual(game.compatible_titles, ("puzzles_survival",))
         self.assertEqual(game.to_dict()["monitor_available"], True)
-        self.assertFalse(game.to_dict()["implemented"])
-        self.assertFalse(default_registry().get("slidris").launchable)
+        self.assertTrue(game.to_dict()["implemented"])
+        stage1_only = GameDescriptor("demo", "Демо", False, ("traffic",), ("puzzles_survival",), monitor_available=True)
+        self.assertTrue(stage1_only.launchable)
+        self.assertTrue(default_registry().get("slidris").launchable)
+        self.assertTrue(default_registry().get("tidy_master").launchable)
+        self.assertFalse(default_registry().get("card_duel").launchable)
 
     def test_all_project_sources_parse_without_importing_gui(self) -> None:
         source_root = Path(__file__).parents[1] / "pns_minigamer"

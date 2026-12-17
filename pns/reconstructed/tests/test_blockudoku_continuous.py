@@ -112,6 +112,14 @@ class ContinuousCaptureTests(unittest.TestCase):
             "pc",
         )
         self.assertEqual(
+            classify_capture_owner(r"C:\Users\hs\AppData\Roaming\37games\Puzzles & Survival\v17\ztmslg\game.exe"),
+            "pc",
+        )
+        self.assertEqual(
+            classify_capture_owner(r"C:\Users\hs\AppData\Roaming\37games\Puzzles & Conquest\v1\game.exe"),
+            "pc",
+        )
+        self.assertEqual(
             classify_capture_owner(r"C:\Program Files\ldplayer9box\Ld9BoxHeadless.exe"),
             "ldplayer",
         )

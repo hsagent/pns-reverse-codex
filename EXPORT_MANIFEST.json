@@ -1,80 +1,58 @@
 {
-  "schema_version": 1,
-  "created_on": "2026-11-25",
+  "schema_version": 2,
+  "created_on": "2026-12-17",
+  "version": "0.2.0",
+  "repository": "https://github.com/hsagent/pns-reverse-codex",
   "visibility_requested": "public",
-  "source_type": "current_working_tree_including_uncommitted_files",
+  "source_type": "reviewed_current_working_tree_snapshot_over_existing_public_export",
   "normalization": "text_CRLF_to_LF_for_cross_machine_manifest_verification",
   "source_git_history_included": false,
-  "game": {
-    "target_score": 600,
-    "last_full_server_score": 310,
-    "pending_action": [
-      88,
-      18
-    ],
-    "pending_action_status": "sent_once_full_server_verification_failed"
+  "solvers": {
+    "implemented": 8,
+    "operator_acceptance_date": "2026-12-12",
+    "in_development": [
+      {
+        "id": "card_duel",
+        "name": "Дуэль Карт",
+        "implemented": false,
+        "live_verified": false
+      }
+    ]
+  },
+  "verification": {
+    "original_working_copy": {
+      "tests_run": 819,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "prepared_export": {
+      "tests_run": 819,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "gui_platform": "offscreen",
+    "cli_registry": "8 implemented; card_duel unimplemented",
+    "live_gameplay_performed_for_release": false
   },
   "secret_scan": {
     "high_confidence_signatures": "passed",
     "named_assignments": "passed",
-    "limitations": "Pattern scanning is not a proof that arbitrary source contains no confidential data."
+    "limitations": "Pattern scanning is not proof that arbitrary source contains no confidential data."
   },
   "excluded": [
-    "local client configs/history/credentials",
+    "local client configurations and credentials",
     "virtual environments and tools",
-    "original executable and binary analysis inputs",
-    "IDA databases",
-    "unreviewed research images, videos and raw captures",
-    "upstream workflows"
+    "original executables and binary analysis inputs",
+    "analysis databases and session databases",
+    "raw packet captures and runtime session exports",
+    "unreviewed research images and videos"
   ],
-  "omitted_file_extension_counts": {
-    "(none)": 644,
-    ".md": 146,
-    ".png": 387,
-    ".yml": 4,
-    ".yaml": 42,
-    ".bat": 2,
-    ".gradle": 2,
-    ".sh": 1,
-    ".js": 2,
-    ".jar": 1,
-    ".properties": 2,
-    ".java": 2,
-    ".svg": 2,
-    ".json": 16,
-    ".txt": 190,
-    ".pyz": 1,
-    ".dll": 90,
-    ".pyd": 88,
-    ".zip": 1,
-    ".ico": 1,
-    ".pyc": 1926,
-    ".exe": 1,
-    ".db": 1,
-    ".qm": 96,
-    ".tcl": 69,
-    ".enc": 80,
-    ".msg": 143,
-    ".terms": 1,
-    ".eps": 2,
-    ".gif": 10,
-    ".pem": 1,
-    ".typed": 1,
-    ".apache": 1,
-    ".bsd": 1,
-    ".ttf": 1,
-    ".bmp": 1,
-    ".tm": 5,
-    ".py": 102,
-    ".elf": 86,
-    ".das": 99,
-    ".seq": 99,
-    ".i64": 5,
-    ".toml": 40,
-    ".jpg": 48,
-    ".ps1": 1,
-    ".template": 1
-  },
+  "historical_materials": "Inherited research snapshots, authorizations and moves describe past sessions only. Some references point to excluded artifacts.",
+  "manifest_excludes": [
+    "EXPORT_MANIFEST.json"
+  ],
   "files": [
     {
       "path": ".gitattributes",
@@ -93,8 +71,53 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size": 14694,
-      "sha256": "6dbcf9b6502b5d777b1c77ff7d3cb515f5861680bc7755bcccee118b82e6f33b"
+      "size": 15747,
+      "sha256": "e8b7905619639fd9a411e883ef3f8c4d502beec9bee0913e2484adca910e1e23"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1067,
+      "sha256": "20876806ebaaae11d53fe07e221a4de4e67a017b6c91bb02d62df906213d2f60"
+    },
+    {
+      "path": "README.md",
+      "size": 5468,
+      "sha256": "143aaebe44044105d45efcc99fcb2157729eebaf15e1cd93dd7467510562dfea"
+    },
+    {
+      "path": "README_AI.md",
+      "size": 29431,
+      "sha256": "f0e2ad824234b3eb89196b3b202fbb075b5e006801443d22e4e8dd3a9be8d4c8"
+    },
+    {
+      "path": "README_UPSTREAM.md",
+      "size": 16111,
+      "sha256": "901928f1cf058e43c8bc38586a21681bc301589e24e744f114d49859b2934910"
+    },
+    {
+      "path": "README_zh.md",
+      "size": 15043,
+      "sha256": "db35b6e74c2a0ee2288f8985c89b7005e42725b626a3eb7b46d8d648e9be374b"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "size": 2442,
+      "sha256": "83390e2bc195c29fedc2f8ce02140670f11a099e65fa7158c9922c469268fcd6"
+    },
+    {
+      "path": "RULES.md",
+      "size": 27074,
+      "sha256": "83132f6a77ac86949b4927c7794c3439a0c1fc325be9f40a68ef85c6da427918"
+    },
+    {
+      "path": "RULES_zh.md",
+      "size": 37302,
+      "sha256": "896e86d5c04356de18380c88bbcaba399b705a5c13edbdf5a9b852c4e9277e8f"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 2244,
+      "sha256": "54ebc7fa56a3e425fc2d7ba76e37c4a16534cc4b3f0eb962b2dcb428f6d21315"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -122,21 +145,6 @@
       "sha256": "0d2a97f7ca463132fc3922f0f42ecadee453c527cd300f4ea5ac6d0b27064419"
     },
     {
-      "path": "docs/plans/2026-09-21-pwntools-kali-discovery.md",
-      "size": 11741,
-      "sha256": "195674a986d60d9de5df1474aa94c37fd52272f8fd7a0eecda71a93396c8efb4"
-    },
-    {
-      "path": "docs/platforms/linux.md",
-      "size": 7577,
-      "sha256": "cbf4cb820e6a748a06b9d1dc5e0c752c4ce5523a0ef32ebe37ece3c889aaa6eb"
-    },
-    {
-      "path": "docs/platforms/macos.md",
-      "size": 7177,
-      "sha256": "e7008004ea8c145623474163180a17245ce97ac769c5d3b82ffb376635360e97"
-    },
-    {
       "path": "docs/PLATFORMS.md",
       "size": 5737,
       "sha256": "80231f24453bcb5d60a46927830677b03eb49f3920340f87eba18110b204a42d"
@@ -157,24 +165,9 @@
       "sha256": "f7c96ea0158801a4136d4c7f30e3ef5162aa5690a0d590945ff6c4a6655f0416"
     },
     {
-      "path": "docs/reviews/2026-08-08-pr-43-37-36-23-integration-review.md",
-      "size": 5412,
-      "sha256": "5467052affdbefe45e12bbf32e9bcf3bd0fcb736f44a043243b226e6317b2004"
-    },
-    {
-      "path": "docs/reviews/2026-08-08-pr-value-review.md",
-      "size": 2464,
-      "sha256": "36043e9f1122b2fd091216e05ce5aad647838c8735feb58106fba83660c2af75"
-    },
-    {
       "path": "docs/SECURITY-REVIEW-2026-09-03.md",
       "size": 7097,
       "sha256": "7b9b3ef5dceec1dbf7bd00791e5e154968e01af6ee20745397ecd94b7a836863"
-    },
-    {
-      "path": "docs/superpowers/specs/2026-09-21-pwntools-kali-discovery-design.md",
-      "size": 6870,
-      "sha256": "9eb40cf715cc9433f31b919cdee2fccf3188f778aeed85a20e09497267c85096"
     },
     {
       "path": "docs/UV-AND-DOWNLOAD-SECURITY.md",
@@ -187,9 +180,39 @@
       "sha256": "3999b76c0d6b714d0173de12cb398e42ae57b8b28f94abafe4c287ab727eb90d"
     },
     {
-      "path": "examples/ctf-demo/evidence/checksec-output.txt",
-      "size": 139,
-      "sha256": "395aa1546e0e22873e10334c4225097e9111f1b8fb5dcd1a2a3b7640d6fcc6ed"
+      "path": "docs/plans/2026-09-21-pwntools-kali-discovery.md",
+      "size": 11741,
+      "sha256": "195674a986d60d9de5df1474aa94c37fd52272f8fd7a0eecda71a93396c8efb4"
+    },
+    {
+      "path": "docs/platforms/linux.md",
+      "size": 7577,
+      "sha256": "cbf4cb820e6a748a06b9d1dc5e0c752c4ce5523a0ef32ebe37ece3c889aaa6eb"
+    },
+    {
+      "path": "docs/platforms/macos.md",
+      "size": 7177,
+      "sha256": "e7008004ea8c145623474163180a17245ce97ac769c5d3b82ffb376635360e97"
+    },
+    {
+      "path": "docs/reviews/2026-08-08-pr-43-37-36-23-integration-review.md",
+      "size": 5412,
+      "sha256": "5467052affdbefe45e12bbf32e9bcf3bd0fcb736f44a043243b226e6317b2004"
+    },
+    {
+      "path": "docs/reviews/2026-08-08-pr-value-review.md",
+      "size": 2464,
+      "sha256": "36043e9f1122b2fd091216e05ce5aad647838c8735feb58106fba83660c2af75"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-09-21-pwntools-kali-discovery-design.md",
+      "size": 6870,
+      "sha256": "9eb40cf715cc9433f31b919cdee2fccf3188f778aeed85a20e09497267c85096"
+    },
+    {
+      "path": "examples/ctf-demo/README.md",
+      "size": 1507,
+      "sha256": "ee4d6aaa94cd8281ff2489fa6b7c00006735473de7f3c8dcf9c6a67bb4e1edd0"
     },
     {
       "path": "examples/ctf-demo/evidence/E-001.md",
@@ -207,9 +230,9 @@
       "sha256": "2e3f07a0f665828a4ad2c4d2bfae815003f1a51ec2b932ab7b34da6a64302c6e"
     },
     {
-      "path": "examples/ctf-demo/README.md",
-      "size": 1507,
-      "sha256": "ee4d6aaa94cd8281ff2489fa6b7c00006735473de7f3c8dcf9c6a67bb4e1edd0"
+      "path": "examples/ctf-demo/evidence/checksec-output.txt",
+      "size": 139,
+      "sha256": "395aa1546e0e22873e10334c4225097e9111f1b8fb5dcd1a2a3b7640d6fcc6ed"
     },
     {
       "path": "examples/ctf-demo/report/report.md",
@@ -232,11 +255,6 @@
       "sha256": "2ee745196dfae0deecb469ceffea2c0eaf1c07cbe1ccdb150eb2af7af498b050"
     },
     {
-      "path": "kali/mcp-kali-example.json",
-      "size": 1742,
-      "sha256": "2e132dcd5bf7b95ba3446b687e81d9b22dbb04426ed7af86d0f215aa4710fa2e"
-    },
-    {
       "path": "kali/README-kali.md",
       "size": 11172,
       "sha256": "f3e59152b4836ca9fd9ac91ba5cf1456b3cc8c05a371c9195235b16f49539b41"
@@ -245,6 +263,11 @@
       "path": "kali/RULES-kali.md",
       "size": 18924,
       "sha256": "cac7dc91de5f773184a68981e3d829ffcddcaa1c8184647c30e4475d5dc82511"
+    },
+    {
+      "path": "kali/mcp-kali-example.json",
+      "size": 1742,
+      "sha256": "2e132dcd5bf7b95ba3446b687e81d9b22dbb04426ed7af86d0f215aa4710fa2e"
     },
     {
       "path": "kali/scripts/bootstrap-manifest.json",
@@ -282,14 +305,9 @@
       "sha256": "dc750dd0755d6e153e4e4cbf946d0ac77cf03803ae7de980c5d02f83b8b6227e"
     },
     {
-      "path": "LICENSE",
-      "size": 1067,
-      "sha256": "20876806ebaaae11d53fe07e221a4de4e67a017b6c91bb02d62df906213d2f60"
-    },
-    {
       "path": "pns/.gitignore",
-      "size": 193,
-      "sha256": "a2cc2d0968a034e43d3b98a9518beb92d9a9384eaef9596ce4c7eb0ce4d6f936"
+      "size": 469,
+      "sha256": "44a74c6ddc7b2267638de2b20baff3344d5e663b5d6c7b1571f544cdb779446b"
     },
     {
       "path": "pns/2026-11-07_reverse-PNS-MiniGamer-report.md",
@@ -298,8 +316,13 @@
     },
     {
       "path": "pns/AGENTS.md",
-      "size": 1616,
-      "sha256": "fdf58366d7c9f548ffc7167af24af77a61c8734e2f470ddfceb99bba05a1b5ed"
+      "size": 6370,
+      "sha256": "9fc43a03c913147ee1f1a2a4234524358d79c7a6168cbd1d50d7a16d27b7e604"
+    },
+    {
+      "path": "pns/START_HERE_RU.md",
+      "size": 3981,
+      "sha256": "8c668131338782245531b3f18855103bb752a74a9ee69de3ece3df3e8064ad74"
     },
     {
       "path": "pns/constraints-ida.txt",
@@ -414,12 +437,12 @@
     {
       "path": "pns/reconstructed/pns_minigamer/__init__.py",
       "size": 74,
-      "sha256": "82598f8aaf0f9ca611ad7e1a8123c0a614fe318bbdbf20f3d406ba2f478e26ce"
+      "sha256": "ac547b77950088534e7fbfc31f445fcbc766540d2d700783013c548f3bdd8e45"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/__main__.py",
-      "size": 4250,
-      "sha256": "d90ef107b16315384f76c9364785b6ab6866303476660d0767425c96d9e5f908"
+      "size": 5265,
+      "sha256": "2903caee6134917dd1751c586ccefe4fcb8fc84b0def296a2c8a04d9e3eb2350"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/app.py",
@@ -458,18 +481,38 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker.py",
-      "size": 12630,
-      "sha256": "2afd84a8dc6907367929ea0f680f83f927ba50089c600cceb9c1d5ac40912763"
+      "size": 12605,
+      "sha256": "e294aa869c6eaf9e1f67f0fdde8e81f0918f6211b4956b21c1a9ad65088c7d84"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/block_stacker_apk_rules.py",
+      "size": 23032,
+      "sha256": "3e84c078a75f6950bc093b7972b3e7d100a64a07f51e898bdf51f2272f5f9d40"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_capture.py",
-      "size": 4359,
-      "sha256": "6ecb23b9e415f4a582c4c69b298571eedd9463bcfce890723f2a6cd7a713e9b1"
+      "size": 41905,
+      "sha256": "16d171f63321b611b02a10705e4ee184b4e956d4e5f9ac50647ea3042ba3e3e8"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_checkpoint.py",
       "size": 2815,
       "sha256": "6cef864f3e4e59bb1b08b7b0ce7834dc4a6968843aca2c991cfa815bfdc09b3c"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/block_stacker_full_buffer.py",
+      "size": 8509,
+      "sha256": "a920634abe916430baf711fd083fa5095b554a8586e053edb57bca6466ef68ac"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/block_stacker_input_geometry.py",
+      "size": 1850,
+      "sha256": "4083d801a232d8f84035b115d295cbcb414ee984e86c85d5c8a4b57ca61d34f5"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/block_stacker_plan_guard.py",
+      "size": 7144,
+      "sha256": "0d99a3025b312f2ce7cba33341836eff1eccd778764a959397eb6fcc939b56a3"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_planner.py",
@@ -482,9 +525,19 @@
       "sha256": "b167290ace6e833ab89c941f85b8345492c581dd50b0ead9bab3e3f74b73284f"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/core/block_stacker_score_evidence.py",
+      "size": 3880,
+      "sha256": "3d24e4f2c6a2a4ec8f8da9575080531006de9a952fd06b31245c8795e8005fc1"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_solver.py",
-      "size": 18433,
-      "sha256": "c627480b1ef2cfc158eaeae79e7983097a3d0be5b7b784dbe6b6d437356fb04e"
+      "size": 19101,
+      "sha256": "bc7521b5dbe5796ec34b267e118997ff59bc9e75355c217749e749587ec71b12"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/block_stacker_terminal_unlocks.py",
+      "size": 8884,
+      "sha256": "ed7e217211dddee2a9af2ce94e2b6fdc4a82f9642442312dd116315e6cf31c98"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_unlocks.py",
@@ -503,8 +556,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/blockudoku_capture.py",
-      "size": 53230,
-      "sha256": "0ea9a4d7e1a4a7096b95ad812acd14875d23c55b4266c1e3ed4b533a049bc2f1"
+      "size": 54637,
+      "sha256": "3a7798e92561bfed45cc8b15392eae0f74b78dcba46a304dba72b9e2bf2238fd"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/capture.py",
@@ -512,14 +565,39 @@
       "sha256": "0acabf32ba775103ed6e779b638288ed1a211b5d079cb8e07e523e2d1dac0012"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/core/chief_collector.py",
+      "size": 31895,
+      "sha256": "75ed1cfeda8c5136a36b02bfb63cc866aec167d3814a7f4d383e57703a3ce264"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/core/config.py",
       "size": 1745,
       "sha256": "1708f17020f161b3c359f0a1ba8f9b4cdb0441cfa45fdfabe29043ae18fe6ab7"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/core/gem_master.py",
+      "size": 45081,
+      "sha256": "92b2e4eb42ca1722bd6ab845a24e26de961879949e6e4120700fd7b1506e3659"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/gem_master_capture.py",
+      "size": 39338,
+      "sha256": "34ea36a8e54d33e6fba253386b5cef6532cb02b358306c9edb72b6257cce1f9f"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/gem_master_data.py",
+      "size": 51240,
+      "sha256": "6181d38b00b338ab4332a9ee0cf6c57ba65583c0085df885e5b50ab1b6b3f429"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/core/match3.py",
       "size": 6902,
       "sha256": "00c7bf06faf69ae35a18fea384723abb9269e0385855c43e0cbc336e59d333e1"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/match3_capture.py",
+      "size": 30514,
+      "sha256": "dc7b0b336258cbe2a0629f5b06ea40df40f2725012eec11341d7ff7521200e2a"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/matching_capture.py",
@@ -543,8 +621,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/registry.py",
-      "size": 2842,
-      "sha256": "5254efcde153b87bb6fcfd228c46d97ea158f9a55ecc70c20cb849fb04025643"
+      "size": 2916,
+      "sha256": "5d87c124fb00e9297a12f37963bc2dd7cb8084ce79126e0d2867f7b9fc6921c8"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/services.py",
@@ -553,13 +631,18 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/solitaire.py",
-      "size": 9444,
-      "sha256": "4b48167d6fb3b0cd8c5b82d64c8bde39262bd94c4572590598479be9915b58a5"
+      "size": 18486,
+      "sha256": "9f066a9750b746dcb4865544f5a393fa4819c45ae26ce4278c9a38ead662c96c"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/solitaire_capture.py",
+      "size": 41868,
+      "sha256": "83b5519055c53193ab2cb3d13747f23f47056d3f04c4e7ed6d4596546b8bf555"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/solitaire_config.py",
-      "size": 841,
-      "sha256": "48fa5016ddd54856513de13a8d0d864cb6bbff26ed3e3604930ceb07d7c09c0d"
+      "size": 3797,
+      "sha256": "17dba1ddb409d7a01f43831a7d8f48241dca4a8f89061a03ac10245bbeb278d8"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/tetromino_adapters.py",
@@ -568,8 +651,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/tetromino_listener.py",
-      "size": 7646,
-      "sha256": "6c128725d2b2f034cc873d57f57cb781d90548ea12d592739e0a050205dc9d0f"
+      "size": 8317,
+      "sha256": "945fc0697ce2005763e225a97093d01a3fce83edeb55ad61a4d3a4978b5d615f"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/tetromino_state.py",
@@ -577,14 +660,34 @@
       "sha256": "88d144e9349b023cad8be4610883220f4070151cf80e28170041fe4258e94cc3"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/core/tidy_master.py",
+      "size": 37692,
+      "sha256": "9bdf34e3dd40f7c38f8545db17b49c62a4901dafef114e7041fd59796ee972d8"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/tidy_master_capture.py",
+      "size": 41186,
+      "sha256": "743eeb0c90c0bfd135fdd8ac9e4cf6f1c07fe34a16aab4e7355eb7c005f13533"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/tidy_master_layouts.py",
+      "size": 14166,
+      "sha256": "62bc04d3f1fe6ca47a9b5121b9f738f0b451ed96940f3ce9d093dde624aa063c"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/core/traffic_json.py",
-      "size": 8391,
-      "sha256": "6beb02bcfac9f28d0d28453ea95f5ea294689b6b2919ca3e806294dc1f467ee6"
+      "size": 27773,
+      "sha256": "803df671b279efd0239edddc00529bfedfad56ed3cac58516398af81fba5fdf6"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/water_sort.py",
-      "size": 7583,
-      "sha256": "185bb171b97fa3cf8dacb73b99724f33ef4b25579d7b103245dfd06ec66f025a"
+      "size": 24638,
+      "sha256": "c54415980fcaefee3d2ae8a9e4ef0d1bf93444649405211ab71430b2a5fee214"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/core/water_sort_capture.py",
+      "size": 40761,
+      "sha256": "3c507712bbeb676390250b5f8066845ea96b6b0a157492c1f9e58a3e99837fa1"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/diagnose_blockudoku.py",
@@ -597,14 +700,19 @@
       "sha256": "2b13a2e723bda7c78c7cfd7820255b7db17c060553d49f2ff95b953edb80b526"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/plan_block_stacker.py",
+      "size": 8042,
+      "sha256": "b8a1bf856d5451e7b882c1b6e480ad8efa1beff52bf7f0b427e37dfb288c2ed5"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/prepare_matching_capture.py",
       "size": 1082,
       "sha256": "b88207c2d7ca18c45b3ac2612c7f4d2d0f9c4b439eae26a2c7a143a968f39422"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/tetromino_capture_host.py",
-      "size": 6163,
-      "sha256": "41492eeb98348481e80f36dcfa992e7e2571d3281e07b51aed0632d40549860e"
+      "size": 6262,
+      "sha256": "2508c99138cf7f7a63d04004266e8d5eb58077c97418b68e3b3c6fba5c3c08e4"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/trace_tetromino_events.py",
@@ -623,18 +731,33 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_board.py",
-      "size": 4968,
-      "sha256": "d317fd447f5a929ca14ebc7ea4cba559b07fb4096ecdea420f52f4a61542b4ba"
+      "size": 5106,
+      "sha256": "7ba62c73d2b1da23d551dc9e2c4d50d1f75e13a384b25c7833916ea06943c94d"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_buffer.py",
+      "size": 5726,
+      "sha256": "b07cb0fff61aef1db954b1e168571b158e0768689eba1bb742be708313654c38"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_capture_controller.py",
-      "size": 15009,
-      "sha256": "26b2a56307f78da9cb1e3c1422683f953da36b40b0fcac87db3ceff03e337914"
+      "size": 17502,
+      "sha256": "4e971dc0305c3910349c14af3264a47f4d4c35edef6d9de10d38debf7a6c9468"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_card_art.py",
+      "size": 7324,
+      "sha256": "0cda7c6c22f878c5a0ce325244f21f7fa7a94e395700cdbc79770ddfa398556d"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_search_worker.py",
+      "size": 1422,
+      "sha256": "414ea3dd98b76ac1108f8cd1cdbfae469f31747d5069253959f61da38aa77806"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_window.py",
-      "size": 17687,
-      "sha256": "ba56809305ebe6047bb5fa9ccdeb447604d83d2015b029331815ea527a74db22"
+      "size": 63037,
+      "sha256": "024c1fc0ae81b0fb9aeff13f0c0a2885486eb5c9181bfa33e2821e4a1043140c"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/blockudoku_board.py",
@@ -657,29 +780,64 @@
       "sha256": "809024dddd125a48ef2fb5d3c15a70250b90f15b7730d3f9a15c6959dfb0b77b"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/ui/collector_board.py",
+      "size": 19947,
+      "sha256": "50af8681fbc0b20d98a0b4dea4a6e0e6f7adf79b5ded74121ebbdb29bf49a83c"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/gem_master_board.py",
+      "size": 21087,
+      "sha256": "f7648d491172194fcecef710eef933fe1d1ae9d8f0d548d0c6b8235fd65b7a07"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/gem_master_capture_controller.py",
+      "size": 15685,
+      "sha256": "8579b8aaab5b5139f7d0d9329243d2c46ceb10b72e6a2c04765137a7a2e5d8a0"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/gem_master_search_worker.py",
+      "size": 1226,
+      "sha256": "f3ba9725c4e4746e054c4bd5c40ed34f6f59881f0313492cf2a586e4d7f48487"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/gem_master_window.py",
+      "size": 49792,
+      "sha256": "f8cbf4bb5711edbcbeb47b9c2497a70851fc9db5efe05686ea183da95e0f9fd8"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/ui/main_window.py",
-      "size": 6572,
-      "sha256": "a6ff4080de2751afcfe15bd52b1d2a67fcd989594e5c6708e7e9dbc0b70eb15c"
+      "size": 7082,
+      "sha256": "d1318ab1ce12c3a031a5e25490848bbd14aacf947b54cf83c80e1917599d67f7"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/match3_capture_controller.py",
+      "size": 12906,
+      "sha256": "f6d8f8e2e9bade76697c5ea45e22b71d4f270f8a81aa4081c90e6aeb8e39310b"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/match3_search_worker.py",
+      "size": 962,
+      "sha256": "a998520adfe867ce6d49d36259b8adeb7e9446f6690f44f72342c30f2360896c"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/match3_window.py",
-      "size": 1678,
-      "sha256": "c00a0fd7399960f28780f411adc012e2d26b8af35e5fe6e34a87cbd145f6e382"
+      "size": 16936,
+      "sha256": "48bc9b610031b6a57ce85466a37c89efc8da8d30836b58e80ed7657558a6103e"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/matching_board.py",
-      "size": 9268,
-      "sha256": "3d4adca1fe703e6b12eec6ae6e037be5e952766a668c2a8587314ce348fde782"
+      "size": 9548,
+      "sha256": "4a62f838b86b68b3ecc02570d48f4e5f6ade4089624b22c77897942a2eb3352e"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/matching_capture_controller.py",
-      "size": 8688,
-      "sha256": "8f05f36e8a69127f0a7a466cdf3b815c20ccd6a8ebf0c2b69f77dbc16181f5c7"
+      "size": 23779,
+      "sha256": "8f880a64b359b731e96f73a54cfc109031cfd67b56023939127ae99cdb3c8796"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/matching_master_window.py",
-      "size": 18465,
-      "sha256": "1f1192f0aec8dfa88016757462459980ec02a4ef83a4f7048fa16b5cc31fdffa"
+      "size": 44310,
+      "sha256": "e3c27d89b9df468397f54ef1d0496b60c0dab19bfedf0ead9c84aff9c5739b0c"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/matching_search_worker.py",
@@ -692,9 +850,24 @@
       "sha256": "0b83e47b7d4dab662b7b080480922ec1e3c6f39da7d99b749a4e1987c47a0690"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/ui/solitaire_board.py",
+      "size": 24571,
+      "sha256": "cd6aa4dcba9d9638fb3918970e29bb2770562f4dc7f7b4dc5831fa43ae8465d7"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/solitaire_capture_controller.py",
+      "size": 14158,
+      "sha256": "64c0d1c3b12dd147b54b59ecc2d087ffd9f6da2c714b04adea061e6b9b0d49f3"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/solitaire_search_worker.py",
+      "size": 985,
+      "sha256": "dca24b15b19b3af0ae300977bfd150037bacd24901b5448ab2f15f2579c3591a"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/ui/solitaire_window.py",
-      "size": 2040,
-      "sha256": "0c159c4354d34c782598fe97a8ad1309bc3f22ea74fa24afa18c3de9fde5d412"
+      "size": 30646,
+      "sha256": "924d22c537c431797c3af2367d64b0b347014b3893d3bf24c4d4a2a41001508b"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/theme.py",
@@ -702,19 +875,54 @@
       "sha256": "7ed1d8ad801ba58c8b741e4ad85e9393017d10618638a14224d54623ffbf033b"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/ui/tidy_master_board.py",
+      "size": 21579,
+      "sha256": "d0030f6c888697ca2f576e0fd7b111daa9254a1400b7a155d2ff422309ca3628"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/tidy_master_capture_controller.py",
+      "size": 14359,
+      "sha256": "56cf035291deb34d66ec5dcf0a07a277721ef67dee7aa8017b90e14e10609714"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/tidy_master_search_worker.py",
+      "size": 1348,
+      "sha256": "0b708c0837c6a0aeb65073f32c6ede8dec23e3be4d67696af218f74e653acad7"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/tidy_master_window.py",
+      "size": 37037,
+      "sha256": "d8f83b17d71127fea790a0f9095573c794b9960a0c698ed7e2ceddbfd7dd509e"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/ui/tile_crop_dialog.py",
       "size": 7970,
       "sha256": "02bfcb63e390f21d09e0e6b303bfdf5315d3433a3ecf098b40e3ee0ddfddfcdf"
     },
     {
+      "path": "pns/reconstructed/pns_minigamer/ui/water_sort_board.py",
+      "size": 11528,
+      "sha256": "048ba96665781a85bc1ad0df17d09f8916a0da805d4ac5bb74a42906fea8fa4f"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/water_sort_capture_controller.py",
+      "size": 16125,
+      "sha256": "e38c234db850b38da24ded4cc2545a26c71cf7d74d27ba9c8698b6c0aaa02155"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/water_sort_search_worker.py",
+      "size": 1050,
+      "sha256": "64ea3b678a2d47448374d1e2abd2619a27cbee39a3b2a7b2ec427dc9dc828a11"
+    },
+    {
       "path": "pns/reconstructed/pns_minigamer/ui/water_sort_window.py",
-      "size": 1833,
-      "sha256": "17a14bd2e4c85de4bc2db86c233671858fa3801de078057f651c31a3e3e7d917"
+      "size": 47378,
+      "sha256": "2de9128118100029f034871771dbfda614e8ab54bded7276beb240d4fdc00994"
     },
     {
       "path": "pns/reconstructed/pyproject.toml",
       "size": 546,
-      "sha256": "a3ff775ace600bc89824ff0153dd68441c24846da188c95cb2208d72e392e17b"
+      "sha256": "865fa3e3be23336ffd3ddcbea78a39c118a9c4b00e1de59ff503d83373c4ae5e"
     },
     {
       "path": "pns/reconstructed/requirements-case-tools.txt",
@@ -735,6 +943,56 @@
       "path": "pns/reconstructed/run-owner.cmd",
       "size": 311,
       "sha256": "ecc075b612dba7bb76bc9b841620307b6f364c9863718ef5eaed0231a9f51cb6"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round2_live_phase1.json",
+      "size": 143422,
+      "sha256": "3a91561a3ff80207df4fdf3bc29717e185b4d3230a5eaf8522f24d9576902fa0"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round2_live_phase2.json",
+      "size": 229667,
+      "sha256": "f10ced36bfb92d496b0c65a7992a33e4e3b8b06136ae9abe16bd77b0fb4054ec"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round2_live_phase3.json",
+      "size": 676472,
+      "sha256": "e3d404c5783484a6084acadde902f191281f06f3c8a112694d35056a2e0050f7"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round2_live_phase4.json",
+      "size": 916560,
+      "sha256": "cde3aadb431b18d920a8ed96980849f37d85ac63019b54d6aef3f6d46908d03d"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round2_live_phase5.json",
+      "size": 1442198,
+      "sha256": "f83c6744a6181c10a1ef6412fcab141b64d912511308444dd30eabc63b3e8dd9"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round2_live_phase6.json",
+      "size": 1955542,
+      "sha256": "61637c317817ef85f418c93b721f0dc8d3fdbe6c95479421bf2e437190ac2f40"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round3_live_phase1.json",
+      "size": 83215,
+      "sha256": "1f140e98d21b94b9754344ca1698e751e219b0adbf1096a5900c4f78ed59d563"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round3_live_phase2.json",
+      "size": 210864,
+      "sha256": "0f013794da4d67bf9f43a84b4c89adc2ae27b3449a5c101b8011dc26937d50c4"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round3_live_phase3.json",
+      "size": 458735,
+      "sha256": "d997b8353e0934465d026dcd0ffd80cce652445dfc3fa0eb70395bbdb2d3fe1a"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/apk_profile_round3_live_phase4.json",
+      "size": 1060050,
+      "sha256": "ba94f874fc4a85bc0dc2e5b9df7f70664bf22962d07a9adfd2d782063834b896"
     },
     {
       "path": "pns/reconstructed/tests/fixtures/block_stacker_actual_green31_128.json",
@@ -777,14 +1035,34 @@
       "sha256": "ec7584ed490b37104b3357905ed696c526ad67896a39fb0d3604800837a5bc80"
     },
     {
+      "path": "pns/reconstructed/tests/fixtures/block_stacker_confirmed310_after88.json",
+      "size": 19984,
+      "sha256": "fa13ce0fbed29b92f69b71ee5710bfd747150e1d2b931deb44cc2a3d1aa71f58"
+    },
+    {
       "path": "pns/reconstructed/tests/fixtures/block_stacker_confirmed310_inert_unlock.json",
       "size": 16868,
       "sha256": "276623e13537bfd24a15bfab684287550c5343f3f610d858b0160d18e93bfbce"
     },
     {
+      "path": "pns/reconstructed/tests/fixtures/block_stacker_confirmed346_adb_sequence.json",
+      "size": 17782,
+      "sha256": "631934a79658c4b2d55d290129e3cfa2cc95e74324128944b1cfd139584ada9b"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/block_stacker_confirmed356_exposed_donor.json",
+      "size": 21113,
+      "sha256": "827f9d0919295f257278b17fc01a9d5b7fab0d1cc482b212a26504800b13a48f"
+    },
+    {
       "path": "pns/reconstructed/tests/fixtures/block_stacker_confirmed35_red11.json",
       "size": 10399,
       "sha256": "14f895cd79892412a66f9759f3f61ded9e391e5f58098357d0805cdb73aecb9a"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/block_stacker_confirmed432_continuation.json",
+      "size": 11384,
+      "sha256": "deb631cc5dfaac4c69f208ea921a71313a588d16d5167d67231bb593e53863d5"
     },
     {
       "path": "pns/reconstructed/tests/fixtures/block_stacker_followup117.json",
@@ -795,6 +1073,21 @@
       "path": "pns/reconstructed/tests/fixtures/block_stacker_green15_video.json",
       "size": 13296,
       "sha256": "355f1b3687dbe7e8dcb50b705bd3850945529d7c1747d761b7ec2cee53220f34"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/block_stacker_new_round0_buffer18.json",
+      "size": 4961,
+      "sha256": "1a1351a9342c7c7769643b20f86733ff4e41ab0d156579c35ae7a969abf7f8f6"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/block_stacker_new_round18_confirmed.json",
+      "size": 126795,
+      "sha256": "a49fd89625d51bed56f55ed83eb3b77e208ab6afbf1171a59531263519071961"
+    },
+    {
+      "path": "pns/reconstructed/tests/fixtures/block_stacker_new_round21_confirmed.json",
+      "size": 11773,
+      "sha256": "4798718811fee56801e71a83f85dc94024f49b7ff17ec09fce7505beef1267c4"
     },
     {
       "path": "pns/reconstructed/tests/fixtures/block_stacker_pink12_active_blue_video.json",
@@ -838,13 +1131,18 @@
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker.py",
-      "size": 23042,
-      "sha256": "a03a34b8d2e8218d05880f077ea2adc68e2dc5b019b516ae09e80fea26a02391"
+      "size": 23114,
+      "sha256": "81471c78fe6082fe34506ca874307478ae6d79a898041735a6ee7a787e429e17"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_apk_rules.py",
+      "size": 14955,
+      "sha256": "6311bd2622ffe561b21ea073477643a3d03e9aea575d583be035d109364589b8"
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_capture.py",
-      "size": 25956,
-      "sha256": "01238b0ef38234974201d85726419dbeccf7b4392c14a2f3deec9128b48f2b78"
+      "size": 47504,
+      "sha256": "5db3fc25c843c0bfe118ac36d046b8d32b94207da9a1fa5b0ec3343b2cc8d260"
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_checkpoint.py",
@@ -852,9 +1150,34 @@
       "sha256": "595f4597f9cd0fdc374d910d3bc51c07b5c965e25a9ad7bca61141e7365c4d9c"
     },
     {
+      "path": "pns/reconstructed/tests/test_block_stacker_full_buffer.py",
+      "size": 9256,
+      "sha256": "25e2b28772ebfd8341e6f221855fe4ff9c739d7c328a33b701b7f8b2b0441891"
+    },
+    {
       "path": "pns/reconstructed/tests/test_block_stacker_inert_unlocks.py",
       "size": 5904,
       "sha256": "a487fd032edd0323962d1269d3bde3549444652695caa6869d4fe3e0387e0d25"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_input_geometry.py",
+      "size": 1590,
+      "sha256": "39f95c199959946a978e4337da03947181acc451365216576f05ecd9887702b2"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_live_rechecks.py",
+      "size": 4239,
+      "sha256": "d1b6c982d436ffb320d6b8735f321553d22409d6cb95e0ee2380a9136ee345ec"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_plan_cli.py",
+      "size": 7191,
+      "sha256": "0f2e0e9e1d9e9e3c15caba0a050396a30678cf897677c3a847cee3d7b410a85f"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_plan_guard.py",
+      "size": 11785,
+      "sha256": "7ae4ded5d4c2f23b3a6d6faa24bd53d8438c7732c13e819c1edef33f8f85f74d"
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_planner.py",
@@ -862,9 +1185,19 @@
       "sha256": "322af622ae750ed6d243e30d4873fdc4ff734f5af61f85e91c60df9fe5aff146"
     },
     {
+      "path": "pns/reconstructed/tests/test_block_stacker_planning_ui.py",
+      "size": 35608,
+      "sha256": "ec4d673c10a2ca371f682f7a2d6faa33bbbfe8aada29cf110969588468b1a1b5"
+    },
+    {
       "path": "pns/reconstructed/tests/test_block_stacker_score.py",
       "size": 2589,
       "sha256": "638196bcefc7d15907930acd608603c37c27e41f1dd279724077e8074a9ba237"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_score_evidence.py",
+      "size": 4127,
+      "sha256": "e4fff76104a966c67bb777087d31c9d10df684fe28bae373c4cac8a43a5d4579"
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_solver.py",
@@ -872,9 +1205,24 @@
       "sha256": "0bfa02f084451d15aae71d99567ad483d59d356ae1c478871d890d42f367d69c"
     },
     {
+      "path": "pns/reconstructed/tests/test_block_stacker_terminal_step.py",
+      "size": 7082,
+      "sha256": "2fe7312995a2c62a1e613d03c6d1df84f80644314bdaf5866211e32d32193b39"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_terminal_unlocks.py",
+      "size": 7470,
+      "sha256": "eef7bb9fa122274fac483634d6c439264a2813212d4b3ca4d721d7876b98fece"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_block_stacker_transport.py",
+      "size": 8494,
+      "sha256": "36253622f799c7bf1d3c3cbc7165c13a441bda26895d78633951b286368e1fcc"
+    },
+    {
       "path": "pns/reconstructed/tests/test_block_stacker_ui.py",
-      "size": 42258,
-      "sha256": "78fec8048044ed914eff824b4c05af49f548addc5a0a07715b978bfed5207e14"
+      "size": 47973,
+      "sha256": "6fdf879d46ddc1f542747baa6e6c4a952b3297a7c1586d1ef156494183ba83b5"
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_unlocks.py",
@@ -898,8 +1246,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_blockudoku_continuous.py",
-      "size": 13588,
-      "sha256": "09e81476c367a87fa64d0fcdca6c5943ed491aa6eb43386d82dfc92d10d3917a"
+      "size": 13918,
+      "sha256": "fc47367cee13f9a58141f995c272303feeb8a501aa9b35942cc503a0adbedb1d"
     },
     {
       "path": "pns/reconstructed/tests/test_blockudoku_stream.py",
@@ -912,19 +1260,79 @@
       "sha256": "0558f0e3293070cb221277133e7114dffccf4f0e5e5d78bc6198fecaed45e4a8"
     },
     {
+      "path": "pns/reconstructed/tests/test_case_apk_staging.py",
+      "size": 4084,
+      "sha256": "57c7def4ddb6ccd96ff2fd61400b7b0bd1c4bdce93423c483adcf5e41d4f2987"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_case_apk_text.py",
+      "size": 2719,
+      "sha256": "d8b8d71c2b5c6ab1146dc81ad82bd47091726640de08b8e3c1214c8c8b8d3f5e"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_case_capture_diagnostics.py",
+      "size": 3974,
+      "sha256": "40dd59b06a8fe510bd07bbe21add73a47d4e68f79192ffd71af80722c7e2f7df"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_case_reviewed_apk_queue.py",
+      "size": 1886,
+      "sha256": "078febb0e8ca73bd9426c77849f73235e13ec20a59f1f8977341d958f9e3d8d4"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_case_stacker_continuation.py",
+      "size": 19127,
+      "sha256": "a89ca09e1491a0feb33785e1b7f01f1b9f7b6f965d5243f9f1ff6dae822b140a"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_case_stacker_round_audit.py",
+      "size": 2686,
+      "sha256": "ec97b558b0a0d6b3f6417d558e206b7c343a9b3715f685f05cbe57a8c057e5a1"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_case_stacker_ui_calibration.py",
+      "size": 4178,
+      "sha256": "8c0fb990ac634600025244118338bb1c1d61996d8b69ffa7164127f0d437346f"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_case_unityfs_static.py",
+      "size": 1920,
+      "sha256": "c7f4a420808036b67d60baea5ae267b1ca160473ac6c44986fa55c7909fb6bd6"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_chief_collector.py",
+      "size": 67325,
+      "sha256": "a774b2761d61fa77585a242e1dd6c955fc91d9b1e5ed69b02875402b421748c2"
+    },
+    {
       "path": "pns/reconstructed/tests/test_config.py",
-      "size": 2071,
-      "sha256": "7034c34ee8e95414f6dc58d7410f1b59e377156172efc18e850ac2bcd02eb5d4"
+      "size": 3313,
+      "sha256": "912ba7af7c26f98fb39dfaeb1a80e21c792f6d0e043875e0f17465a0eb7bb3dc"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_gem_master.py",
+      "size": 14842,
+      "sha256": "a125cb959b35e9fdbcfd19e5b286d58d19af80654c9d960156ec42be0c5e7809"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_gem_master_capture_controller.py",
+      "size": 16246,
+      "sha256": "406f2a428d36af6d81116f85592ca98fe805a59da0aa756dd04bd40b25289ceb"
     },
     {
       "path": "pns/reconstructed/tests/test_gui_smoke.py",
-      "size": 9133,
-      "sha256": "03c71ba98c6ea89f8bba60e488ef5582ebd693eace3c29f6f1e075b3471d6c6a"
+      "size": 20508,
+      "sha256": "af70afbc4ee8228df4520fbead8269d5b27bcfa508a0bd5cf9c78d01b2061100"
     },
     {
       "path": "pns/reconstructed/tests/test_match3.py",
       "size": 1962,
       "sha256": "380ff70f5b09cadb216d635ac53a42d8691c99268513f79289d45af493816672"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_match3_live_ui.py",
+      "size": 27838,
+      "sha256": "ac1af7dd22df1aef66c1527aaeb9c48f5c13fa69c857fe7baadf6c4082c44afa"
     },
     {
       "path": "pns/reconstructed/tests/test_matching_capture.py",
@@ -933,13 +1341,18 @@
     },
     {
       "path": "pns/reconstructed/tests/test_matching_capture_controller.py",
-      "size": 5334,
-      "sha256": "a77bff149c4ac4c2a5a88a84599a389a10790e6cc8efb8ba15b0dc1a6efc66de"
+      "size": 28162,
+      "sha256": "e6765663edd4e58dc18549bffd53d791c5650950e3ada036dca42dae05d80a0e"
     },
     {
       "path": "pns/reconstructed/tests/test_matching_master.py",
       "size": 5272,
       "sha256": "f37daf6718d546349e80ffe0b199c30b4b893ef5c6e951c03661539c97f5afe9"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_matching_master_window.py",
+      "size": 32381,
+      "sha256": "ae1c3e4befa362bc725a9235d6a83e8e113d51605f439a36be89ac42cfc20194"
     },
     {
       "path": "pns/reconstructed/tests/test_puzzle_io.py",
@@ -948,8 +1361,13 @@
     },
     {
       "path": "pns/reconstructed/tests/test_solitaire.py",
-      "size": 2277,
-      "sha256": "25f61c538a0039648f8b76767f66085a28c91e33d4b72377bff18b314cc89fe1"
+      "size": 4865,
+      "sha256": "c7cf01626ff07e365bbd61970d91611643983dd20291124079af84b1e68ac841"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_solitaire_capture_controller.py",
+      "size": 23210,
+      "sha256": "bfc1e57177720efb818f05371e8d44fc4860ba3005e210ef0e4b9ad34bbdd2df"
     },
     {
       "path": "pns/reconstructed/tests/test_tetromino_adapters.py",
@@ -958,8 +1376,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_tetromino_capture_host.py",
-      "size": 3156,
-      "sha256": "6543f93b238627d607746c4bb39c50427f48298293e45e62486ecbf6e14dd364"
+      "size": 4920,
+      "sha256": "4779a98b2ddd63d380c0ed3e88ade0f11ecd67d7f05b400ff67c9dc5790ebee3"
     },
     {
       "path": "pns/reconstructed/tests/test_tetromino_events.py",
@@ -972,19 +1390,39 @@
       "sha256": "e368ec96bd8dfd0215bf96d019f33ec52ba0aa4f200fc2f628fd96221b5f96e2"
     },
     {
+      "path": "pns/reconstructed/tests/test_tidy_master.py",
+      "size": 9463,
+      "sha256": "5b90f87cea4208b4a63a265c6c5fb6d89c7e222cf889885562b37bbd92007e74"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_tidy_master_capture_controller.py",
+      "size": 26277,
+      "sha256": "dcc4baf0766bb8e32d02f9a8760e6995a79f86233f0932565aec613a859cf62a"
+    },
+    {
       "path": "pns/reconstructed/tests/test_tile_crop.py",
       "size": 2533,
       "sha256": "0dc153147114af8cf88f9ddeb668567f20f8323ad98480766ac243ada46f2440"
     },
     {
       "path": "pns/reconstructed/tests/test_traffic_json.py",
-      "size": 4481,
-      "sha256": "246561f7daeec68571b49a4e7ce99baf7085c9018724dedecbb7387ba4b89dae"
+      "size": 16710,
+      "sha256": "f53adf4853ba25c892a3248eadd4b32d3894c948a0d197a973e215093ca1f7f2"
     },
     {
       "path": "pns/reconstructed/tests/test_water_sort.py",
-      "size": 1492,
-      "sha256": "c10a52260e7523b2d956b581a3a1ebfa3b2467c6183d672083c6940cc8423ca9"
+      "size": 6553,
+      "sha256": "ad197953a23cab99540259921aff7120585646280e64a52abbe00e4b4d79651c"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_water_sort_capture_controller.py",
+      "size": 21595,
+      "sha256": "2aa93bbaf5f273482cc2217bb6fe4841d55f42ab89813fe9532cbbfe7d778956"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_water_sort_window.py",
+      "size": 20372,
+      "sha256": "425b5456bac7162ae5e486fb46fdc1ff7afe50e59361c7eb2e71cb27e52f2f96"
     },
     {
       "path": "pns/scripts/export-project.py",
@@ -997,9 +1435,9 @@
       "sha256": "26472acd9ae695214195821df2308176b7dedba2ad90445fe610f39c167e2c7c"
     },
     {
-      "path": "pns/START_HERE_RU.md",
-      "size": 5650,
-      "sha256": "93ea8f45db768a562bca881ce6bc2c047daaf34e59ce1177cab1197113984931"
+      "path": "pns/work/pns-minigamer-decompile/README.md",
+      "size": 505,
+      "sha256": "aef6cb621305830a5b87503cac1bbaf2baabddee211edf3262199fd25ac3cfae"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/artifacts/pyarmor-unpacked/PYZ.pyz_extracted/modules/hexa_sort/__init__.pyc.1shot.cdc.py",
@@ -1657,9 +2095,179 @@
       "sha256": "0c8239b7601cff3cfb832a2d5ce012b062a473b22096acda9283f59b6d539f74"
     },
     {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-104.md",
+      "size": 3130,
+      "sha256": "cc6572a5782e880b6f9b689ac6c15e8f0c705842d750db317fbcb59b033927d7"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-105.md",
+      "size": 2055,
+      "sha256": "d7f65a6c85fece5430477b9bd3e2eb1ce76cc62a337d583e1b95f18bef6ce59f"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-106.md",
+      "size": 2429,
+      "sha256": "2d8496e61f211eb6adb72b0ee25617ffcbd5a1a8e7f461cfd3a1cda4de96410e"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-107.md",
+      "size": 3333,
+      "sha256": "62e1d0acb5ecc173d4d9a20b8edec9a70a128f9c2deb7e97ebad8c7740550ecd"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-108.md",
+      "size": 3743,
+      "sha256": "bab95187d789b0a38bd2145e7d921a2dd38f43c5df7f498cc8515eabf01ca008"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-109.md",
+      "size": 4859,
+      "sha256": "76356144c6107f7bfb4e1c6a8cb9c81b9f6eb3ea30210e0591ba075ef23a7fd5"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-110.md",
+      "size": 3697,
+      "sha256": "f1d218967a5c50b9b158ce24d985ccc553879804c468dc3e703c7d1d6d2bdc34"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-111.md",
+      "size": 2572,
+      "sha256": "2d0d80ca9843766c1e0a3b216761b5b4397eaa29ec25183b383c30ce5752595e"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-112.md",
+      "size": 2298,
+      "sha256": "d49c5b79f1f62647be580c948b408465568e053ca5dff03ab76d1dcd80cc3cfe"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-113.md",
+      "size": 3080,
+      "sha256": "fddb2e7be1b733971a554c67a8df4e03f6e97b7dba72c1157a4c7027f0f8918e"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-114.md",
+      "size": 3411,
+      "sha256": "b51ec1dcc998e377401f261f473581983bacdd8605d3f72cb248b1c0cba6fe58"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-115.md",
+      "size": 4137,
+      "sha256": "f5cfeab076927d11e9d7a7f8bd34815a1d4683c3f037f61ba873ec26184674af"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-116.md",
+      "size": 3117,
+      "sha256": "8241265ddb932b6188efa280ebe27b057076b48a1fa9c2d25495007f5b06e209"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-117.md",
+      "size": 2265,
+      "sha256": "31e5b1cfc746fdf298aaafeda5d64a5c2305fdfd7945f00999bc162b19e1db7d"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-118.md",
+      "size": 1710,
+      "sha256": "007dd10a85748d7e306221876787f08880fc6f173033284d60378a380d39300c"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-119.md",
+      "size": 1440,
+      "sha256": "592af9d5c1be43a1cbf15e33341b013078185656db2616849d49a5ac02d1419d"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-120.md",
+      "size": 1767,
+      "sha256": "40c4c711ec0863ba1e886ca067a7a825e9aa553638449ef23cf68d94d60cd781"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-121.md",
+      "size": 2504,
+      "sha256": "3774acf0a6d695b6d0483a9f74b9cf00426957a244dbe6fa88998649a6eb8bcf"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-122.md",
+      "size": 5205,
+      "sha256": "5c9fa21b37361f153be25fe85cd95305bbc21e79088c05d2af62335467190e4f"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-123.md",
+      "size": 2170,
+      "sha256": "69cb28c837e5b22b367088fd78c5da4c1b489e0363758242acd374a59265f859"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-124.md",
+      "size": 4046,
+      "sha256": "2b5635ed04e4fae1e88929a3f22d443d3dc4157d3614032879c346c7bf7eadcb"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-125.md",
+      "size": 5400,
+      "sha256": "b9939e5501925aa54acf8432ca58af8649440836b923d96c2c6f741064242870"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-126.md",
+      "size": 3928,
+      "sha256": "b1caf779eb4db05f680c9b6b7a8560b819d188a9c15046c28a7ffd663327c828"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-127.md",
+      "size": 5450,
+      "sha256": "bb08316e8ace13066ab21892050cac745e6377b2a7a8de103f39472516fd7eed"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-128.md",
+      "size": 5374,
+      "sha256": "bd47ca4cc2ad40f36edeab1efb66a6c6d87d469526d12a519802eca8b47bcd7c"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-129.md",
+      "size": 7127,
+      "sha256": "2aa8483cff40ee4870cfd67d7f6175f2adea96247fd7933fc306f6e135d54768"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-130.md",
+      "size": 5966,
+      "sha256": "ea1867a4d293fa4d82239bdc227372d03325fa71794921a7bec17d5b8ce12ad7"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-131.md",
+      "size": 14944,
+      "sha256": "9d5b6d6bf40dacb149e842a7115e0427cefaec1b336aa228bd5cf2fe752417f4"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-132.md",
+      "size": 6665,
+      "sha256": "2b5c1e4a7af9dc715888e6723d13d92c3e42251529d6a91046a31d2767698601"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-133.md",
+      "size": 8082,
+      "sha256": "a53d04a0cfcc7d4c255709e9c67198f3a37a9ada4f8b907c35c6075246d84493"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-134.md",
+      "size": 7602,
+      "sha256": "4e5b7065568f51ff69c6c08e5ee0dfae3a32d9e4af5cad6d41abc33e74b4c4b7"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-135.md",
+      "size": 9803,
+      "sha256": "0e0a9caff6ce11ee015e4662ce86857722a4b484c1ca36e72965f7d531342fff"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-136.md",
+      "size": 6510,
+      "sha256": "c3764ca3e30d7a3c86e4e8ccb69a4c3cd0fa713a99b2111fcb9d9d6633092503"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/evidence/E-137.md",
+      "size": 6995,
+      "sha256": "83b44918b78961a76bdad85dbe9c988d6d6e2d1ecc161bcd21fe9cc76053a6a4"
+    },
+    {
       "path": "pns/work/pns-minigamer-decompile/evidence/INDEX.md",
-      "size": 12576,
-      "sha256": "485bfe3d99568da6bfd843361f372fcfc9e26ee315d2261f67fe6d9882117c54"
+      "size": 20771,
+      "sha256": "da5f762c72c0b118a6446e0525608371f549b7a7b814ce6d17a0d4ddcf075574"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/field-journal/2026-11-22_block-stacker-binary-header.md",
@@ -1675,6 +2283,11 @@
       "path": "pns/work/pns-minigamer-decompile/field-journal/_index.md",
       "size": 270,
       "sha256": "453196f907478fa41f1a25ef5927d8a32a5eb04eb0e7eec8b13c4f4a3f38878d"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/TRANSFER_STATE.md",
+      "size": 103578,
+      "sha256": "8e23d9478646dcba38c91d98900f2bfc5974381e0378a5d722c0dd3f34f2cfc7"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/block-stacker-active-donor-continuation.json",
@@ -2070,6 +2683,11 @@
       "path": "pns/work/pns-minigamer-decompile/notes/block-stacker310-space-candidate.json",
       "size": 202238,
       "sha256": "375c6631cb7a893d99378ae13cafb39e8188164a4f1a9a899c8ca6bcc5473504"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/collector-comparison-board-20261207.json",
+      "size": 4644,
+      "sha256": "3f34c1b6f68d653c6d00d46323dd166cb6a2898a22b4b6df2fb3fdb2b94db3ec"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/matching-capture-lifecycle-fix.json",
@@ -2852,14 +3470,34 @@
       "sha256": "5dcfc88fa543dc1d3bb307d62370954de8ba1a5c9b7ce0ce4b5a66613844f82d"
     },
     {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/adb_stacker_finish.py",
+      "size": 6090,
+      "sha256": "158df808a71b5f57794b4ba869a3ca6a4278726039c313a8416762603e4efc17"
+    },
+    {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/adb_stacker_step.py",
-      "size": 6244,
-      "sha256": "6c1e561219557784e4fe47bdaf69a8779cc8226639f17b781d34caa76a28210a"
+      "size": 15636,
+      "sha256": "b5eba485052c6863377bf2d0e57580d592e6c536a565f4fbb545507e4f6bfc46"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/audit_apk_live_checkpoints.py",
+      "size": 4947,
+      "sha256": "0faac6c669cc44c0cebac1cd32dfd005c54a0b971c26c7303cd5d264869a065a"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/audit_apk_rules_recovery.py",
+      "size": 7914,
+      "sha256": "34ce1881445061143e18dbeff464c55a992cf44692059d5b2dcf27c13dce479a"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/audit_round2_buffer.py",
+      "size": 4857,
+      "sha256": "f9553917a8e260d536e69afec21f6fb9cf73ccca9ef45d8da36414358eb84ee1"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/capture_stacker_once.py",
-      "size": 8991,
-      "sha256": "bb5192add81e8bf90f40c6e889a57a0549a70eb93e6de906675e3e91b8ec3f21"
+      "size": 10950,
+      "sha256": "bf13d86baa27239011e349e0334118c99d7535b5270f1285f7d457a5e07e155a"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/card_master_merge_logic-win64.c",
@@ -2875,6 +3513,16 @@
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/case_machine.py",
       "size": 1907,
       "sha256": "6a5a7214630d57ea96719108fc312053c8bce5f0586d41b72919c0b8293e2d78"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/diagnose_collector_headers.py",
+      "size": 8673,
+      "sha256": "4272a7793b4dcd5dfe4e09f12afed6e829434199d54f4e4ac0632448f9aed473"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/extract_apk_cardmaster_text.py",
+      "size": 4059,
+      "sha256": "9907bddb46726cddbe0edbfec16feb140d5cfad37c0631fb40a82ecf35e91e6b"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/green31-confirmed-app-tests.txt",
@@ -2978,8 +3626,8 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/plan_guarded_stacker.py",
-      "size": 5173,
-      "sha256": "f4c93be71f8985b71f2bac36f907c5e5dd01ff2b31959d279cbff16b5edc057b"
+      "size": 20824,
+      "sha256": "af67646a04c3bd5028781bc1ff7276a6ff98c2e144c4770bb076cca0df7d0842"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/post-queue-app-tests.txt",
@@ -3012,6 +3660,11 @@
       "sha256": "e8d1e3c2e932603020692f43f2174e25c1e666e82992efdfc87a7c91e04a1953"
     },
     {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/probe_exposed_donor_policy.py",
+      "size": 3609,
+      "sha256": "1d2f8deaf9229358eac04f38dd79a512e6ed1d8db03b759cf3ebc00be4b108ca"
+    },
+    {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/probe_inert_unlock299.py",
       "size": 3410,
       "sha256": "ef3f2197f05a5c0136d68bd8aea106f1fee43e66531c551fcadf857cf18a5c13"
@@ -3038,8 +3691,13 @@
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/refresh_stacker.py",
-      "size": 4033,
-      "sha256": "237831dd1001bee0e3cee07c78342257dc638b92f8b45860062cd575c88938d0"
+      "size": 5747,
+      "sha256": "fc00a05dcfcd5de069422ed42e552ce2cc5d3cfda6c88c63f3435bf09dc1ce95"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/restart_collector_monitor.py",
+      "size": 8248,
+      "sha256": "3e9e06de7d1ca9fb27a884433f44b85174b7f1a34417879b592b3ff8924f330c"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/resume163-20261125-app-tests.txt",
@@ -3082,6 +3740,16 @@
       "sha256": "0d7c6b621f703bdab5ccde14a3e7ed1aa99030a1ad29ccc357781348e502816e"
     },
     {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/run_reviewed_apk_queue.py",
+      "size": 6284,
+      "sha256": "6d401483dc27e17adb5387ef9ecb51fcd03817382e1c2744d18b53666129cbed"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/scan_installed_unity_bundles.py",
+      "size": 5416,
+      "sha256": "a23e4fa9198115d4fa22aefda6593682a69834603e0136796c60c60b4b18ca38"
+    },
+    {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/score-msabi.c",
       "size": 119020,
       "sha256": "ea02620b586927cf0c19d579b2d18554df4320b60de90bcbbb034505d1adb342"
@@ -3097,6 +3765,16 @@
       "sha256": "a91f9a65df00ab125403fb9e125b545d4d416421e7a80dec61b701eaa9151d47"
     },
     {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/solver_recovery_reviewed_pair01.py",
+      "size": 2717,
+      "sha256": "3acfb2fdeb23c1372f374185f3d31e5af31122c3ff3ca089d92efa0877da5b94"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/stage_installed_game_apks.py",
+      "size": 5139,
+      "sha256": "3f6180a181e4bedadfed2b1cff0ae981d1667e4082f3fc000b3d1c9565405b24"
+    },
+    {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/traffic3-app-tests.txt",
       "size": 485,
       "sha256": "0d999e17a30a490d250b9feeec2e82162433470647a03b8a7b7e573a270cf39e"
@@ -3105,6 +3783,11 @@
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/traffic4-app-tests.txt",
       "size": 490,
       "sha256": "fb06d4fdcdf9e501ca0ac8f46e5df87c2bc6fbdeba5d95ec20305a70907311bf"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/unityfs_static_reader.py",
+      "size": 5879,
+      "sha256": "0fb31e2eb0b5f02278bb72c4a5ea96977cd4c8eb6f4d160a48f965a57f3b2489"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/notes/native-analysis/verify_adb243_to299.py",
@@ -3212,16 +3895,6 @@
       "sha256": "89622bc5a505eb99bffd50ee6ae6785492460056732ac11454c288c4bc3a9bf3"
     },
     {
-      "path": "pns/work/pns-minigamer-decompile/notes/TRANSFER_STATE.md",
-      "size": 5323,
-      "sha256": "4beb082c709548ac3514f02632e87034dd775a36e674027c6a29a18e487e775e"
-    },
-    {
-      "path": "pns/work/pns-minigamer-decompile/README.md",
-      "size": 505,
-      "sha256": "aef6cb621305830a5b87503cac1bbaf2baabddee211edf3262199fd25ac3cfae"
-    },
-    {
       "path": "pns/work/pns-minigamer-decompile/report/2026-11-21_reverse-block-stacker-scheduler-report.md",
       "size": 11523,
       "sha256": "97ac449b60989266cc8a0c815d3d280f3c479af9e50860753f72b879a97de675"
@@ -3240,6 +3913,56 @@
       "path": "pns/work/pns-minigamer-decompile/report/2026-11-25_reverse-block-stacker-continuation-report.md",
       "size": 19383,
       "sha256": "058dda4b76cdd8c6184f2fcd24a4f6f14ab4365101853c0a1fd200fc1d1bf1a1"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-26_block-stacker-continuation.md",
+      "size": 6341,
+      "sha256": "7b0f342e520c881f85eab956fe817f596c7fbe7ebc17e7fe43ebf219632805c0"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-26_block-stacker-full-buffer.md",
+      "size": 5995,
+      "sha256": "b72ae8ae4d6eb03dbd8b39c8519def8b3663a68f6c8ee0e73798ab0dc0dd1413"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-26_block-stacker-transport.md",
+      "size": 6908,
+      "sha256": "dc04a06c8977a74b9bdfd1b71198d246743ccb5daf29682836cd05200fa029f5"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-27_block-stacker-apk-rules.md",
+      "size": 13698,
+      "sha256": "5ed3e3eb79d6a57fbbb7c4297aec8e844ca57fc100cd2479e99387ad0007a519"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-27_reverse-block-stacker-win-report.md",
+      "size": 10555,
+      "sha256": "7b333f04e1c364bce89fd83322bd18cdcfd560755b3f54215f14d427530249cd"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-28_block-stacker-level12-validation.md",
+      "size": 10383,
+      "sha256": "a644c4757e8a1a075403b70f9407e606aa70fcfbb2b75e9dc3d52b8ec1e5f03c"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-28_block-stacker-route-domain.md",
+      "size": 5648,
+      "sha256": "da8502ff30dd1fc9827676da8e33888671301440081cea1e5556b880cb7465c5"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-11-29_block-stacker-first-cell-search.md",
+      "size": 3980,
+      "sha256": "4ea4599e80f2eeb683f0b65bf64175cf16b76c32a4125aeaf723e89475a88106"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-12-05_chief-collector-offline.md",
+      "size": 5976,
+      "sha256": "e6a867a972ab8133468f5bb96bab0c5b16c7f42b1a543ab385847815be872049"
+    },
+    {
+      "path": "pns/work/pns-minigamer-decompile/report/2026-12-06_chief-collector-field-updates.md",
+      "size": 3414,
+      "sha256": "c66b0aee5b2ced1965652bc2239fb1befee5854a2c8936a66890875acfc323c8"
     },
     {
       "path": "pns/work/pns-minigamer-decompile/report/block-stacker-bounded-planner.md",
@@ -3392,39 +4115,24 @@
       "sha256": "2d8433705bc91ec57e9d27ca6ee57ea39d26a89e6e7b3434aacb6df58be617dc"
     },
     {
-      "path": "README.md",
-      "size": 3377,
-      "sha256": "a8df163180be2f719dfca68730f82522b7bf3c5cb7e2fe6766ed5e8b0ae74db6"
+      "path": "skills/CONTRIBUTING.md",
+      "size": 20884,
+      "sha256": "06d769624b261ae54e5dfd3eb72b38d64c021ad0dffebaa94ac46777abbd8ef9"
     },
     {
-      "path": "README_AI.md",
-      "size": 29431,
-      "sha256": "f0e2ad824234b3eb89196b3b202fbb075b5e006801443d22e4e8dd3a9be8d4c8"
+      "path": "skills/INDEX.md",
+      "size": 11509,
+      "sha256": "c1e6c64b891fa8cb306b892adbc8853d4fe3fa32850eebd319202a152ed1bf3d"
     },
     {
-      "path": "README_UPSTREAM.md",
-      "size": 16111,
-      "sha256": "901928f1cf058e43c8bc38586a21681bc301589e24e744f114d49859b2934910"
+      "path": "skills/MASTER-ROUTING.md",
+      "size": 7435,
+      "sha256": "d765ac894e6e03cf83bcdbc5506ad96679096f5adb7f13f164aa07ab6c6f39f1"
     },
     {
-      "path": "README_zh.md",
-      "size": 15043,
-      "sha256": "db35b6e74c2a0ee2288f8985c89b7005e42725b626a3eb7b46d8d648e9be374b"
-    },
-    {
-      "path": "RULES.md",
-      "size": 27074,
-      "sha256": "83132f6a77ac86949b4927c7794c3439a0c1fc325be9f40a68ef85c6da427918"
-    },
-    {
-      "path": "RULES_zh.md",
-      "size": 37302,
-      "sha256": "896e86d5c04356de18380c88bbcaba399b705a5c13edbdf5a9b852c4e9277e8f"
-    },
-    {
-      "path": "SECURITY.md",
-      "size": 2244,
-      "sha256": "54ebc7fa56a3e425fc2d7ba76e37c4a16534cc4b3f0eb962b2dcb428f6d21315"
+      "path": "skills/api-security/SKILL.md",
+      "size": 5846,
+      "sha256": "ba41791abf3b05daac8726acbba996445be30cf718a756cd8fb99cb27d9861e9"
     },
     {
       "path": "skills/api-security/references/jwt-oauth-testing.md",
@@ -3435,11 +4143,6 @@
       "path": "skills/api-security/references/rest-graphql-testing.md",
       "size": 3296,
       "sha256": "0bb12f409e74104f89f96f53c57ca246677c447fe33e7ff887f0bae6dba8f7ea"
-    },
-    {
-      "path": "skills/api-security/SKILL.md",
-      "size": 5846,
-      "sha256": "ba41791abf3b05daac8726acbba996445be30cf718a756cd8fb99cb27d9861e9"
     },
     {
       "path": "skills/apk-reverse/references/android-advanced.md",
@@ -3497,6 +4200,11 @@
       "sha256": "6f403d76bc080ef136962ef09b36576467f8041ca4ef441ff9417b210f6c2bb7"
     },
     {
+      "path": "skills/attack-chain/SKILL.md",
+      "size": 18586,
+      "sha256": "96c94609fdd5c7d9ce552128db50316ca800ba27c202e6619380cd6494a09d37"
+    },
+    {
       "path": "skills/attack-chain/references/attack-playbooks.md",
       "size": 3674,
       "sha256": "0b9e70f95716ad170df35de90e00bee91b467cff8f07bdbaafe5d65dc7368f7a"
@@ -3507,9 +4215,9 @@
       "sha256": "9a411e2f1037670cf1c3efd5ab2bb608265092d54be296effa7e0dc23bdab7e5"
     },
     {
-      "path": "skills/attack-chain/SKILL.md",
-      "size": 18586,
-      "sha256": "96c94609fdd5c7d9ce552128db50316ca800ba27c202e6619380cd6494a09d37"
+      "path": "skills/binary-diff/SKILL.md",
+      "size": 11605,
+      "sha256": "62254d63c40bfb15f00d3a30821714657f6742e4e787d8e6ef8a7e98e2a950f6"
     },
     {
       "path": "skills/binary-diff/references/prompt-template.md",
@@ -3517,9 +4225,9 @@
       "sha256": "dd53b5a19b0722983332a88422528f4820c33aa05fce0fdfe168b05586f8ba2c"
     },
     {
-      "path": "skills/binary-diff/SKILL.md",
-      "size": 11605,
-      "sha256": "62254d63c40bfb15f00d3a30821714657f6742e4e787d8e6ef8a7e98e2a950f6"
+      "path": "skills/binary-ninja-reverse/SKILL.md",
+      "size": 3423,
+      "sha256": "257823a0e25b902ee35b8d0760bb20767af761ebbb6a8ab2e8af4b873773845c"
     },
     {
       "path": "skills/binary-ninja-reverse/agents/openai.yaml",
@@ -3527,9 +4235,9 @@
       "sha256": "67e23524d2c9458cfa5dbacd401cef2d22a0225891342f2c6dc4d58521b73d40"
     },
     {
-      "path": "skills/binary-ninja-reverse/SKILL.md",
-      "size": 3423,
-      "sha256": "257823a0e25b902ee35b8d0760bb20767af761ebbb6a8ab2e8af4b873773845c"
+      "path": "skills/browser-automation/SKILL.md",
+      "size": 7537,
+      "sha256": "c19a9293ea15be66cab95ef2f3e622d5becda2bb752b8101610f5feee260fba3"
     },
     {
       "path": "skills/browser-automation/references/playwright-cheatsheet.md",
@@ -3542,9 +4250,9 @@
       "sha256": "9ba1cff076abec8f7dcad558cf19fa2b281f419e51b026304bff95fbfecbef79"
     },
     {
-      "path": "skills/browser-automation/SKILL.md",
-      "size": 7537,
-      "sha256": "c19a9293ea15be66cab95ef2f3e622d5becda2bb752b8101610f5feee260fba3"
+      "path": "skills/browser-extension-reverse/SKILL.md",
+      "size": 2008,
+      "sha256": "908c0bbcd53cdda04bcfd49cc610d049fdf58f0d9c9b70b65415e1f6730bc565"
     },
     {
       "path": "skills/browser-extension-reverse/references/extension-analysis.md",
@@ -3552,19 +4260,14 @@
       "sha256": "de083cc52478d265cbc19462a67c17ae7932d561dce345158bc97eddc3c2b8b5"
     },
     {
-      "path": "skills/browser-extension-reverse/SKILL.md",
-      "size": 2008,
-      "sha256": "908c0bbcd53cdda04bcfd49cc610d049fdf58f0d9c9b70b65415e1f6730bc565"
+      "path": "skills/case-review/SKILL.md",
+      "size": 6881,
+      "sha256": "da9ca51e03f1b1fe3728e74cf97515c1c51b21ed96a98b834d6b3c35558a3b58"
     },
     {
       "path": "skills/case-review/scripts/review_case.py",
       "size": 20559,
       "sha256": "aace3fad8514ef24aa1f1a99fed83d58eb531f8e876051b36f284e7d3704158d"
-    },
-    {
-      "path": "skills/case-review/SKILL.md",
-      "size": 6881,
-      "sha256": "da9ca51e03f1b1fe3728e74cf97515c1c51b21ed96a98b834d6b3c35558a3b58"
     },
     {
       "path": "skills/case-review/tests/test_review_case.py",
@@ -3577,14 +4280,14 @@
       "sha256": "6fbaccfecc6c13e617c7916a8c923b75b7c9f38acdade1d071323bde272df8a8"
     },
     {
-      "path": "skills/code-audit/references/sast-review-checklist.md",
-      "size": 312,
-      "sha256": "3d603986a782f6ebdcb899d32bce2e668d06c19745df7a45e8fa5ccee6cf7d09"
-    },
-    {
       "path": "skills/code-audit/SKILL.md",
       "size": 2221,
       "sha256": "122dafd8682807da6ea11c81be18cc5f02afad65d306cd7aee117191e6a3ca0b"
+    },
+    {
+      "path": "skills/code-audit/references/sast-review-checklist.md",
+      "size": 312,
+      "sha256": "3d603986a782f6ebdcb899d32bce2e668d06c19745df7a45e8fa5ccee6cf7d09"
     },
     {
       "path": "skills/config/routing.json",
@@ -3592,9 +4295,9 @@
       "sha256": "8a5795f38003958e17038ea7bc28970cf478eabefb363c0be517915f0ef7b815"
     },
     {
-      "path": "skills/CONTRIBUTING.md",
-      "size": 20884,
-      "sha256": "06d769624b261ae54e5dfd3eb72b38d64c021ad0dffebaa94ac46777abbd8ef9"
+      "path": "skills/database-security/SKILL.md",
+      "size": 1525,
+      "sha256": "b052ce09f400b8ea1fc4898d2c1c0e6c52ac5429d5ccd11518a057ce2ebf086a"
     },
     {
       "path": "skills/database-security/references/db-misconfig-checklist.md",
@@ -3602,19 +4305,19 @@
       "sha256": "02d2ed1d19c906986c0860cb9830fa5642a686b0f0961363967e7d3c0ea8175b"
     },
     {
-      "path": "skills/database-security/SKILL.md",
-      "size": 1525,
-      "sha256": "b052ce09f400b8ea1fc4898d2c1c0e6c52ac5429d5ccd11518a057ce2ebf086a"
+      "path": "skills/diagram-generator/README.md",
+      "size": 173,
+      "sha256": "924b8e28ea766fae7a52ff0d7084e1188c545fd63d404663d2e47ba96782d19f"
+    },
+    {
+      "path": "skills/diagram-generator/SKILL.md",
+      "size": 9806,
+      "sha256": "ed02e5d9f08db6c8648d8311bab7a45af14751b5e594a9b37240878dd72de0c7"
     },
     {
       "path": "skills/diagram-generator/agents/openai.yaml",
       "size": 137,
       "sha256": "1b519dce887d18aa8524ca568cbf64ae84c236ea568ae7c3e2cb353e6512ac7a"
-    },
-    {
-      "path": "skills/diagram-generator/README.md",
-      "size": 173,
-      "sha256": "924b8e28ea766fae7a52ff0d7084e1188c545fd63d404663d2e47ba96782d19f"
     },
     {
       "path": "skills/diagram-generator/references/diagram-patterns.md",
@@ -3632,9 +4335,9 @@
       "sha256": "f3a2eee8b9f0f811ba0ee1026449ea563333fdd006554271cb9c83338c15c730"
     },
     {
-      "path": "skills/diagram-generator/SKILL.md",
-      "size": 9806,
-      "sha256": "ed02e5d9f08db6c8648d8311bab7a45af14751b5e594a9b37240878dd72de0c7"
+      "path": "skills/digital-forensics/SKILL.md",
+      "size": 2138,
+      "sha256": "e07f637660fc59b2ddb6ebe3c4f8e0c9f6df9ed16990ed81d5f5e8212837dd0d"
     },
     {
       "path": "skills/digital-forensics/references/forensics-triage.md",
@@ -3642,9 +4345,9 @@
       "sha256": "a426cc4c063b9a670c9f4bfb9391c9eaf5f3408c559aebcce57b6fc094afedc7"
     },
     {
-      "path": "skills/digital-forensics/SKILL.md",
-      "size": 2138,
-      "sha256": "e07f637660fc59b2ddb6ebe3c4f8e0c9f6df9ed16990ed81d5f5e8212837dd0d"
+      "path": "skills/docs-generator/SKILL.md",
+      "size": 8261,
+      "sha256": "1ceb99a41426a91e69521a6232d44691f4cb299b0e1bda2390ef48a3a047db85"
     },
     {
       "path": "skills/docs-generator/references/security-report-templates.md",
@@ -3662,9 +4365,9 @@
       "sha256": "7a9f3c6de3e53d8c403d6728285402d1d7dd7b0239f91a915298bbf2bd6856a7"
     },
     {
-      "path": "skills/docs-generator/SKILL.md",
-      "size": 8261,
-      "sha256": "1ceb99a41426a91e69521a6232d44691f4cb299b0e1bda2390ef48a3a047db85"
+      "path": "skills/dotnet-reverse/SKILL.md",
+      "size": 9567,
+      "sha256": "12154b4dd685e9fa4cf3c1912e1582cfaa1a2996dce95fee4c563a2d6c120dd7"
     },
     {
       "path": "skills/dotnet-reverse/references/common-workflow.md",
@@ -3682,9 +4385,9 @@
       "sha256": "085a7627bddd3ec074c9bd8884a3779f3f37749aeee26cf79dd56d53d719ba67"
     },
     {
-      "path": "skills/dotnet-reverse/SKILL.md",
-      "size": 9567,
-      "sha256": "12154b4dd685e9fa4cf3c1912e1582cfaa1a2996dce95fee4c563a2d6c120dd7"
+      "path": "skills/edr-bypass-re/SKILL.md",
+      "size": 9445,
+      "sha256": "aec103f818c88937aa360246d76eaa261b96e3e83464eb7f86f96bd8aa04cdb5"
     },
     {
       "path": "skills/edr-bypass-re/references/hook-survey.md",
@@ -3702,19 +4405,14 @@
       "sha256": "96b9d4576ac05f66d3f5bb9b6033c7017c6038d431fe4ba45d9ab67622c27d3c"
     },
     {
-      "path": "skills/edr-bypass-re/SKILL.md",
-      "size": 9445,
-      "sha256": "aec103f818c88937aa360246d76eaa261b96e3e83464eb7f86f96bd8aa04cdb5"
+      "path": "skills/email-security/SKILL.md",
+      "size": 1573,
+      "sha256": "fb881515775900b21a6d1266b20d60a21bfe992279a6bf8c4411a71e1a9efa63"
     },
     {
       "path": "skills/email-security/references/email-auth-checklist.md",
       "size": 211,
       "sha256": "6a48fdb41311ad9caff4d234aba7a89ffcaa4497614d21dba0974b258b742ee5"
-    },
-    {
-      "path": "skills/email-security/SKILL.md",
-      "size": 1573,
-      "sha256": "fb881515775900b21a6d1266b20d60a21bfe992279a6bf8c4411a71e1a9efa63"
     },
     {
       "path": "skills/field-journal/2026-05-15-cellular-pro-mumu-ksad-fragment-fix.md",
@@ -3822,6 +4520,11 @@
       "sha256": "b4d596aac3987837befd36b88f6419e3a256483e0ec3492827d538d310f0d4dd"
     },
     {
+      "path": "skills/field-journal/CONTRIBUTE-BACK.md",
+      "size": 5438,
+      "sha256": "8ee66b7e3ac60de91a7f5939fa615787f2ba93395064b0522027490c79bf3ca1"
+    },
+    {
       "path": "skills/field-journal/_index.md",
       "size": 6275,
       "sha256": "2d92e47620b0bebc51875ac29061569a17bd97c24abf75801619e3c5e5b4d8da"
@@ -3835,11 +4538,6 @@
       "path": "skills/field-journal/anonymization.md",
       "size": 6771,
       "sha256": "903ad79fcce58db34611bd36b63258dadddf7c22f7577fdea72a4d287a24a0ef"
-    },
-    {
-      "path": "skills/field-journal/CONTRIBUTE-BACK.md",
-      "size": 5438,
-      "sha256": "8ee66b7e3ac60de91a7f5939fa615787f2ba93395064b0522027490c79bf3ca1"
     },
     {
       "path": "skills/field-journal/precedent-auth.md",
@@ -3957,14 +4655,14 @@
       "sha256": "218610a581207c91d49b4cfb8280ae0b4fb8c1e33fa945b87f9c679e0daac61b"
     },
     {
-      "path": "skills/ghidra-reverse/references/ghidra-cheatsheet.md",
-      "size": 353,
-      "sha256": "bd6fb357f9441f3657dff868d9b9a58db7d9f47d7220e5f8839e4c67276cdd1a"
-    },
-    {
       "path": "skills/ghidra-reverse/SKILL.md",
       "size": 2562,
       "sha256": "f71acac4668b0320ce9f9768bb7cacc200b75140f1bab051982c8c5c3d3869b7"
+    },
+    {
+      "path": "skills/ghidra-reverse/references/ghidra-cheatsheet.md",
+      "size": 353,
+      "sha256": "bd6fb357f9441f3657dff868d9b9a58db7d9f47d7220e5f8839e4c67276cdd1a"
     },
     {
       "path": "skills/go-rust-reverse/references/go-rust-notes.md",
@@ -4030,11 +4728,6 @@
       "path": "skills/identity-federation/references/sso-flow-checklist.md",
       "size": 238,
       "sha256": "33c61fe6b7bde7aae5ab60c11b2132d71dd5dcaec060ea0111b3f121a7542b73"
-    },
-    {
-      "path": "skills/INDEX.md",
-      "size": 11509,
-      "sha256": "c1e6c64b891fa8cb306b892adbc8853d4fe3fa32850eebd319202a152ed1bf3d"
     },
     {
       "path": "skills/js-reverse/references/ast-deobfuscation.md",
@@ -4137,11 +4830,6 @@
       "sha256": "5369e6177e14518b8752696028fe869baa1b8ae96dbc7dc7d88b65a6ac4a1a76"
     },
     {
-      "path": "skills/MASTER-ROUTING.md",
-      "size": 7435,
-      "sha256": "d765ac894e6e03cf83bcdbc5506ad96679096f5adb7f13f164aa07ab6c6f39f1"
-    },
-    {
       "path": "skills/mobile-reverse/references/anti-detection-bypass.md",
       "size": 5579,
       "sha256": "41cc64e54cad6f920ddbf6f88c98da4bc6d0bad2989f6c78f08dc4d3b82a03c2"
@@ -4157,6 +4845,16 @@
       "sha256": "737b28e598257713677404613c55af5fd2def40caa3bd101d3328d14e6b1a62d"
     },
     {
+      "path": "skills/ops/IDENTITY.md",
+      "size": 2742,
+      "sha256": "b52a9980a076d01a16bd5f71e9d0cfc2be016b435274b7c38c4ebe97b7b29e46"
+    },
+    {
+      "path": "skills/ops/README.md",
+      "size": 1359,
+      "sha256": "ee4917b76c75d85a7592c1f13b732a0bd3eeee0afd10ec833b69822e1acea931"
+    },
+    {
       "path": "skills/ops/analysis-blindspot-cookbook.md",
       "size": 4154,
       "sha256": "9f2f1eec0c82d07687191b10861293d836f69583139252cf755fff88dc87d334"
@@ -4170,16 +4868,6 @@
       "path": "skills/ops/evidence-finding-path.md",
       "size": 4376,
       "sha256": "8a4eb04acc865605409f284c2f476b3a07676739fc263b57e7b6c7c9e0c4017a"
-    },
-    {
-      "path": "skills/ops/IDENTITY.md",
-      "size": 2742,
-      "sha256": "b52a9980a076d01a16bd5f71e9d0cfc2be016b435274b7c38c4ebe97b7b29e46"
-    },
-    {
-      "path": "skills/ops/README.md",
-      "size": 1359,
-      "sha256": "ee4917b76c75d85a7592c1f13b732a0bd3eeee0afd10ec833b69822e1acea931"
     },
     {
       "path": "skills/ops/role-map.md",

@@ -11,6 +11,7 @@ import threading
 import time
 
 from pns_minigamer.core.block_stacker_capture import BlockStackerJsonAssembler
+from pns_minigamer.core.blockudoku_capture import _JsonFrame
 from pns_minigamer.core.tetromino_listener import find_game_connections, select_game_connection
 from pns_minigamer.core.traffic_json import parse_tshark_payload_line
 
@@ -41,6 +42,7 @@ class StructuralAssembler(BlockStackerJsonAssembler):
     def __init__(self):
         super().__init__()
         self.shapes = set()
+        self.resync_diagnostics = []
 
     def framing_diagnostics(self):
         """Only byte classes and parser offsets; no strings or payload values."""
@@ -65,16 +67,44 @@ class StructuralAssembler(BlockStackerJsonAssembler):
             candidates = []
             for position in [i for i, b in enumerate(data[:512]) if b in b'{['][:16]:
                 try:
-                    value, end = json.JSONDecoder().raw_decode(bytes(data[position:]).decode('utf-8'))
+                    frame = _JsonFrame(validate_root_start=True).next_value(data[position:])
                 except (ValueError, UnicodeError, RecursionError):
                     continue
-                candidates.append({'offset': position, 'end_chars': end,
+                if frame is None:
+                    continue
+                value, end = frame
+                candidates.append({'offset': position, 'consumed_bytes': end,
                                    'game_shape': self._is_game_envelope(value)})
+            length_matches = []
+            # Report only exact structural length equalities, not arbitrary
+            # header integers/identifiers and never any raw network bytes.
+            if candidates:
+                game_candidates = [row for row in candidates if row['game_shape']]
+                first = min(game_candidates or candidates, key=lambda row: row['offset'])
+                boundary = first['offset'] + first['consumed_bytes']
+                for width in (2, 4):
+                    for offset in range(max(0, first['offset'] - 128), first['offset'] - width + 1):
+                        for order in ('little', 'big'):
+                            number = int.from_bytes(data[offset:offset+width], order)
+                            relation = ('json_bytes' if number == first['consumed_bytes'] else
+                                        'frame_bytes' if number == boundary else
+                                        'following_bytes' if number == boundary - offset - width else None)
+                            if relation:
+                                length_matches.append({'offset': offset, 'width': width,
+                                                       'endian': order, 'equals': relation})
             results.append({'buffer_length': len(data), 'segments': len(flow.segments),
                             'scanner_start': flow.scanner.start, 'scanner_cursor': flow.scanner.cursor,
                             'prefix_classes': ''.join(map(category, data[:128])),
+                            'header_length_matches': length_matches[:32],
                             'complete_candidates': candidates})
         return results
+
+    def _resync_json(self, flow, start, chunk):
+        # Inspect before the parent discards bytes. Keep metadata only and do
+        # not promote an inner candidate to an independently framed snapshot.
+        if len(self.resync_diagnostics) < 8:
+            self.resync_diagnostics.append(self.framing_diagnostics())
+        return super()._resync_json(flow, start, chunk)
 
     def _feed_envelopes(self, record):
         envelopes = super()._feed_envelopes(record)
@@ -189,6 +219,7 @@ def main():
         print(json.dumps({'status': 'capture_stopped', 'found': found,
                           'packets': packets, 'statistics': assembler.statistics,
                           'framing_diagnostics': assembler.framing_diagnostics(),
+                          'resync_diagnostics': assembler.resync_diagnostics,
                           'structural_shapes': [json.loads(s) for s in sorted(assembler.shapes)]}), flush=True)
     return 0 if found else 1
 
