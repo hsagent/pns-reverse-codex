@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "created_on": "2026-12-23",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "repository": "https://github.com/hsagent/pns-minigamer",
   "visibility_requested": "public",
   "source_type": "reviewed_current_working_tree_snapshot_over_existing_public_export",
@@ -28,7 +28,9 @@
     },
     "gui_platform": "offscreen",
     "cli_registry": "8 implemented; card_duel unimplemented",
-    "live_gameplay_performed_for_release": false
+    "live_gameplay_performed_for_release": false,
+    "security_payload_restored": true,
+    "security_payload_sha256": "0273517455962bb9908264f82e4708b31d541c91c2ec715e8032d6c1376728b5"
   },
   "secret_scan": {
     "high_confidence_signatures": "passed",
@@ -65,8 +67,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size": 16464,
-      "sha256": "aa680ecad82d8bd7af6377a16a02e279ab18a2b30ead29bfda7a76d0d8433905"
+      "size": 16947,
+      "sha256": "a0e5ee64d8419470318451b055aa1a38a1317859fe18fd29eb5df71023464885"
     },
     {
       "path": "LICENSE",
@@ -76,7 +78,7 @@
     {
       "path": "README.md",
       "size": 5406,
-      "sha256": "fa2c17d7584bd98be5077f4803f96603d4b088761f36a27d03d610545eb62cad"
+      "sha256": "0f9fd448652a35d4b8c52e9bc096ae3053ca7ac37e5e412583523f327dc8b426"
     },
     {
       "path": "README_AI.md",
@@ -95,8 +97,8 @@
     },
     {
       "path": "RELEASE_NOTES.md",
-      "size": 1751,
-      "sha256": "fa411bf0b8389b002ea0d4322844c432fb830159eac1adeb216837a4b6bd04d2"
+      "size": 1155,
+      "sha256": "9048715850bc70cefee4c3db9ecbf95469e5b06809252c68450dc983f3a5b4f4"
     },
     {
       "path": "RULES.md",
@@ -921,7 +923,7 @@
     {
       "path": "pns/reconstructed/pyproject.toml",
       "size": 546,
-      "sha256": "9c9beeb0a1ea0c71a30976a6f7edbbbf4987a2db3770370044b2952409616093"
+      "sha256": "7105f5691442f7e2958d9b9160d838022dd8cd56c3efb8bb3134111a0e2f1eef"
     },
     {
       "path": "pns/reconstructed/requirements-case-tools.txt",
@@ -5242,6 +5244,11 @@
       "path": "skills/pentest-tools/src-hunter/references/payloader/raw/web.json",
       "size": 1147930,
       "sha256": "25c5dcb30505f7ff7417d6bee274419fc8730855f33af1c35a89118c02d8de21"
+    },
+    {
+      "path": "skills/pentest-tools/src-hunter/references/payloader/waf-bypass.md",
+      "size": 173699,
+      "sha256": "0273517455962bb9908264f82e4708b31d541c91c2ec715e8032d6c1376728b5"
     },
     {
       "path": "skills/pentest-tools/src-hunter/references/playbooks/00-index.md",

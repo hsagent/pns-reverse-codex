@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pns-minigamer-owner"
-version = "0.3.0"
+version = "0.3.1"
 description = "Owner-operated offline reconstruction of PNS MiniGamer"
 requires-python = ">=3.12"
 dependencies = []

@@ -1,5 +1,17 @@
 # PNS MiniGamer changelog
 
+## 0.3.1 - 2026-12-23
+
+### Maintenance
+- Restore the reviewed `waf-bypass.md` payload corpus required by the repository security verifier after antivirus quarantine removed it from the working tree.
+- Preserve the verified corpus SHA-256 `0273517455962bb9908264f82e4708b31d541c91c2ec715e8032d6c1376728b5`.
+
+### Validation
+- The repository security verifier passes with the reviewed payload present in the Git index.
+- The previously verified 842-test export remains unchanged.
+
+---
+
 ## 0.3.0 - 2026-12-23
 
 ### Performance and reliability
