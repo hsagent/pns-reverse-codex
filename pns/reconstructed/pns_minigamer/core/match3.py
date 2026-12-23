@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence
 
 
 Cell = tuple[int, int]
@@ -162,26 +162,55 @@ def simulate_swap(board: Match3Board, swap: Swap) -> Match3MoveResult:
     return Match3MoveResult(swap, score, cleared, cascades, current)
 
 
-def valid_moves(board: Match3Board) -> tuple[Swap, ...]:
-    moves: list[Swap] = []
+def _has_match_at(rows: list[list[int]], row: int, column: int) -> bool:
+    value = rows[row][column]
+    if value == 0:
+        return False
+    for dy, dx in ((0, 1), (1, 0)):
+        length = 1
+        for direction in (-1, 1):
+            y, x = row + direction * dy, column + direction * dx
+            while 0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] == value:
+                length += 1
+                if length == 3:
+                    return True
+                y += direction * dy
+                x += direction * dx
+    return False
+
+
+def _valid_results(board: Match3Board) -> Iterator[Match3MoveResult]:
+    # Only a stable board guarantees that a first match touches a swapped cell.
+    stable = not find_all_matches(board).cells
+    rows = board.to_lists()
     for row in range(board.height):
         for column in range(board.width):
             for dy, dx in ((0, 1), (1, 0)):
-                other = (row + dy, column + dx)
-                if other[0] >= board.height or other[1] >= board.width:
+                y, x = row + dy, column + dx
+                if y >= board.height or x >= board.width:
                     continue
-                swap = ((row, column), other)
-                if simulate_swap(board, swap).cleared_cells:
-                    moves.append(swap)
-    return tuple(moves)
+                if stable:
+                    if rows[row][column] == rows[y][x]:
+                        continue
+                    rows[row][column], rows[y][x] = rows[y][x], rows[row][column]
+                    matched = _has_match_at(rows, row, column) or _has_match_at(rows, y, x)
+                    rows[row][column], rows[y][x] = rows[y][x], rows[row][column]
+                    if not matched:
+                        continue
+                swap = ((row, column), (y, x))
+                result = simulate_swap(board, swap)
+                if result.cleared_cells:
+                    yield result
+
+
+def valid_moves(board: Match3Board) -> tuple[Swap, ...]:
+    return tuple(result.swap for result in _valid_results(board) if result.swap is not None)
 
 
 def solve_match3(board: Match3Board) -> Match3MoveResult:
-    candidates = [simulate_swap(board, swap) for swap in valid_moves(board)]
-    if not candidates:
-        return Match3MoveResult(None, 0, 0, 0, board)
     return min(
-        candidates,
+        _valid_results(board),
+        default=Match3MoveResult(None, 0, 0, 0, board),
         key=lambda result: (
             -result.score,
             -result.cleared_cells,

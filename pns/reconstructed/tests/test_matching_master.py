@@ -12,6 +12,59 @@ from pns_minigamer.core.matching_master import (
 
 
 class MatchingMasterTests(unittest.TestCase):
+    def test_numeric_progress_preserves_buffers_across_backtracking(self) -> None:
+        colors = (100000, 2, 3, 4, 5, 6, 7, 8, 0)
+        tiles = tuple(MatchingTile(i, color) for i, color in enumerate(colors, 1))
+        result = plan_matching_progress(tiles, (4, 4), node_limit=300)
+        self.assertEqual(len(result.path), 7)
+        self.assertEqual(len(set(result.path)), 7)
+        buffer = (4, 4)
+        for tile_id in result.path:
+            self.assertNotEqual(colors[tile_id - 1], 0)
+            buffer = clear_triples((*buffer, colors[tile_id - 1]))
+            self.assertLess(len(buffer), 7)
+        self.assertEqual(result.final_buffer, buffer)
+        self.assertEqual(result.revealed_unknown_ids, (9,))
+
+    def test_numeric_progress_follows_forced_chain_to_final_frame(self) -> None:
+        tiles = tuple(
+            MatchingTile(i, 1 + i % 2, frozenset({i - 1}) if i > 1 else frozenset())
+            for i in range(1, 61)
+        )
+        result = plan_matching_progress(tiles)
+        self.assertEqual(result.path, tuple(range(1, 61)))
+        self.assertEqual(result.final_buffer, ())
+        self.assertEqual(result.termination, "solved")
+
+    def test_numeric_progress_respects_total_node_limit(self) -> None:
+        tiles = tuple(MatchingTile(i, 1) for i in (1, 2, 3))
+        result = plan_matching_progress(tiles, node_limit=1)
+        self.assertEqual(result.visited_nodes, 1)
+        self.assertEqual(result.search_stop_reason, "node_limit")
+        self.assertEqual(result.outcome, "search_incomplete")
+
+    def test_numeric_progress_validates_inputs(self) -> None:
+        for options in (dict(node_limit=0), dict(time_limit_seconds=0), dict(buffer=tuple(range(1, 8)))):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                plan_matching_progress((MatchingTile(1, 1),), **options)
+        with self.assertRaises(ValueError):
+            plan_matching_progress((MatchingTile(1, 1), MatchingTile(1, 2)))
+        with self.assertRaises(ValueError):
+            plan_matching_progress((MatchingTile(1, 1, frozenset({2})),))
+
+    def test_numeric_progress_stops_when_time_runs_out(self) -> None:
+        tiles = tuple(MatchingTile(i, 1) for i in (1, 2, 3))
+        result = plan_matching_progress(tiles, time_limit_seconds=1e-12)
+        self.assertEqual(result.search_stop_reason, "timeout")
+        self.assertEqual(result.outcome, "search_incomplete")
+
+    def test_numeric_progress_shares_budget_across_strategies(self) -> None:
+        tiles = (MatchingTile(1, 1), MatchingTile(2, 2))
+        result = plan_matching_progress(tiles, node_limit=7)
+        self.assertLessEqual(result.visited_nodes, 7)
+        self.assertEqual(result.search_stop_reason, "node_limit")
+        self.assertEqual(result.outcome, "search_incomplete")
+
     def test_clears_exact_triples_and_preserves_order(self) -> None:
         self.assertEqual(clear_triples(("A", "B", "A", "A", "B")), ("B", "B"))
 

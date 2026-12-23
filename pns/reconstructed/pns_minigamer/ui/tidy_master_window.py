@@ -47,6 +47,7 @@ from ..core.tidy_master_layouts import (
 from .tidy_master_board import TidyMasterBoardView
 from .tidy_master_capture_controller import TidyMasterCaptureController
 from .tidy_master_search_worker import TidyMasterSearchWorker
+from .search_worker import CallableSearchWorker, start_callable_search
 
 
 DEFAULT_TIDY_MASTER_EXAMPLE = {
@@ -93,6 +94,7 @@ class TidyMasterWindow(QMainWindow):
         self._layout_context_key: tuple[int | None, int | None, int] | None = None
         self.capture_controller = TidyMasterCaptureController(self)
         self.search_worker: TidyMasterSearchWorker | None = None
+        self._offline_worker: CallableSearchWorker | None = None
 
         self._current_snapshot: TidyMasterBoardSnapshot | None = None
         self._board_revision: int = 0
@@ -282,6 +284,11 @@ class TidyMasterWindow(QMainWindow):
     def closeEvent(self, event) -> None:  # noqa: ANN001
         self._stop_worker()
         self.capture_controller.shutdown()
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            self._offline_worker.requestInterruption()
+            if not self._offline_worker.wait(30000):
+                event.ignore()
+                return
         super().closeEvent(event)
 
     def _on_palette_changed(self) -> None:
@@ -590,20 +597,32 @@ class TidyMasterWindow(QMainWindow):
         self._apply_snapshot(snap, trigger_search=True, sync_input_editor=False)
 
     def solve_puzzle(self) -> None:
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            return
         try:
             payload = json.loads(self.input.toPlainText())
             if not isinstance(payload, dict):
                 raise ValueError("Tidy Master root must be an object")
             snap = self._parse_editor_snapshot(payload)
             _, time_limit = parse_tidy_master_payload(snap.to_solver_payload())
-            result = solve_tidy_master(snap.board, time_limit_seconds=time_limit)
+        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+            return
+
+        def on_result(result) -> None:
             self.output.setPlainText(json.dumps(result, ensure_ascii=False, indent=2))
             self._last_server_event_note = "Выполнено офлайн-решение JSON"
             self._planned_moves = ()
             self._step_index = 0
             self._apply_snapshot(snap, trigger_search=True, sync_input_editor=False)
-        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+
+        start_callable_search(
+            self,
+            self.solve_json_button,
+            lambda: solve_tidy_master(snap.board, time_limit_seconds=time_limit),
+            on_result,
+            lambda message: QMessageBox.warning(self, "Ошибка решения", message),
+        )
 
     def plan_progress(self) -> None:
         if self._current_snapshot is None:

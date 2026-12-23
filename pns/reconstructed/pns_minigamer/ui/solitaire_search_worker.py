@@ -3,6 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import QThread, Signal
 
 from ..core.solitaire import SolitaireInput, plan_solitaire_moves
+from .search_worker import run_search_task
 
 
 class SolitaireSearchWorker(QThread):
@@ -17,13 +18,11 @@ class SolitaireSearchWorker(QThread):
         self.revision = revision
 
     def run(self) -> None:
-        try:
-            result = plan_solitaire_moves(
-                self.puzzle,
-                stop_check=self.isInterruptionRequested,
-            )
-        except Exception as exc:
-            self.failed.emit(self.revision, str(exc))
-            return
-        if not self.isInterruptionRequested():
-            self.result_ready.emit(self.revision, result)
+        run_search_task(
+            self,
+            lambda: plan_solitaire_moves(
+                self.puzzle, stop_check=self.isInterruptionRequested
+            ),
+            lambda result: self.result_ready.emit(self.revision, result),
+            lambda exc: self.failed.emit(self.revision, str(exc)),
+        )

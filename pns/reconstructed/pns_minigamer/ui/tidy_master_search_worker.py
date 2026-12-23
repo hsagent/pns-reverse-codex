@@ -8,6 +8,7 @@ from ..core.tidy_master import (
     TidySearchLimits,
     plan_tidy_master,
 )
+from .search_worker import run_search_task
 
 
 class TidyMasterSearchWorker(QThread):
@@ -30,15 +31,14 @@ class TidyMasterSearchWorker(QThread):
         self._time_limit_seconds = time_limit_seconds
 
     def run(self) -> None:
-        try:
-            plan = plan_tidy_master(
+        run_search_task(
+            self,
+            lambda: plan_tidy_master(
                 self._board,
                 limits=TidySearchLimits(max_seconds=self._time_limit_seconds),
                 full_queue=True,
                 cancel_check=self.isInterruptionRequested,
-            )
-            if not self.isInterruptionRequested():
-                self.result_ready.emit(self._revision, plan)
-        except Exception as exc:  # noqa: BLE001
-            if not self.isInterruptionRequested():
-                self.failed.emit(self._revision, str(exc))
+            ),
+            lambda result: self.result_ready.emit(self._revision, result),
+            lambda exc: self.failed.emit(self._revision, str(exc)),
+        )

@@ -715,16 +715,26 @@ def plan_matching_progress(
             node_limit=node_limit,
         )
 
+    if time_limit_seconds <= 0 or node_limit <= 0:
+        raise ValueError("Search limits must be positive")
     ordered = tuple(sorted(tiles, key=lambda tile: tile.tile_id))
     tile_ids = tuple(tile.tile_id for tile in ordered)
+    ids = set(tile_ids)
+    if len(ids) != len(tile_ids):
+        raise ValueError("Tile identifiers must be unique")
+    if any(not tile.blockers <= ids for tile in ordered):
+        raise ValueError("Every blocker must reference an existing tile")
+    initial_buffer = clear_triples(buffer)
+    if len(initial_buffer) >= 7:
+        raise ValueError("Initial buffer cannot be full")
     colors = tuple(int(tile.config_id) for tile in ordered)
-    budget = min(20_000_000, max(node_limit, int(time_limit_seconds * 500_000)))
     search = run_numba_search(
         tile_ids,
         colors,
         tuple(tuple(sorted(tile.blockers)) for tile in ordered),
-        tuple(int(value) for value in clear_triples(buffer)),
-        node_limit=budget,
+        tuple(int(value) for value in initial_buffer),
+        node_limit=node_limit,
+        time_limit_seconds=time_limit_seconds,
     )
     path = tuple(tile_ids[index] for index in search.path_indices)
     remaining = set(tile_ids) - set(path)
@@ -748,7 +758,7 @@ def plan_matching_progress(
     elif revealed:
         termination = "recapture"
     else:
-        termination = "no_solution"
+        termination = "continue"
     return MatchingProgressResult(
         path=path,
         final_buffer=search.final_buffer,
@@ -756,7 +766,7 @@ def plan_matching_progress(
         termination=termination,
         visited_nodes=search.visited_nodes,
         search_complete=search.solved,
-        search_stop_reason=None if search.solved else "numba_heuristic_limit",
+        search_stop_reason=search.stop_reason,
         remaining_known_ids=remaining_known,
         remaining_unknown_ids=remaining_unknown,
     )

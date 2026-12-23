@@ -1,6 +1,6 @@
 # PNS MiniGamer — решатели мини-игр
 
-**Версия 0.2.0 · 17 декабря 2026.** Восемь реализованных решателей, работу которых пользователь подтвердил в игре 12 декабря. **Дуэль Карт (`card_duel`) находится в разработке: не реализована, не проверена в игре, запуск отключён.**
+**Версия 0.3.0 · 21 декабря 2026.** Восемь реализованных решателей, работу которых пользователь подтвердил в игре 12 декабря. **Дуэль Карт (`card_duel`) находится в разработке: не реализована, не проверена в игре, запуск отключён.**
 
 | Мини-игра | Идентификатор | Статус |
 | --- | --- | --- |
@@ -18,11 +18,11 @@
 
 ## Запуск на Windows
 
-Нужны Windows 10/11 x64 и Python 3.12 x64. Скачайте архив из [Releases](https://github.com/hsagent/pns-reverse-codex/releases) или клонируйте проект:
+Нужны Windows 10/11 x64 и Python 3.12 x64. Скачайте архив из [Releases](https://github.com/hsagent/pns-minigamer/releases) или клонируйте проект:
 
 ```powershell
-git clone https://github.com/hsagent/pns-reverse-codex.git
-cd pns-reverse-codex/pns
+git clone https://github.com/hsagent/pns-minigamer.git
+cd pns-minigamer/pns
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-portable.ps1 -WithJit -WithCaseTools
 cd reconstructed
 .\run-owner.cmd
@@ -41,7 +41,7 @@ cd reconstructed
 .\.venv\Scripts\python.exe -B -m pns_minigamer --list-games
 ```
 
-Перед релизом пройдены **819/819 офлайн-тестов** в исходной рабочей копии и подготовленном экспорте, включая GUI с платформой Qt `offscreen`. Новую игровую сессию при подготовке релиза не запускали.
+Перед релизом пройдены **842/842 офлайн-теста** в подготовленном экспорте, включая GUI с платформой Qt offscreen. Новую игровую сессию при подготовке релиза не запускали.
 
 ## Состав
 

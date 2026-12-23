@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from pns_minigamer.core.match3 import (
     Match3Board,
@@ -11,6 +12,28 @@ from pns_minigamer.core.match3 import (
 
 
 class Match3Tests(unittest.TestCase):
+    def test_solver_matches_exhaustive_simulation_and_never_repeats_a_swap(self) -> None:
+        for rows in (
+            [[0, 2, 1, 2], [1, 1, 0, 1], [1, 2, 1, 2]],
+            [[1, 1, 1], [0, 0, 0], [3, 4, 5]],
+            [[1, 2, 1], [2, 1, 2], [1, 2, 1], [2, 1, 2]],
+        ):
+            board = Match3Board.from_rows(rows)
+            results = []
+            for y in range(board.height):
+                for x in range(board.width):
+                    for ny, nx in ((y, x + 1), (y + 1, x)):
+                        if ny < board.height and nx < board.width:
+                            move = simulate_swap(board, ((y, x), (ny, nx)))
+                            if move.cleared_cells:
+                                results.append(move)
+            self.assertEqual(valid_moves(board), tuple(move.swap for move in results))
+            with patch("pns_minigamer.core.match3.simulate_swap", wraps=simulate_swap) as simulate:
+                best = solve_match3(board)
+            swaps = [call.args[1] for call in simulate.call_args_list]
+            self.assertEqual(len(swaps), len(set(swaps)))
+            self.assertEqual(best, min(results, key=lambda r: (-r.score, -r.cleared_cells, r.swap)))
+
     def test_finds_horizontal_and_vertical_matches(self) -> None:
         board = Match3Board.from_rows(
             [

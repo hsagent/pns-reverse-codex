@@ -2,6 +2,7 @@ from PySide6.QtCore import QThread, Signal
 
 from ..core.blockudoku import SearchLimits, solve
 from ..core.blockudoku_adapter import BlockudokuPuzzle
+from .search_worker import run_search_task
 
 
 class BlockudokuSearchWorker(QThread):
@@ -14,14 +15,15 @@ class BlockudokuSearchWorker(QThread):
         self.revision = revision
 
     def run(self):
-        try:
-            result = solve(
+        run_search_task(
+            self,
+            lambda: solve(
                 self.puzzle.board, self.puzzle.pieces,
                 SearchLimits(time_limit_seconds=10, node_limit=2_000_000),
                 cancelled=self.isInterruptionRequested,
-            )
-        except (ValueError, TypeError):
-            self.failed.emit(self.revision, "Не удалось рассчитать размещения для этого поля")
-            return
-        if not self.isInterruptionRequested():
-            self.result_ready.emit(self.revision, result)
+            ),
+            lambda result: self.result_ready.emit(self.revision, result),
+            lambda _exc: self.failed.emit(
+                self.revision, "Не удалось рассчитать размещения для этого поля"
+            ),
+        )

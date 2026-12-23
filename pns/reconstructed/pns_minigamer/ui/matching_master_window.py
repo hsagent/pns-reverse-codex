@@ -32,6 +32,7 @@ from ..core.matching_master import (
 from .matching_board import MatchingBoardView
 from .matching_capture_controller import MatchingCaptureController
 from .matching_search_worker import MatchingSearchWorker
+from .search_worker import CallableSearchWorker, start_callable_search
 from .tile_crop_dialog import TileCropDialog
 
 
@@ -195,6 +196,7 @@ class MatchingMasterWindow(QMainWindow):
         json_layout.addWidget(self.input)
         button = QPushButton("Полное решение для полностью известных плиток")
         button.clicked.connect(self.solve_puzzle)
+        self.solve_json_button = button
         json_layout.addWidget(button)
         self.output = QPlainTextEdit()
         self.output.setReadOnly(True)
@@ -206,6 +208,7 @@ class MatchingMasterWindow(QMainWindow):
         self._manual_steps: list[dict[str, object]] = []
         self._step_index = 0
         self.search_worker: MatchingSearchWorker | None = None
+        self._offline_worker: CallableSearchWorker | None = None
         self._snapshot_fingerprint: str | None = None
         self._last_field_tiles: dict[int, dict[str, object]] | None = None
         self._last_buffer: list[int] | None = None
@@ -637,21 +640,33 @@ class MatchingMasterWindow(QMainWindow):
         QMessageBox.warning(self, "Npcap capture", message)
 
     def solve_puzzle(self) -> None:
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            return
         try:
             puzzle = parse_matching_master_payload(json.loads(self.input.toPlainText()))
-            result = solve_matching_master(
-                puzzle.tiles,
-                puzzle.buffer,
-                time_limit_seconds=puzzle.time_limit_seconds,
-                node_limit=puzzle.node_limit,
-            )
+        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+            return
+
+        def on_result(result) -> None:
             self.output.setPlainText(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
             if result.solved:
                 self._set_solution_status("full_solution", "Полное решение найдено: все плитки можно снять.")
             else:
                 self._set_solution_status("no_solution", "Решение не найдено: нет допустимого варианта снять все плитки.")
-        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+
+        start_callable_search(
+            self,
+            self.solve_json_button,
+            lambda: solve_matching_master(
+                puzzle.tiles,
+                puzzle.buffer,
+                time_limit_seconds=puzzle.time_limit_seconds,
+                node_limit=puzzle.node_limit,
+            ),
+            on_result,
+            lambda message: QMessageBox.warning(self, "Ошибка решения", message),
+        )
 
     def plan_progress(self) -> None:
         try:
@@ -850,4 +865,9 @@ class MatchingMasterWindow(QMainWindow):
             return
         if self.search_worker is not None and self.search_worker.isRunning():
             self.search_worker.wait(30000)
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            self._offline_worker.requestInterruption()
+            if not self._offline_worker.wait(30000):
+                event.ignore()
+                return
         super().closeEvent(event)

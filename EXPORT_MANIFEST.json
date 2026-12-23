@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "created_on": "2026-12-17",
-  "version": "0.2.0",
-  "repository": "https://github.com/hsagent/pns-reverse-codex",
+  "created_on": "2026-12-23",
+  "version": "0.3.0",
+  "repository": "https://github.com/hsagent/pns-minigamer",
   "visibility_requested": "public",
   "source_type": "reviewed_current_working_tree_snapshot_over_existing_public_export",
   "normalization": "text_CRLF_to_LF_for_cross_machine_manifest_verification",
@@ -20,14 +20,8 @@
     ]
   },
   "verification": {
-    "original_working_copy": {
-      "tests_run": 819,
-      "failures": 0,
-      "errors": 0,
-      "skipped": 0
-    },
     "prepared_export": {
-      "tests_run": 819,
+      "tests_run": 842,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -71,8 +65,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size": 15747,
-      "sha256": "e8b7905619639fd9a411e883ef3f8c4d502beec9bee0913e2484adca910e1e23"
+      "size": 16464,
+      "sha256": "aa680ecad82d8bd7af6377a16a02e279ab18a2b30ead29bfda7a76d0d8433905"
     },
     {
       "path": "LICENSE",
@@ -81,8 +75,8 @@
     },
     {
       "path": "README.md",
-      "size": 5468,
-      "sha256": "143aaebe44044105d45efcc99fcb2157729eebaf15e1cd93dd7467510562dfea"
+      "size": 5406,
+      "sha256": "fa2c17d7584bd98be5077f4803f96603d4b088761f36a27d03d610545eb62cad"
     },
     {
       "path": "README_AI.md",
@@ -101,8 +95,8 @@
     },
     {
       "path": "RELEASE_NOTES.md",
-      "size": 2442,
-      "sha256": "83390e2bc195c29fedc2f8ce02140670f11a099e65fa7158c9922c469268fcd6"
+      "size": 1751,
+      "sha256": "fa411bf0b8389b002ea0d4322844c432fb830159eac1adeb216837a4b6bd04d2"
     },
     {
       "path": "RULES.md",
@@ -437,7 +431,7 @@
     {
       "path": "pns/reconstructed/pns_minigamer/__init__.py",
       "size": 74,
-      "sha256": "ac547b77950088534e7fbfc31f445fcbc766540d2d700783013c548f3bdd8e45"
+      "sha256": "82598f8aaf0f9ca611ad7e1a8123c0a614fe318bbdbf20f3d406ba2f478e26ce"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/__main__.py",
@@ -501,8 +495,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_full_buffer.py",
-      "size": 8509,
-      "sha256": "a920634abe916430baf711fd083fa5095b554a8586e053edb57bca6466ef68ac"
+      "size": 9947,
+      "sha256": "6148322013693bfbcaa4a75b0f34064d496d82a0b36c48bdcb5b8599ed3186fc"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_input_geometry.py",
@@ -516,8 +510,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_planner.py",
-      "size": 5216,
-      "sha256": "78783b58f88ed856a7006e9026a543edf921de17a1052c437ab5d2c2f9fd9c50"
+      "size": 5252,
+      "sha256": "29d842aaa717f76ff757a78fcbf16b0f26311b021e1ed6e0081ea13c22a662db"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/block_stacker_score.py",
@@ -546,8 +540,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/blockudoku.py",
-      "size": 9007,
-      "sha256": "169d567a97428d07649ed066a03142d85d4cbde80acbc03b3d3bf9914f0d88b5"
+      "size": 10098,
+      "sha256": "1c57998fff87af3ea124b63cdee456418d72d38dc26eb13cee04b9454a560cd2"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/blockudoku_adapter.py",
@@ -591,8 +585,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/match3.py",
-      "size": 6902,
-      "sha256": "00c7bf06faf69ae35a18fea384723abb9269e0385855c43e0cbc336e59d333e1"
+      "size": 8113,
+      "sha256": "a8ece70f0d5540bd40675b90835b601638b4d3443c36356fe45a5fe04707ab4b"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/match3_capture.py",
@@ -606,13 +600,13 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/matching_master.py",
-      "size": 32020,
-      "sha256": "6561080ce39a4562a96642bb1f4e406bce5b699a360e64c403f47c459917e12c"
+      "size": 32442,
+      "sha256": "7a907bb9b85e78c467c483a2aa858488237491d0f7c11c175c9fadbcce385e4b"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/matching_numba.py",
-      "size": 13062,
-      "sha256": "59b2efa1ac5e4cb7373b100a2d9fef57975c8b1af2f884a9f9b64c99e6888b9f"
+      "size": 14548,
+      "sha256": "0f682a6e6a5ae4c8bf79f9f0771d2805494d2ba59fcaf13d043b7ff850e01b3e"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/puzzle_io.py",
@@ -681,8 +675,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/water_sort.py",
-      "size": 24638,
-      "sha256": "c54415980fcaefee3d2ae8a9e4ef0d1bf93444649405211ab71430b2a5fee214"
+      "size": 26198,
+      "sha256": "c3db952b11981403ae2a1432fdacd2e6237d55ffef0684e0c887fa4152cd28e7"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/core/water_sort_capture.py",
@@ -751,8 +745,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_search_worker.py",
-      "size": 1422,
-      "sha256": "414ea3dd98b76ac1108f8cd1cdbfae469f31747d5069253959f61da38aa77806"
+      "size": 1576,
+      "sha256": "b7eb25ee6818e8d5d0f1d3c428213b07fb51fedc5458f3d148a480237555e86a"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/block_stacker_window.py",
@@ -771,8 +765,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/blockudoku_search_worker.py",
-      "size": 994,
-      "sha256": "66c2f1f61c63b41bb143979a2b092f80338b487d9f3119806a92618a741a4a84"
+      "size": 1031,
+      "sha256": "1d8c142c8da773d2f4c982801c39196e3590dc27b2305bacd82f026541318009"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/blockudoku_window.py",
@@ -796,13 +790,13 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/gem_master_search_worker.py",
-      "size": 1226,
-      "sha256": "f3ba9725c4e4746e054c4bd5c40ed34f6f59881f0313492cf2a586e4d7f48487"
+      "size": 1239,
+      "sha256": "d669f481f350ee2708f18c3ec6a048bfa2e65fdbdd48adbb20e13b239e1485c3"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/gem_master_window.py",
-      "size": 49792,
-      "sha256": "f8cbf4bb5711edbcbeb47b9c2497a70851fc9db5efe05686ea183da95e0f9fd8"
+      "size": 50568,
+      "sha256": "70fb424638b04ce6049bed2c78c30a3b4307b46ca6f0fa1e100ba8249dc527d1"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/main_window.py",
@@ -816,8 +810,8 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/match3_search_worker.py",
-      "size": 962,
-      "sha256": "a998520adfe867ce6d49d36259b8adeb7e9446f6690f44f72342c30f2360896c"
+      "size": 999,
+      "sha256": "ba679b5bb49328a78faecdb6506c788319f85baf64cc3d7fcbd251eeb2374729"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/match3_window.py",
@@ -836,18 +830,23 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/matching_master_window.py",
-      "size": 44310,
-      "sha256": "e3c27d89b9df468397f54ef1d0496b60c0dab19bfedf0ead9c84aff9c5739b0c"
+      "size": 45104,
+      "sha256": "a0b74c64c232cc64730eae2eddd4602c93ecd044ae7697bf0e062355ed7efb80"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/matching_search_worker.py",
-      "size": 813,
-      "sha256": "fa42657d1e3cc77d2fca05f6b435737cb2884dd1b9d3f83949fefb9c494f1246"
+      "size": 854,
+      "sha256": "bd0c47e576445c1672221027f7be61dae5ceb2b6907df7d4fa901ef0747109a7"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/owner_dialog.py",
       "size": 966,
       "sha256": "0b83e47b7d4dab662b7b080480922ec1e3c6f39da7d99b749a4e1987c47a0690"
+    },
+    {
+      "path": "pns/reconstructed/pns_minigamer/ui/search_worker.py",
+      "size": 3058,
+      "sha256": "588894c1487bcd667c014455bb833c507b2467b7e88c6dadbb00719411d94cb1"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/solitaire_board.py",
@@ -861,13 +860,13 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/solitaire_search_worker.py",
-      "size": 985,
-      "sha256": "dca24b15b19b3af0ae300977bfd150037bacd24901b5448ab2f15f2579c3591a"
+      "size": 981,
+      "sha256": "f7ce940fd8568bf8fb1d90e8cc35e83e3ee7c49675cbe1fc5a2376bf1bb29ca5"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/solitaire_window.py",
-      "size": 30646,
-      "sha256": "924d22c537c431797c3af2367d64b0b347014b3893d3bf24c4d4a2a41001508b"
+      "size": 31446,
+      "sha256": "f30e398d0fe7057c0cc4dcaf6e3ede24e53716be9d24654c04c57c8f5ac820f6"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/theme.py",
@@ -886,13 +885,13 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/tidy_master_search_worker.py",
-      "size": 1348,
-      "sha256": "0b708c0837c6a0aeb65073f32c6ede8dec23e3be4d67696af218f74e653acad7"
+      "size": 1305,
+      "sha256": "1cb5c53e04276be4c1659ed72e58a88b84102c5c16a16a5d3f31084c043f7106"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/tidy_master_window.py",
-      "size": 37037,
-      "sha256": "d8f83b17d71127fea790a0f9095573c794b9960a0c698ed7e2ceddbfd7dd509e"
+      "size": 37791,
+      "sha256": "ce8ff6f9cc55fe871e6745d392a5516bf58bc3078d936de402ce5b8908aced63"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/tile_crop_dialog.py",
@@ -911,18 +910,18 @@
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/water_sort_search_worker.py",
-      "size": 1050,
-      "sha256": "64ea3b678a2d47448374d1e2abd2619a27cbee39a3b2a7b2ec427dc9dc828a11"
+      "size": 1063,
+      "sha256": "508c18bbfc67356ef0b239d91a77c94515f7a856494e2c453250bea69a93e486"
     },
     {
       "path": "pns/reconstructed/pns_minigamer/ui/water_sort_window.py",
-      "size": 47378,
-      "sha256": "2de9128118100029f034871771dbfda614e8ab54bded7276beb240d4fdc00994"
+      "size": 48077,
+      "sha256": "02200da30c23e719387ff97518387dbe7f259b8ca23ff3aa4a768d2eaf80f270"
     },
     {
       "path": "pns/reconstructed/pyproject.toml",
       "size": 546,
-      "sha256": "865fa3e3be23336ffd3ddcbea78a39c118a9c4b00e1de59ff503d83373c4ae5e"
+      "sha256": "9c9beeb0a1ea0c71a30976a6f7edbbbf4987a2db3770370044b2952409616093"
     },
     {
       "path": "pns/reconstructed/requirements-case-tools.txt",
@@ -1125,6 +1124,11 @@
       "sha256": "a743e6fb8fb1cab2e22fcd6d731e302353d2d289cc62af2dec564a71c8b269be"
     },
     {
+      "path": "pns/reconstructed/tests/fixtures/collector-comparison-board-20261207.json",
+      "size": 4644,
+      "sha256": "3f34c1b6f68d653c6d00d46323dd166cb6a2898a22b4b6df2fb3fdb2b94db3ec"
+    },
+    {
       "path": "pns/reconstructed/tests/test_access.py",
       "size": 847,
       "sha256": "78785619a461ff9e51f03a9567a1341a17d4939ac2c7ca12df2ce29c99c9bf98"
@@ -1151,8 +1155,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_full_buffer.py",
-      "size": 9256,
-      "sha256": "25e2b28772ebfd8341e6f221855fe4ff9c739d7c328a33b701b7f8b2b0441891"
+      "size": 10162,
+      "sha256": "be7057c684fa7026d97d3170813e2e336160deff56bdcc52de87af589cec602c"
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_inert_unlocks.py",
@@ -1186,8 +1190,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_planning_ui.py",
-      "size": 35608,
-      "sha256": "ec4d673c10a2ca371f682f7a2d6faa33bbbfe8aada29cf110969588468b1a1b5"
+      "size": 35719,
+      "sha256": "4976e682b1cfda8c46ae208f67c0d7fa22c393ab1ebc5e3e845b2480e784ea89"
     },
     {
       "path": "pns/reconstructed/tests/test_block_stacker_score.py",
@@ -1231,8 +1235,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_blockudoku.py",
-      "size": 2174,
-      "sha256": "9b702760a745bfc2eb186687aecc1a762e3d0388264b08cb69aa02afde68664b"
+      "size": 4678,
+      "sha256": "b29c5baddc4a2f61943b146162cda9077533c147db2908e908fb4d1b6f7185a9"
     },
     {
       "path": "pns/reconstructed/tests/test_blockudoku_adapter.py",
@@ -1301,8 +1305,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_chief_collector.py",
-      "size": 67325,
-      "sha256": "a774b2761d61fa77585a242e1dd6c955fc91d9b1e5ed69b02875402b421748c2"
+      "size": 67275,
+      "sha256": "fdaadeeda43f869dddd9cc2dffedb9aad453bde8ce96c28eb899a02fc877d31e"
     },
     {
       "path": "pns/reconstructed/tests/test_config.py",
@@ -1326,8 +1330,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_match3.py",
-      "size": 1962,
-      "sha256": "380ff70f5b09cadb216d635ac53a42d8691c99268513f79289d45af493816672"
+      "size": 3206,
+      "sha256": "6cc47476b95617eab70e2a108d66064cccf9216c9f3a60b8c0517044477ca37e"
     },
     {
       "path": "pns/reconstructed/tests/test_match3_live_ui.py",
@@ -1346,8 +1350,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_matching_master.py",
-      "size": 5272,
-      "sha256": "f37daf6718d546349e80ffe0b199c30b4b893ef5c6e951c03661539c97f5afe9"
+      "size": 8083,
+      "sha256": "0973d88460437f52a46beef286ab399c7cd95f5663c833003a4c11341f19f9f3"
     },
     {
       "path": "pns/reconstructed/tests/test_matching_master_window.py",
@@ -1358,6 +1362,11 @@
       "path": "pns/reconstructed/tests/test_puzzle_io.py",
       "size": 1004,
       "sha256": "27879f019d8f50a5beda0269cfe94970d3b3c8498e9a6a928c173da1885c85e6"
+    },
+    {
+      "path": "pns/reconstructed/tests/test_search_worker.py",
+      "size": 1673,
+      "sha256": "8d2dce0b312b34d0722c3a2677b54d08f3b14d45d28386c754aec89f5cac1a72"
     },
     {
       "path": "pns/reconstructed/tests/test_solitaire.py",
@@ -1411,8 +1420,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_water_sort.py",
-      "size": 6553,
-      "sha256": "ad197953a23cab99540259921aff7120585646280e64a52abbe00e4b4d79651c"
+      "size": 8191,
+      "sha256": "6d17b0ffd656504f23ba4458f2527e0edc4ee6a7a9ec70bbe69e080080212319"
     },
     {
       "path": "pns/reconstructed/tests/test_water_sort_capture_controller.py",
@@ -1421,8 +1430,8 @@
     },
     {
       "path": "pns/reconstructed/tests/test_water_sort_window.py",
-      "size": 20372,
-      "sha256": "425b5456bac7162ae5e486fb46fdc1ff7afe50e59361c7eb2e71cb27e52f2f96"
+      "size": 21130,
+      "sha256": "3f2b9b8a47aba1b7fab984973fed104199fc59709d2e4d8729ec1e72b567a761"
     },
     {
       "path": "pns/scripts/export-project.py",

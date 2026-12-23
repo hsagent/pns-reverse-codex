@@ -41,6 +41,7 @@ from ..core.water_sort_capture import (
 from .water_sort_board import WaterSortBoardView
 from .water_sort_capture_controller import WaterSortCaptureController
 from .water_sort_search_worker import WaterSortSearchWorker
+from .search_worker import CallableSearchWorker, start_callable_search
 
 
 DEFAULT_INPUT: dict[str, Any] = {
@@ -212,6 +213,7 @@ class WaterSortWindow(QMainWindow):
         apply_json_button.clicked.connect(self.load_json_to_board)
         solve_button = QPushButton("Полное решение JSON (офлайн)")
         solve_button.clicked.connect(self.solve_puzzle)
+        self.solve_json_button = solve_button
         offline_buttons.addWidget(apply_json_button)
         offline_buttons.addWidget(solve_button)
         json_layout.addLayout(offline_buttons)
@@ -238,6 +240,7 @@ class WaterSortWindow(QMainWindow):
         self._last_client_candidates: tuple[tuple[int, int], ...] = ()
         self._last_server_event_note: str = ""
         self.search_worker: WaterSortSearchWorker | None = None
+        self._offline_worker: CallableSearchWorker | None = None
 
         self.capture_controller = WaterSortCaptureController(self)
         self.capture_controller.status_changed.connect(self.capture_status.setText)
@@ -966,15 +969,16 @@ class WaterSortWindow(QMainWindow):
         self.play_status.setToolTip(message)
 
     def solve_puzzle(self) -> None:
-        """Офлайн DFS-решатель JSON (для полностью известных пробирок)."""
+        """Parse JSON on the GUI thread and search in a cancellable worker."""
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            return
         try:
             puzzle = parse_water_sort_payload(json.loads(self.input.toPlainText()))
-            result = solve_water_sort(
-                puzzle.bottles,
-                puzzle.capacities,
-                time_limit_seconds=puzzle.time_limit_seconds,
-                node_limit=puzzle.node_limit,
-            )
+        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+            return
+
+        def on_result(result) -> None:
             self.output.setPlainText(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
             if result.solved:
                 self._set_solution_status("full_solution", "Полное офлайн-решение найдено.")
@@ -983,8 +987,19 @@ class WaterSortWindow(QMainWindow):
                     "no_solution" if result.termination == "exhausted" else "limit_reached",
                     f"Офлайн-решение не найдено ({result.termination}).",
                 )
-        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+
+        start_callable_search(
+            self,
+            self.solve_json_button,
+            lambda: solve_water_sort(
+                puzzle.bottles,
+                puzzle.capacities,
+                time_limit_seconds=puzzle.time_limit_seconds,
+                node_limit=puzzle.node_limit,
+            ),
+            on_result,
+            lambda message: QMessageBox.warning(self, "Ошибка решения", message),
+        )
 
     def closeEvent(self, event) -> None:
         if not self.capture_controller.shutdown():
@@ -993,4 +1008,7 @@ class WaterSortWindow(QMainWindow):
             return
         if self.search_worker is not None and self.search_worker.isRunning():
             self.search_worker.wait(30000)
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            self._offline_worker.requestInterruption()
+            self._offline_worker.wait(10000)
         super().closeEvent(event)

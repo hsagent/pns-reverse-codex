@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from time import monotonic
 from typing import Callable, Iterable, Sequence
 
@@ -8,6 +9,16 @@ from typing import Callable, Iterable, Sequence
 BOARD_SIZE = 9
 BLOCK_SIZE = 3
 Cell = tuple[int, int]
+_BLOCKS = tuple(
+    tuple((y, x) for y in range(top, top + BLOCK_SIZE) for x in range(left, left + BLOCK_SIZE))
+    for top in range(0, BOARD_SIZE, BLOCK_SIZE)
+    for left in range(0, BOARD_SIZE, BLOCK_SIZE)
+)
+_LINES = (
+    tuple(((1 << BOARD_SIZE) - 1) << (row * BOARD_SIZE) for row in range(BOARD_SIZE))
+    + tuple(sum(1 << (row * BOARD_SIZE + col) for row in range(BOARD_SIZE)) for col in range(BOARD_SIZE))
+    + tuple(sum(1 << (y * BOARD_SIZE + x) for y, x in block) for block in _BLOCKS)
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,25 +123,19 @@ def apply_move(board: Board, piece: Piece, row: int, column: int) -> Placement:
         mutable[y][x] = 1
 
     to_clear: set[Cell] = set()
-    for y in range(BOARD_SIZE):
-        if all(mutable[y][x] for x in range(BOARD_SIZE)):
+    for y, values in enumerate(mutable):
+        if all(values):
             to_clear.update((y, x) for x in range(BOARD_SIZE))
-    for x in range(BOARD_SIZE):
-        if all(mutable[y][x] for y in range(BOARD_SIZE)):
+    for x, values in enumerate(zip(*mutable)):
+        if all(values):
             to_clear.update((y, x) for y in range(BOARD_SIZE))
-    for block_row in range(0, BOARD_SIZE, BLOCK_SIZE):
-        for block_column in range(0, BOARD_SIZE, BLOCK_SIZE):
-            cells = {
-                (y, x)
-                for y in range(block_row, block_row + BLOCK_SIZE)
-                for x in range(block_column, block_column + BLOCK_SIZE)
-            }
-            if all(mutable[y][x] for y, x in cells):
-                to_clear.update(cells)
+    for cells in _BLOCKS:
+        if all(mutable[y][x] for y, x in cells):
+            to_clear.update(cells)
 
     for y, x in to_clear:
         mutable[y][x] = 0
-    return Placement(Board.from_rows(mutable), len(to_clear))
+    return Placement(Board(tuple(map(tuple, mutable))), len(to_clear))
 
 
 def valid_placements(board: Board, piece: Piece) -> tuple[tuple[int, int], ...]:
@@ -139,12 +144,25 @@ def valid_placements(board: Board, piece: Piece) -> tuple[tuple[int, int], ...]:
     positions: list[tuple[int, int]] = []
     for row in range(max_row):
         for column in range(max_column):
-            try:
-                apply_move(board, piece, row, column)
-            except ValueError:
-                continue
-            positions.append((row, column))
+            if all(not board.rows[row + dy][column + dx] for dy, dx in piece.cells):
+                positions.append((row, column))
     return tuple(positions)
+
+
+@lru_cache(maxsize=128)
+def _placement_masks(cells: tuple[Cell, ...]) -> tuple[tuple[int, int, int, tuple[int, ...]], ...]:
+    """Row-major placements and the only lines each shape can complete."""
+    height = max(y for y, _ in cells) + 1
+    width = max(x for _, x in cells) + 1
+    if height > BOARD_SIZE or width > BOARD_SIZE:
+        return ()
+    shape = sum(1 << (y * BOARD_SIZE + x) for y, x in cells)
+    placements = []
+    for row in range(BOARD_SIZE - height + 1):
+        for column in range(BOARD_SIZE - width + 1):
+            mask = shape << (row * BOARD_SIZE + column)
+            placements.append((row, column, mask, tuple(line for line in _LINES if line & mask)))
+    return tuple(placements)
 
 
 def solve(
@@ -160,19 +178,22 @@ def solve(
 
     deadline = None if limits.time_limit_seconds is None else monotonic() + limits.time_limit_seconds
     best_moves: tuple[Move, ...] = ()
-    best_board = board
+    initial = sum(
+        1 << (row * BOARD_SIZE + col)
+        for row, values in enumerate(board.rows)
+        for col, value in enumerate(values) if value
+    )
+    # Imported boards may already have full lines. Clear them only after a legal move.
+    initial_clear = 0
+    for line in _LINES:
+        if initial & line == line:
+            initial_clear |= line
+    placements = tuple(_placement_masks(piece.cells) for piece in pieces)
+    path: list[tuple[int, int, int, int]] = []
     best_cleared = 0
     visited_nodes = 0
     termination = "exhausted"
     stopped = False
-
-    def path_key(moves: tuple[Move, ...]) -> tuple[tuple[str, int, int], ...]:
-        return tuple((move.piece_id, move.row, move.column) for move in moves)
-
-    def is_better(moves: tuple[Move, ...], cleared: int) -> bool:
-        score = (len(moves), cleared)
-        best_score = (len(best_moves), best_cleared)
-        return score > best_score or (score == best_score and path_key(moves) < path_key(best_moves))
 
     def should_stop() -> str | None:
         if cancelled is not None and cancelled():
@@ -184,14 +205,11 @@ def solve(
         return None
 
     def search(
-        current_board: Board,
+        occupied: int,
         remaining: tuple[int, ...],
-        moves: tuple[Move, ...],
         cleared: int,
     ) -> None:
-        nonlocal best_moves, best_board, best_cleared, visited_nodes, termination, stopped
-        if stopped:
-            return
+        nonlocal best_moves, best_cleared, visited_nodes, termination, stopped
         stop_reason = should_stop()
         if stop_reason is not None:
             termination = stop_reason
@@ -199,31 +217,34 @@ def solve(
             return
 
         visited_nodes += 1
-        if is_better(moves, cleared):
-            best_moves = moves
-            best_board = current_board
+        # DFS visits equal-length paths in (piece_id, row, column) order.
+        if (len(path), cleared) > (len(best_moves), best_cleared):
+            best_moves = tuple(Move(i, pieces[i].piece_id, y, x, n) for i, y, x, n in path)
             best_cleared = cleared
 
-        for index in sorted(remaining, key=lambda value: (pieces[value].piece_id, value)):
-            piece = pieces[index]
-            for row, column in valid_placements(current_board, piece):
-                placement = apply_move(current_board, piece, row, column)
-                move = Move(index, piece.piece_id, row, column, placement.cleared_cells)
-                search(
-                    placement.board,
-                    tuple(value for value in remaining if value != index),
-                    moves + (move,),
-                    cleared + placement.cleared_cells,
-                )
+        for index in remaining:
+            next_remaining = tuple(value for value in remaining if value != index)
+            for row, column, mask, lines in placements[index]:
+                if occupied & mask:
+                    continue
+                placed = occupied | mask
+                clear = initial_clear if not path else 0
+                for line in lines:
+                    if placed & line == line:
+                        clear |= line
+                removed = clear.bit_count()
+                path.append((index, row, column, removed))
+                search(placed & ~clear, next_remaining, cleared + removed)
+                path.pop()
                 if stopped:
                     return
 
-    search(board, tuple(range(len(pieces))), (), 0)
+    search(initial, tuple(sorted(range(len(pieces)), key=lambda i: pieces[i].piece_id)), 0)
     used = {move.piece_index for move in best_moves}
     return SolveResult(
         moves=best_moves,
         remaining_piece_ids=tuple(piece.piece_id for index, piece in enumerate(pieces) if index not in used),
-        final_board=best_board,
+        final_board=replay_solution(board, pieces, best_moves),
         cleared_cells=best_cleared,
         termination=termination,
         optimal=termination == "exhausted",

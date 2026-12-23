@@ -102,8 +102,9 @@ def search_supported_plan(
             if not snapshot.waits:
                 horizon = True
                 continue
+            placements = valid_placements(snapshot)
             for card in snapshot.waits:
-                for cell in valid_placements(snapshot):
+                for cell in placements:
                     if nodes >= limits.max_nodes:
                         stop = 'node_limit'
                         return finish()

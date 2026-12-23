@@ -298,8 +298,7 @@ class CollectorRulesTests(unittest.TestCase):
 
     def test_pass_through_gravity_triggers_cascade_across_crate_on_comparison_board(self):
         board_path = (
-            Path(__file__).resolve().parents[2]
-            / "work" / "pns-minigamer-decompile" / "notes" / "collector-comparison-board-20261207.json"
+            Path(__file__).resolve().parent / "fixtures" / "collector-comparison-board-20261207.json"
         )
         raw = json.loads(board_path.read_text(encoding="utf-8"))
         state = parse_collector_payload(raw)

@@ -3,6 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import QThread, Signal
 
 from ..core.chief_collector import CollectorState, solve_collector
+from .search_worker import run_search_task
 
 
 class Match3SearchWorker(QThread):
@@ -16,10 +17,13 @@ class Match3SearchWorker(QThread):
         self.squares = squares
 
     def run(self) -> None:
-        try:
-            result = solve_collector(self.state, squares=self.squares, cancel_check=self.isInterruptionRequested)
-            if not self.isInterruptionRequested():
-                self.result_ready.emit(self.revision, result)
-        except Exception:
-            if not self.isInterruptionRequested():
-                self.failed.emit(self.revision, "Не удалось рассчитать подсказку для этого поля")
+        run_search_task(
+            self,
+            lambda: solve_collector(
+                self.state, squares=self.squares, cancel_check=self.isInterruptionRequested
+            ),
+            lambda result: self.result_ready.emit(self.revision, result),
+            lambda _exc: self.failed.emit(
+                self.revision, "Не удалось рассчитать подсказку для этого поля"
+            ),
+        )

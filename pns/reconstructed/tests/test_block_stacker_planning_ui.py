@@ -715,6 +715,9 @@ class StackerPlanningUiTests(unittest.TestCase):
         self.assertEqual(len(window.snapshot.refreshs), 1)
         self.assertTrue(window._snapshot_is_provisional)
         queue_plan.assert_called_once()
+        if window._plan_worker is not None:
+            window.cancel_plan()
+            self._wait_for_plan()
 
 
 if __name__=='__main__':unittest.main()

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from collections import deque
+from collections import Counter, deque
 from dataclasses import dataclass
 from pathlib import Path
 from time import monotonic
@@ -250,40 +250,71 @@ def legal_water_sort_moves(
     return tuple(moves)
 
 
+def _volumes_fit(state: PuzzleState, capacities: tuple[int, ...]) -> bool:
+    """Each known color must fill some subset of whole bottles in a solved state."""
+    totals = Counter(color for bottle in state for color in bottle)
+    if not totals or any(is_unknown_color(color) for color in totals):
+        return True
+    if len(totals) > len(capacities):
+        return False
+    largest = max(totals.values())
+    # Bit n is set if some subset of the capacities sums to n.
+    reachable = 1
+    mask = (1 << (largest + 1)) - 1
+    for capacity in capacities:
+        if capacity <= largest:
+            reachable |= (reachable << capacity) & mask
+    return all(reachable & (1 << amount) for amount in totals.values())
+
+
 def _possible_moves(state: PuzzleState, capacities: tuple[int, ...]) -> tuple[WaterSortMove, ...]:
     """Search-pruned candidate moves over currently known top layers."""
     moves: list[tuple[tuple[Any, ...], WaterSortMove]] = []
+    # A completed bottle may need to move to free a differently sized slot.
+    uniform = len(set(capacities)) == 1
+    # A run covering the entire bottle also proves every layer is known and identical.
+    runs = tuple(_top_run(bottle) for bottle in state)
+    # Equal contents and equal capacity are interchangeable in the canonical key.
+    # Keep a second copy for pours between two identical bottles.
+    first: dict[tuple[int, BottleState], int] = {}
+    second: dict[int, int] = {}
+    destinations: dict[Color, list[int]] = {}
+    empty: list[int] = []
+    for index, bottle in enumerate(state):
+        capacity = capacities[index]
+        representative = first.setdefault((capacity, bottle), index)
+        if not bottle:
+            if representative == index:
+                empty.append(index)
+        elif runs[index] and len(bottle) < capacity:
+            if representative == index:
+                destinations.setdefault(bottle[-1], []).append(index)
+            else:
+                second.setdefault(representative, index)
     for source_index, source in enumerate(state):
-        if not source or is_unknown_color(source[-1]) or _is_complete(source, capacities[source_index]):
-            continue
-        run = _top_run(source)
-        if run <= 0:
+        run = runs[source_index]
+        if run <= 0 or first[capacities[source_index], source] != source_index:
             continue
         color = source[-1]
-        source_has_unknown = any(is_unknown_color(layer) for layer in source)
-        source_is_pure_known = not source_has_unknown and len(set(source)) == 1
-        seen_empty_capacities: set[int] = set()
-        for destination_index, destination in enumerate(state):
+        source_is_pure_known = run == len(source)
+        if uniform and run == capacities[source_index]:
+            continue
+        unknown_below_run = len(source) > run and is_unknown_color(source[-run - 1])
+        for destination_index in (*destinations.get(color, ()), *empty):
             if source_index == destination_index:
-                continue
+                if source_index not in second:
+                    continue
+                destination_index = second[source_index]
+            destination = state[destination_index]
             dst_capacity = capacities[destination_index]
-            if len(destination) >= dst_capacity:
+            if not destination and source_is_pure_known and dst_capacity == capacities[source_index]:
                 continue
-            if destination:
-                if is_unknown_color(destination[-1]) or destination[-1] != color:
-                    continue
-            else:
-                if source_is_pure_known:
-                    continue
-                if dst_capacity in seen_empty_capacities:
-                    continue
-                seen_empty_capacities.add(dst_capacity)
             count = min(run, dst_capacity - len(destination))
             if not count:
                 continue
-            dst_pure_known = not any(is_unknown_color(layer) for layer in destination) and len(set(destination)) <= 1
+            dst_pure_known = runs[destination_index] == len(destination)
             completes_dst = dst_pure_known and (len(destination) + count == dst_capacity)
-            exposes_unknown = (count == run) and (len(source) > run) and is_unknown_color(source[-run - 1])
+            exposes_unknown = count == run and unknown_below_run
             moves.append(
                 (
                     (
@@ -357,22 +388,21 @@ def solve_water_sort(
         raise ValueError("Search limits must be positive")
 
     deadline = monotonic() + time_limit_seconds
+    if not _volumes_fit(state, resolved_capacities):
+        return WaterSortResult(False, (), state, "exhausted", 1)
     visited: set[Hashable] = set()
     path: list[WaterSortMove] = []
     solution: tuple[WaterSortMove, ...] | None = None
     final_state = state
     termination = "exhausted"
 
-    def search(current: PuzzleState) -> bool:
+    def search(current: PuzzleState, key: Hashable) -> bool:
         nonlocal solution, final_state, termination
         if monotonic() >= deadline:
             termination = "timeout"
             return False
         if len(visited) >= node_limit:
             termination = "node_limit"
-            return False
-        key = _canonical_state_key(current, resolved_capacities)
-        if key in visited:
             return False
         visited.add(key)
         if _is_solved(current, resolved_capacities):
@@ -386,14 +416,14 @@ def solve_water_sort(
             if next_key in visited:
                 continue
             path.append(move)
-            if search(next_state):
+            if search(next_state, next_key):
                 return True
             path.pop()
             if termination in {"timeout", "node_limit"}:
                 return False
         return False
 
-    search(state)
+    search(state, _canonical_state_key(state, resolved_capacities))
     return WaterSortResult(
         solved=solution is not None,
         moves=solution or (),

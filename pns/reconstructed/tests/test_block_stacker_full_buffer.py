@@ -12,6 +12,12 @@ def card(identity,colour,count=1,pos=0):
 
 
 class FullBufferTests(unittest.TestCase):
+    def test_width_one_keeps_the_first_equal_candidate_on_each_layer(self):
+        result = search_full_buffer(self.state, limits=replace(self.limits, beam_width=1))
+        self.assertEqual([(step.card_id, step.cell_id) for step in result.moves], [(1, 1), (2, 2), (3, 3)])
+        self.assertEqual(result.beam_pruned, 5 + 9)
+        self.assertEqual(result.visited_nodes, 6 + 10 + 4)
+
     def setUp(self):
         self.state=BlockStackerSnapshot((),(1,2,3,8,9,10),0,(card(1,1),),
                                        ((card(2,2),card(3,3)),),())
@@ -33,6 +39,14 @@ class FullBufferTests(unittest.TestCase):
         self.assertFalse(result.unknown_future_predicted)
         self.assertTrue(valid_placements(state))
         self.assertEqual(self.state.to_dict(),before)
+
+    def test_equal_ranks_keep_the_first_route_for_both_objectives(self):
+        state = replace(self.state, waits=(card(7, 1), card(5, 2)), refreshs=())
+        for objective in ("score", "space"):
+            result = search_full_buffer(state, limits=self.limits, objective=objective,
+                                        first_cells=frozenset({9, 10}))
+            self.assertEqual([(move.card_id, move.cell_id) for move in result.moves], [(7, 9), (5, 1)])
+            self.assertEqual(result.visited_nodes, 24)
 
     def test_space_objective_prefers_more_free_cells_over_score(self):
         score_rich=replace(self.state,cards=(card(90,1,pos=1),),score=50)

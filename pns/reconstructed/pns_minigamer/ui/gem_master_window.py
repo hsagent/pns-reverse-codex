@@ -40,6 +40,7 @@ from ..core.tetromino_listener import find_game_connection
 from .gem_master_board import GemMasterBoardView
 from .gem_master_capture_controller import GemMasterCaptureController
 from .gem_master_search_worker import GemMasterSearchWorker
+from .search_worker import CallableSearchWorker, start_callable_search
 
 
 DEFAULT_INPUT: dict[str, Any] = {
@@ -230,6 +231,7 @@ class GemMasterWindow(QMainWindow):
         apply_json_button.clicked.connect(self.load_json_to_board)
         solve_button = QPushButton("Полное решение JSON (офлайн)")
         solve_button.clicked.connect(self.solve_puzzle)
+        self.solve_json_button = solve_button
         offline_buttons.addWidget(apply_json_button)
         offline_buttons.addWidget(solve_button)
         json_layout.addLayout(offline_buttons)
@@ -256,6 +258,7 @@ class GemMasterWindow(QMainWindow):
         self._last_client_candidates: tuple[tuple[int, int], ...] = ()
         self._last_server_event_note: str = ""
         self.search_worker: GemMasterSearchWorker | None = None
+        self._offline_worker: CallableSearchWorker | None = None
 
         self.capture_controller = GemMasterCaptureController(self)
         self.capture_controller.status_changed.connect(self.capture_status.setText)
@@ -1022,21 +1025,34 @@ class GemMasterWindow(QMainWindow):
         self.play_status.setToolTip(message)
 
     def solve_puzzle(self) -> None:
-        """Синхронный офлайн-расчёт JSON для быстрой проверки в настройках."""
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            return
         try:
             raw = json.loads(self.input.toPlainText())
-            result = solve_gem_master(
-                raw,
-                early_burn_bonus=self.early_burn_checkbox.isChecked() or None,
-                strict_height_penalty=self.strict_height_checkbox.isChecked() or None,
-            )
+            early_burn_bonus = self.early_burn_checkbox.isChecked() or None
+            strict_height_penalty = self.strict_height_checkbox.isChecked() or None
+        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+            return
+
+        def on_result(result) -> None:
             self.output.setPlainText(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
             if result.moves or result.outcome == "full_solution":
                 self._set_solution_status(result.outcome, result.message)
             else:
                 self._set_solution_status("no_solution", result.message)
-        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+
+        start_callable_search(
+            self,
+            self.solve_json_button,
+            lambda: solve_gem_master(
+                raw,
+                early_burn_bonus=early_burn_bonus,
+                strict_height_penalty=strict_height_penalty,
+            ),
+            on_result,
+            lambda message: QMessageBox.warning(self, "Ошибка решения", message),
+        )
 
     def closeEvent(self, event) -> None:
         if not self.capture_controller.shutdown():
@@ -1046,4 +1062,9 @@ class GemMasterWindow(QMainWindow):
         if self.search_worker is not None and self.search_worker.isRunning():
             self.search_worker.requestInterruption()
             self.search_worker.wait(10000)
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            self._offline_worker.requestInterruption()
+            if not self._offline_worker.wait(30000):
+                event.ignore()
+                return
         super().closeEvent(event)

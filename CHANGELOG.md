@@ -1,5 +1,21 @@
 # PNS MiniGamer changelog
 
+## 0.3.0 - 2026-12-23
+
+### Performance and reliability
+- Optimize Blockudoku search with compact board masks and cached placements.
+- Prune impossible Water Sort states and equivalent bottle moves.
+- Reduce Block Stacker planner memory with bounded top-state selection.
+- Rework Matching Master search stack and reuse its transposition table. Use the high-resolution performance counter for search deadlines on Windows.
+- Move long-running GUI searches to reusable workers with cancellation and stale-result handling.
+
+### Validation
+- All 61 focused solver regression tests pass.
+- The complete exported test suite passes in the prepared repository checkout.
+- No live gameplay was performed for this release.
+
+---
+
 ## 0.2.0 - 2026-12-17
 
 ### Features

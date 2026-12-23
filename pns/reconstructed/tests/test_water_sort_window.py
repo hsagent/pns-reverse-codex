@@ -1,4 +1,5 @@
 import os
+import json
 import unittest
 from unittest.mock import patch
 
@@ -60,6 +61,22 @@ class WaterSortWindowTests(unittest.TestCase):
         if worker is not None:
             self.assertTrue(worker.wait(10000))
         self.app.processEvents()
+
+    def test_offline_json_solver_runs_in_worker_and_updates_output(self) -> None:
+        with patch("pns_minigamer.ui.water_sort_window.list_capture_adapters", return_value=()):
+            window = WaterSortWindow()
+        try:
+            window.solve_puzzle()
+            worker = window._offline_worker
+            self.assertIsNotNone(worker)
+            self.assertFalse(window.solve_json_button.isEnabled())
+            self.assertTrue(worker.wait(10000))
+            self.app.processEvents()
+            self.assertIsNone(window._offline_worker)
+            self.assertTrue(window.solve_json_button.isEnabled())
+            self.assertTrue(json.loads(window.output.toPlainText())["solved"])
+        finally:
+            window.close()
 
     def test_initial_snapshot_route_advance_off_route_reveal_win_and_new_round(self) -> None:
         with patch("pns_minigamer.ui.water_sort_window.list_capture_adapters", return_value=()):

@@ -3,6 +3,7 @@ from PySide6.QtCore import QThread, Signal
 
 from ..core.block_stacker import BlockStackerSnapshot
 from ..core.block_stacker_full_buffer import FullBufferLimits, search_full_buffer
+from .search_worker import run_search_task
 
 
 class BlockStackerSearchWorker(QThread):
@@ -22,15 +23,19 @@ class BlockStackerSearchWorker(QThread):
         self.objective = objective
 
     def run(self) -> None:
-        try:
-            result = search_full_buffer(
+        def on_error(exc: Exception) -> None:
+            if isinstance(exc, (ValueError, TypeError)):
+                message = 'Снимок не поддерживается профилем APK.'
+            else:
+                message = 'Расчёт завершился с ошибкой.'
+            self.failed.emit((self.generation, message))
+
+        run_search_task(
+            self,
+            lambda: search_full_buffer(
                 self.snapshot, goal=self.goal, limits=self.limits,
                 cancel_check=self.isInterruptionRequested, objective=self.objective,
-            )
-        except (ValueError, TypeError):
-            self.failed.emit((self.generation, 'Снимок не поддерживается профилем APK.'))
-            return
-        except Exception:
-            self.failed.emit((self.generation, 'Расчёт завершился с ошибкой.'))
-            return
-        self.result_ready.emit((self.generation, result))
+            ),
+            lambda result: self.result_ready.emit((self.generation, result)),
+            on_error,
+        )

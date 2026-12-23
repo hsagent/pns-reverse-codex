@@ -3,6 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import QThread, Signal
 
 from ..core.water_sort import WaterSortInput, plan_water_sort_progress
+from .search_worker import run_search_task
 
 
 class WaterSortSearchWorker(QThread):
@@ -17,15 +18,14 @@ class WaterSortSearchWorker(QThread):
         self.revision = revision
 
     def run(self) -> None:
-        try:
-            result = plan_water_sort_progress(
+        run_search_task(
+            self,
+            lambda: plan_water_sort_progress(
                 self.puzzle.bottles,
                 self.puzzle.capacities,
                 time_limit_seconds=self.puzzle.time_limit_seconds,
                 node_limit=self.puzzle.node_limit,
-            )
-        except Exception as exc:
-            self.failed.emit(self.revision, str(exc))
-            return
-        if not self.isInterruptionRequested():
-            self.result_ready.emit(self.revision, result)
+            ),
+            lambda result: self.result_ready.emit(self.revision, result),
+            lambda exc: self.failed.emit(self.revision, str(exc)),
+        )

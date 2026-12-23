@@ -39,6 +39,7 @@ from ..core.tetromino_listener import find_game_connection
 from .solitaire_board import SolitaireBoardView
 from .solitaire_capture_controller import SolitaireCaptureController
 from .solitaire_search_worker import SolitaireSearchWorker
+from .search_worker import CallableSearchWorker, start_callable_search
 
 
 DEFAULT_INPUT: dict[str, Any] = {
@@ -211,6 +212,7 @@ class SolitaireWindow(QMainWindow):
         apply_json_button.clicked.connect(self.load_json_to_board)
         solve_button = QPushButton("Полное решение JSON (офлайн)")
         solve_button.clicked.connect(self.solve_puzzle)
+        self.solve_json_button = solve_button
         offline_buttons.addWidget(apply_json_button)
         offline_buttons.addWidget(solve_button)
         json_layout.addLayout(offline_buttons)
@@ -236,6 +238,7 @@ class SolitaireWindow(QMainWindow):
         self._last_server_event_note = ""
         self._last_client_card_id: int | None = None
         self.search_worker: SolitaireSearchWorker | None = None
+        self._offline_worker: CallableSearchWorker | None = None
 
         self.capture_controller = SolitaireCaptureController(self)
         self.capture_controller.status_changed.connect(self.capture_status.setText)
@@ -466,25 +469,37 @@ class SolitaireWindow(QMainWindow):
         self._apply_snapshot(snap, trigger_search=True, sync_input_editor=False)
 
     def solve_puzzle(self) -> None:
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            return
         try:
             payload = json.loads(self.input.toPlainText())
             if not isinstance(payload, dict):
                 raise ValueError("Solitaire root must be an object")
             puzzle = parse_solitaire_payload(payload)
-            result = solve_solitaire(
-                puzzle.pyramid,
-                puzzle.active_card,
-                puzzle.deck,
-                puzzle.streak_target,
-                puzzle.time_limit_seconds,
-            )
+        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+            return
+
+        def on_result(result) -> None:
             self.output.setPlainText(json.dumps(result, ensure_ascii=False, indent=2))
             self._board_revision += 1
             snap = _snapshot_from_input(puzzle, self._board_revision)
             self._last_server_event_note = "Выполнено офлайн-решение JSON"
             self._apply_snapshot(snap, trigger_search=True, sync_input_editor=False)
-        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-            QMessageBox.warning(self, "Некорректный ввод", str(exc))
+
+        start_callable_search(
+            self,
+            self.solve_json_button,
+            lambda: solve_solitaire(
+                puzzle.pyramid,
+                puzzle.active_card,
+                puzzle.deck,
+                puzzle.streak_target,
+                puzzle.time_limit_seconds,
+            ),
+            on_result,
+            lambda message: QMessageBox.warning(self, "Ошибка решения", message),
+        )
 
     def plan_progress(self) -> None:
         if self._current_snapshot is None:
@@ -676,4 +691,9 @@ class SolitaireWindow(QMainWindow):
     def closeEvent(self, event) -> None:
         self._stop_worker()
         self.capture_controller.shutdown()
+        if self._offline_worker is not None and self._offline_worker.isRunning():
+            self._offline_worker.requestInterruption()
+            if not self._offline_worker.wait(30000):
+                event.ignore()
+                return
         super().closeEvent(event)

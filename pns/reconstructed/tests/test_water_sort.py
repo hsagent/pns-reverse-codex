@@ -15,6 +15,37 @@ from pns_minigamer.core.water_sort import (
 
 
 class WaterSortTests(unittest.TestCase):
+    def test_impossible_color_volume_stops_at_root_even_with_one_node(self) -> None:
+        result = solve_water_sort(((1, 2), (1, 1), ()), (2, 4, 4), node_limit=1)
+        self.assertFalse(result.solved)
+        self.assertEqual(result.termination, "exhausted")
+        self.assertEqual(result.visited_nodes, 1)
+
+    def test_equal_nonempty_bottles_can_pour_into_each_other(self) -> None:
+        state = ((1,), (1,), (2, 2), (2,))
+        capacities = (2, 2, 3, 3)
+        result = solve_water_sort(state, capacities)
+        self.assertTrue(result.solved)
+        self.assertIn(WaterSortMove(0, 1, 1, 1), result.moves)
+        self.assertEqual(replay_water_sort_moves(state, capacities, result.moves), result.final_state)
+
+    def test_hidden_layer_inside_run_is_never_poured(self) -> None:
+        for hidden in (None, "?", UNKNOWN_COLOR):
+            state = ((1, hidden, 1, 1), (1, 1), ())
+            result = plan_water_sort_progress(state, (4, 4, 4))
+            self.assertEqual(result.moves[0], WaterSortMove(0, 1, 2, 1))
+            self.assertEqual(result.final_state, ((1, hidden), (1, 1, 1, 1), ()))
+
+    def test_mixed_capacities_allow_moving_pure_and_completed_bottles(self) -> None:
+        for state, capacities, expected in (
+            (((1, 1), ()), (4, 2), ((), (1, 1))),
+            (((1, 1), (1,), ()), (2, 4, 3), ((), (), (1, 1, 1))),
+        ):
+            with self.subTest(capacities=capacities):
+                result = solve_water_sort(state, capacities)
+                self.assertTrue(result.solved)
+                self.assertEqual(replay_water_sort_moves(state, capacities, result.moves), expected)
+
     def test_solves_simple_three_bottle_puzzle(self) -> None:
         result = solve_water_sort((("R", "B"), ("B", "R"), ()), (2, 2, 2))
         self.assertTrue(result.solved)
